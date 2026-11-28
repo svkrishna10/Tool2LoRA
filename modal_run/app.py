@@ -97,6 +97,11 @@ EXPERIMENTS.update({
 })
 
 JOBS.update({name: experiment_commands(name, spec) for name, spec in EXPERIMENTS.items()})
+JOBS["regrammar_p1"] = [  # grammar columns of Phase 1 again, after the date-time/maxLength grammar fix
+    ["t2l.evaluate", "--subset", subset, "--mode", "C", "--run", EXPERIMENTS[e].get("run", f"runs/{e}"),
+     "--name", f"{e}_C_{tag}_g", "--grammar"]
+    for e in ("E0", "E1", "E3", "E4a", "E4b") for subset, tag in (("val_320", "val"), ("test_800", "test"))
+]
 JOBS["p2_smoke"] = [  # 10 steps of each Phase-2 variant + tiny grammar eval, to catch GPU-only issues
     cmd
     for arch, extra in (("E6", ["--arch", "slices", "--rank", "4", "--alpha", "8"]), ("E7", ["--arch", "xattn"]),

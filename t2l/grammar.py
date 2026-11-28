@@ -19,9 +19,36 @@ from .common import tool_schema
 CALL_PREFIX = "<tool_call>\n"
 
 
+DATE_RE = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+DATETIME_RE = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2})?$"
+MAX_STR = 120
+
+
+def _tighten(spec):
+    """Make the decoding grammar finite and engine-independent:
+    - `format: date/date-time` -> explicit patterns. JSON Schema date-time allows unbounded fractional
+      seconds (the model looped on `.000177777...`), and llama.cpp's built-in date-time rule requires a
+      timezone that this data never has.
+    - free strings get maxLength so a constrained model can't run on until max_new_tokens."""
+    if isinstance(spec, list):
+        return [_tighten(s) for s in spec]
+    if not isinstance(spec, dict):
+        return spec
+    s = {k: _tighten(v) for k, v in spec.items()}
+    if s.get("type") == "string" and "enum" not in s and "pattern" not in s:
+        fmt = s.pop("format", None)
+        if fmt == "date":
+            s["pattern"] = DATE_RE
+        elif fmt == "date-time":
+            s["pattern"] = DATETIME_RE
+        else:  # patterns are already bounded; XGrammar ignores maxLength next to a pattern
+            s.setdefault("maxLength", MAX_STR)
+    return s
+
+
 def app_call_schema(manifest: dict) -> dict:
     return {"anyOf": [{"type": "object",
-                       "properties": {"name": {"const": t["name"]}, "arguments": tool_schema(t)},
+                       "properties": {"name": {"const": t["name"]}, "arguments": _tighten(tool_schema(t))},
                        "required": ["name", "arguments"], "additionalProperties": False}
                       for t in manifest["tools"]]}
 
