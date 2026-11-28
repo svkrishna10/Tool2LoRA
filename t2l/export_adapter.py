@@ -23,9 +23,9 @@ from .hypernet import module_path
 def generate_lora_state(hn, enc, manifest, device="cpu"):
     """-> (peft-style state dict {key: tensor}, seconds)."""
     t0 = time.time()
-    emb, kinds, pad = enc.batch([manifest_elements(manifest)], device)
+    inp = enc.batch([manifest_elements(manifest)], device)
     with torch.no_grad():
-        W = hn(emb, kinds, pad)
+        W = hn(*inp)
     sd = {}
     for (layer, mod), (A, B) in W.items():
         pre = f"base_model.model.model.layers.{layer}.{module_path(mod)}"
@@ -40,6 +40,10 @@ def save_peft_adapter(sd, out_dir, manifest, model_name, rank, alpha, gen_second
     out_dir.mkdir(parents=True, exist_ok=True)
     save_file({k: v.to(dtype) for k, v in sd.items()}, str(out_dir / "adapter_model.safetensors"))
     mods = sorted({k.split(".")[-3] for k in sd})
+    # per-tool slices (E6) make the actual rank depend on the app; keep the trained scale alpha/rank
+    r_actual = next(v.shape[0] for k, v in sd.items() if k.endswith("lora_A.weight"))
+    alpha, rank = alpha * r_actual / rank, r_actual
+    alpha = int(alpha) if float(alpha).is_integer() else alpha
     (out_dir / "adapter_config.json").write_text(json.dumps({
         "peft_type": "LORA", "task_type": "CAUSAL_LM", "r": rank, "lora_alpha": alpha, "lora_dropout": 0.0,
         "target_modules": mods, "bias": "none", "fan_in_fan_out": False, "inference_mode": True,
@@ -86,13 +90,17 @@ def main():
     args = ap.parse_args()
 
     from .hypernet import ElementEncoder, load_hypernet
+    from .runtime import load_for_checkpoint
     ck = Path(args.run)
     ck = ck / "best.pt" if ck.is_dir() else ck
     hn, extra = load_hypernet(ck)
     model_name = extra.get("model", "Qwen/Qwen3-0.6B")
     a = extra.get("args", {})
     rank, alpha = a.get("rank", hn.rank), a.get("alpha", 16)
-    enc = ElementEncoder(device="cpu")
+    if hn.config.get("encoder", "minilm") == "minilm":
+        enc = ElementEncoder(device="cpu")
+    else:  # E12: the encoder is the base model itself
+        _, hn, enc, _ = load_for_checkpoint(ck, device="cpu")
     for mp in args.manifest:
         m = load_manifest(mp)
         sd, secs = generate_lora_state(hn, enc, m)

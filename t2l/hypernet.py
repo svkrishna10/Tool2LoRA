@@ -80,10 +80,13 @@ def module_path(name: str) -> str:
 
 # ------------------------------------------------------------------ hypernetwork
 class HyperNet(nn.Module):
-    def __init__(self, specs, emb_dim=384, rank=8, d=256, hidden=512, n_enc_layers=2, generic=False):
+    """v1 architecture. Phase-2 variants (t2l/hypernet_v2.py) subclass it and reuse its parts."""
+
+    def __init__(self, specs, emb_dim=384, rank=8, d=256, hidden=512, n_enc_layers=2, generic=False,
+                 encoder="minilm", arch="v1"):
         super().__init__()
         self.config = dict(specs=[list(s) for s in specs], emb_dim=emb_dim, rank=rank, d=d, hidden=hidden,
-                           n_enc_layers=n_enc_layers, generic=generic)
+                           n_enc_layers=n_enc_layers, generic=generic, encoder=encoder, arch=arch)
         self.specs = [tuple(s) for s in specs]
         self.rank, self.generic = rank, generic
         self.modules_ = sorted({s[1] for s in self.specs})
@@ -113,33 +116,47 @@ class HyperNet(nn.Module):
         self.register_buffer("_m_idx", torch.tensor([self.modules_.index(s[1]) for s in self.specs]),
                              persistent=False)
 
-    def encode(self, emb, kinds, pad_mask):
-        """emb (n,S,E), kinds (n,S) long, pad_mask (n,S) bool True = padding -> z (n,d)."""
-        if self.generic:
-            return self.generic_z.unsqueeze(0).expand(emb.shape[0], -1)
+    def contextualize(self, emb, kinds, pad_mask):
+        """emb (n,S,E), kinds (n,S) long, pad_mask (n,S) bool True = padding -> x (n,S,d)."""
         x = self.inp(emb) + self.kind(kinds)
-        x = self.encoder(x, src_key_padding_mask=pad_mask)
+        return self.encoder(x, src_key_padding_mask=pad_mask)
+
+    def pool(self, x, pad_mask):
         keep = (~pad_mask).unsqueeze(-1).to(x.dtype)
         z = (x * keep).sum(1) / keep.sum(1).clamp(min=1)
         return self.z_norm(z)
 
-    def forward(self, emb, kinds, pad_mask):
-        z = self.encode(emb, kinds, pad_mask)  # (n,d)
-        cond = z[:, None, :] + self.layer_emb(self._l_idx)[None] + self.mod_emb(self._m_idx)[None]  # (n,P,d)
-        h = self.mlp(cond)  # (n,P,hidden)
+    def encode(self, emb, kinds, pad_mask):
+        """-> app vector z (n,d)."""
+        if self.generic:
+            return self.generic_z.unsqueeze(0).expand(emb.shape[0], -1)
+        return self.pool(self.contextualize(emb, kinds, pad_mask), pad_mask)
+
+    def slot_embeddings(self):
+        """(P,d): one embedding per (layer, module) slot."""
+        return self.layer_emb(self._l_idx) + self.mod_emb(self._m_idx)
+
+    def lora_heads(self, h, head_A, head_B, rank):
+        """h (n,P,hidden) -> {(layer, module): (A (n,rank,d_in), B (n,d_out,rank))}."""
         out = {}
-        n = z.shape[0]
+        n = h.shape[0]
         for m in self.modules_:
             idx = [i for i, s in enumerate(self.specs) if s[1] == m]
             hm = h[:, idx]
             d_in, d_out = self.dims[m]
-            A = self.head_A[m](hm).view(n, len(idx), self.rank, d_in) / math.sqrt(d_in)
+            A = head_A[m](hm).view(n, len(idx), rank, d_in) / math.sqrt(d_in)
             # damped: with Adam every head weight moves ~lr per step and B sums `hidden` of them,
             # so an undamped head changes the LoRA ~hidden x faster than ordinary LoRA training
-            B = self.head_B[m](hm).view(n, len(idx), d_out, self.rank) * self.b_scale
+            B = head_B[m](hm).view(n, len(idx), d_out, rank) * self.b_scale
             for j, i in enumerate(idx):
                 out[(self.specs[i][0], m)] = (A[:, j], B[:, j])
         return out
+
+    def forward(self, emb, kinds, pad_mask, elem=None):
+        z = self.encode(emb, kinds, pad_mask)  # (n,d)
+        cond = z[:, None, :] + self.layer_emb(self._l_idx)[None] + self.mod_emb(self._m_idx)[None]  # (n,P,d)
+        h = self.mlp(cond)  # (n,P,hidden)
+        return self.lora_heads(h, self.head_A, self.head_B, self.rank)
 
     @staticmethod
     def expand(weights, index: torch.Tensor):
@@ -189,11 +206,28 @@ def save_hypernet(hn: HyperNet, path, extra: dict | None = None):
     torch.save({"config": hn.config, "state_dict": hn.state_dict(), "extra": extra or {}}, path)
 
 
+def build_hypernet(arch, specs, **kw):
+    """arch: v1 | slices (E6) | xattn (E7)."""
+    if arch == "v1":
+        return HyperNet(specs, **kw)
+    from .hypernet_v2 import ARCHS
+    return ARCHS[arch](specs, **kw)
+
+
+def make_encoder(name, B):
+    """name: minilm (v1) | qwen (E12: the frozen base model's own token states). B = load_base() dict."""
+    if name == "minilm":
+        return ElementEncoder(device=B["device"])
+    from .hypernet_v2 import QwenElementEncoder
+    return QwenElementEncoder(B["model"], B["tok"], B["device"])
+
+
 def load_hypernet(path, device="cpu"):
     ck = torch.load(path, map_location=device, weights_only=False)
     cfg = dict(ck["config"])
     specs = cfg.pop("specs")
-    hn = HyperNet(specs, **cfg).to(device)
+    arch = cfg.pop("arch", "v1")  # v1 checkpoints predate these keys
+    hn = build_hypernet(arch, specs, **cfg).to(device)
     hn.load_state_dict(ck["state_dict"])
     hn.eval()
     return hn, ck.get("extra", {})

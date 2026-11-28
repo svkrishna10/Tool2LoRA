@@ -25,7 +25,7 @@ from pathlib import Path
 import torch
 
 from .common import DATA, gold_call, load_jsonl, load_manifests, manifest_elements, request_text
-from .hypernet import ElementEncoder, HyperNet, save_hypernet
+from .hypernet import HyperNet, build_hypernet, make_encoder, save_hypernet
 from .runtime import DEFAULT_MODEL, autocast, collate, encode_example, evaluate, load_base
 
 
@@ -65,6 +65,11 @@ def main():
     ap.add_argument("--targets", default="q_proj,v_proj",
                     help="LoRA target modules, e.g. q_proj,k_proj,v_proj,o_proj[,up_proj,down_proj]")
     ap.add_argument("--hn_d", type=int, default=256, help="width of the app vector / set encoder")
+    ap.add_argument("--arch", default="v1", choices=["v1", "slices", "xattn"],
+                    help="hypernetwork: v1 | slices (E6 per-tool LoRA slices) | xattn (E7 per-layer cross-attention)")
+    ap.add_argument("--tool_rank", type=int, default=2, help="rank of each per-tool slice (--arch slices)")
+    ap.add_argument("--encoder", default="minilm", choices=["minilm", "qwen"],
+                    help="manifest encoder: minilm (v1) | qwen (E12, base model's own token states)")
     ap.add_argument("--alpha", type=int, default=16)
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--apps_per_batch", type=int, default=4)
@@ -111,8 +116,10 @@ def main():
         args.grad_accum = 2
         print(f"small GPU: micro-batching {args.apps_per_batch} apps x {args.q_per_app} queries, "
               f"grad_accum {args.grad_accum}", flush=True)
-    enc = ElementEncoder(device=dev)
-    hn = HyperNet(B["specs"], emb_dim=enc.dim, rank=args.rank, d=args.hn_d, generic=args.generic).to(dev)
+    enc = make_encoder(args.encoder, B)
+    extra_kw = {"tool_rank": args.tool_rank} if args.arch == "slices" else {}
+    hn = build_hypernet(args.arch, B["specs"], emb_dim=enc.dim, rank=args.rank, d=args.hn_d, generic=args.generic,
+                        encoder=args.encoder, **extra_kw).to(dev)
     n_params = sum(p.numel() for p in hn.parameters())
     print(f"hypernet params: {n_params / 1e6:.1f}M  lora params/app: "
           f"{sum(args.rank * (s[2] + s[3]) for s in B['specs']) / 1e6:.2f}M  device={dev}", flush=True)
@@ -150,9 +157,9 @@ def main():
                     examples.append(encode_example(tok, mode, m, tools, request_text(r), gold_call(r), args.max_len))
                     index.append(ai)
             ids, att, lab = collate(examples, tok.pad_token_id, dev)
-            emb, kinds, pad = enc.batch(el_lists, dev)
+            inp = enc.batch(el_lists, dev)
             with autocast(dev, B["ac_dtype"]):
-                W = HyperNet.expand(hn(emb, kinds, pad), torch.tensor(index, device=dev))
+                W = HyperNet.expand(hn(*inp), torch.tensor(index, device=dev))
             # backward must run while the LoRA context is active: gradient checkpointing re-runs each
             # layer's forward during backward, and that recomputation has to see the same adapters
             with B["ctx"].use(W):

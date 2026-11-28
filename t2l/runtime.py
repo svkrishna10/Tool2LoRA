@@ -57,7 +57,7 @@ def load_for_checkpoint(ckpt, model_name=None, device=None):
     (same rank, alpha and target modules). Returns (B, hn, enc, extra)."""
     from pathlib import Path
 
-    from .hypernet import ElementEncoder, hn_targets, load_hypernet
+    from .hypernet import hn_targets, load_hypernet, make_encoder
     ck = Path(ckpt)
     ck = ck / "best.pt" if ck.is_dir() else ck
     hn, extra = load_hypernet(ck)
@@ -65,7 +65,7 @@ def load_for_checkpoint(ckpt, model_name=None, device=None):
     B = load_base(model_name or extra.get("model", DEFAULT_MODEL), device=device, rank=hn.rank,
                   alpha=a.get("alpha", 16), targets=hn_targets(hn))
     hn.to(B["device"])
-    return B, hn, ElementEncoder(device=B["device"]), extra
+    return B, hn, make_encoder(hn.config.get("encoder", "minilm"), B), extra
 
 
 # ------------------------------------------------------------------ training batches
@@ -93,9 +93,9 @@ def collate(examples, pad_id, device):
 def app_weights(hn: HyperNet | None, enc, manifest, device, tools=None):
     if hn is None:
         return None
-    emb, kinds, pad = enc.batch([manifest_elements(manifest, tools)], device)
+    inp = enc.batch([manifest_elements(manifest, tools)], device)
     with torch.no_grad():
-        return hn(emb, kinds, pad)
+        return hn(*inp)
 
 
 @torch.no_grad()

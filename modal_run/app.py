@@ -87,7 +87,25 @@ def experiment_commands(name: str, spec: dict) -> list[list[str]]:
     return cmds
 
 
+# Phase 2 (architecture). PHASE2_BASE is the starting config; it is set from the Phase-1 results
+# (e.g. switch to ["--modes", "C"] if E1 wins) before launching.
+PHASE2_BASE = ["--modes", "B,C"]
+EXPERIMENTS.update({
+    "E6": {"train": PHASE2_BASE + ["--arch", "slices", "--rank", "4", "--alpha", "8", "--tool_rank", "2"] + SELECT},
+    "E7": {"train": PHASE2_BASE + ["--arch", "xattn"] + SELECT},
+    "E12": {"train": PHASE2_BASE + ["--encoder", "qwen"] + SELECT},
+})
+
 JOBS.update({name: experiment_commands(name, spec) for name, spec in EXPERIMENTS.items()})
+JOBS["p2_smoke"] = [  # 10 steps of each Phase-2 variant + tiny grammar eval, to catch GPU-only issues
+    cmd
+    for arch, extra in (("E6", ["--arch", "slices", "--rank", "4", "--alpha", "8"]), ("E7", ["--arch", "xattn"]),
+                        ("E12", ["--encoder", "qwen"]))
+    for cmd in (["t2l.train", "--out", f"runs/p2_smoke_{arch}", "--steps", "10", "--log_every", "5", "--eval_every",
+                 "10", "--val_subset", "val_320", "--eval_n", "16", "--select_modes", "C"] + extra,
+                ["t2l.evaluate", "--subset", "val_320", "--limit", "32", "--mode", "C", "--run",
+                 f"runs/p2_smoke_{arch}", "--name", f"p2_smoke_{arch}_C_g", "--grammar"])
+]
 JOBS["exp_smoke"] = [  # 10 steps of the most complex config + tiny grammar eval: catches wiring bugs cheaply
     ["t2l.train", "--out", "runs/exp_smoke", "--steps", "10", "--log_every", "5", "--eval_every", "10",
      "--rank", "16", "--alpha", "32", "--targets", ATTN4 + ",up_proj,down_proj", "--hn_d", "1024"] + SELECT[:2]
