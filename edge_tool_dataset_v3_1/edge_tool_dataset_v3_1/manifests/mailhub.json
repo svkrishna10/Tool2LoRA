@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "app_id": "mailhub",
+  "app_family_id": "mailhub",
+  "app_version": "1.0.0",
+  "name": "MailHub",
+  "description": "Tame email: triage, spam, summaries, drafts and follow-ups.",
+  "domain": "communication",
+  "instructions": "Use the available tools to tame email: triage, spam, summaries, drafts and follow-ups.",
+  "tools": [
+    {
+      "tool_id": "triage_inbox",
+      "name": "triage_inbox",
+      "description": "Triage an inbox folder by priority and sender.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "inbox_folder": {
+            "type": "string",
+            "description": "Inbox folder.",
+            "enum": [
+              "inbox",
+              "spam",
+              "archive",
+              "sent"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "description": "Task priority.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "sender_name": {
+            "type": "string",
+            "description": "Sender name."
+          }
+        },
+        "required": [
+          "inbox_folder"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.triage"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_spam",
+      "name": "detect_spam",
+      "description": "Detect spam emails in a folder above a spam score.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "inbox_folder": {
+            "type": "string",
+            "description": "Inbox folder.",
+            "enum": [
+              "inbox",
+              "spam",
+              "archive",
+              "sent"
+            ]
+          },
+          "spam_score": {
+            "type": "integer",
+            "description": "Spam score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "sender_name": {
+            "type": "string",
+            "description": "Sender name."
+          }
+        },
+        "required": [
+          "inbox_folder"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_email_thread",
+      "name": "summarize_email_thread",
+      "description": "Condense a long email thread into decisions, owners and deadlines.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Conversation thread identifier."
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "subject_line": {
+            "type": "string",
+            "description": "Email subject."
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "draft_email_reply",
+      "name": "draft_email_reply",
+      "description": "Draft a reply to an email in a chosen tone.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "subject_line": {
+            "type": "string",
+            "description": "Email subject."
+          },
+          "response_tone": {
+            "type": "string",
+            "description": "Tone of the reply.",
+            "enum": [
+              "friendly",
+              "formal",
+              "concise",
+              "empathetic"
+            ]
+          }
+        },
+        "required": [
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.draft"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_follow_up",
+      "name": "schedule_follow_up",
+      "description": "Schedule a follow-up for an email thread.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Conversation thread identifier."
+          },
+          "reminder_time": {
+            "type": "string",
+            "description": "Reminder time."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_attachment",
+      "name": "find_attachment",
+      "description": "Find an email containing a specific attachment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "attachment_name": {
+            "type": "string",
+            "description": "Attachment name."
+          },
+          "subject_line": {
+            "type": "string",
+            "description": "Email subject."
+          },
+          "inbox_folder": {
+            "type": "string",
+            "description": "Inbox folder.",
+            "enum": [
+              "inbox",
+              "spam",
+              "archive",
+              "sent"
+            ]
+          }
+        },
+        "required": [
+          "attachment_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "archive_old_emails",
+      "name": "archive_old_emails",
+      "description": "Archive old emails from a folder before a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "inbox_folder": {
+            "type": "string",
+            "description": "Inbox folder.",
+            "enum": [
+              "inbox",
+              "spam",
+              "archive",
+              "sent"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "sender_name": {
+            "type": "string",
+            "description": "Sender name."
+          }
+        },
+        "required": [
+          "inbox_folder"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.archive"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_response_time",
+      "name": "measure_response_time",
+      "description": "Measure average email response time for a folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "inbox_folder": {
+            "type": "string",
+            "description": "Inbox folder.",
+            "enum": [
+              "inbox",
+              "spam",
+              "archive",
+              "sent"
+            ]
+          },
+          "response_time_hours": {
+            "type": "number",
+            "description": "Response time in hours.",
+            "minimum": 0.5,
+            "maximum": 72
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "inbox_folder"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

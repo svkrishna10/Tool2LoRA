@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "app_id": "cloudcabinet",
+  "app_family_id": "cloudcabinet",
+  "app_version": "1.0.0",
+  "name": "CloudCabinet",
+  "description": "Manage cloud storage: quotas, sharing links, sync status, permissions, recovery and deduplication.",
+  "domain": "files",
+  "instructions": "Use the available tools to manage cloud storage: quotas, sharing links, sync status, permissions, recovery and deduplication.",
+  "tools": [
+    {
+      "tool_id": "check_storage_quota",
+      "name": "check_storage_quota",
+      "description": "Check how much of a storage quota is used for a folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "quota_gb": {
+            "type": "number",
+            "description": "Storage quota in GB.",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "share_folder_link",
+      "name": "share_folder_link",
+      "description": "Share a folder via a link with a chosen permission level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "permission_level": {
+            "type": "string",
+            "description": "Permission level.",
+            "enum": [
+              "view",
+              "comment",
+              "edit",
+              "admin"
+            ]
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          }
+        },
+        "required": [
+          "folder_path",
+          "permission_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.share"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "sync_folder_status",
+      "name": "sync_folder_status",
+      "description": "Check the sync status of a folder, including pending uploads.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.sync"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "recover_deleted_file",
+      "name": "recover_deleted_file",
+      "description": "Recover a deleted file from the cloud trash by name and date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.recover"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_folder_permissions",
+      "name": "set_folder_permissions",
+      "description": "Set folder permissions for a person or group.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "permission_level": {
+            "type": "string",
+            "description": "Permission level.",
+            "enum": [
+              "view",
+              "comment",
+              "edit",
+              "admin"
+            ]
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          }
+        },
+        "required": [
+          "folder_path",
+          "permission_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "monitor_upload_progress",
+      "name": "monitor_upload_progress",
+      "description": "Monitor the upload progress of a large file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "deduplicate_cloud_files",
+      "name": "deduplicate_cloud_files",
+      "description": "Deduplicate identical files stored in a cloud folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "similarity_threshold": {
+            "type": "number",
+            "description": "Similarity threshold percent.",
+            "minimum": 50,
+            "maximum": 100
+          },
+          "file_type": {
+            "type": "string",
+            "description": "File type.",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "png",
+              "txt"
+            ]
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.deduplicate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_storage_report",
+      "name": "generate_storage_report",
+      "description": "Generate a storage usage report for a folder showing size, file counts and largest files.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

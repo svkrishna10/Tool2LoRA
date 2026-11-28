@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0",
+  "app_id": "helpline",
+  "app_family_id": "helpline",
+  "app_version": "1.0.0",
+  "name": "HelpLine",
+  "description": "Run a helpline: route callers, assess urgency, follow up and measure outcomes.",
+  "domain": "communication",
+  "instructions": "Use the available tools to run a helpline: route callers, assess urgency, follow up and measure outcomes.",
+  "tools": [
+    {
+      "tool_id": "route_caller",
+      "name": "route_caller",
+      "description": "Route a caller to the right helper by issue type.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "escalation_level": {
+            "type": "string",
+            "description": "Escalation level.",
+            "enum": [
+              "tier_1",
+              "tier_2",
+              "tier_3"
+            ]
+          }
+        },
+        "required": [
+          "issue_summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.route"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "assess_caller_urgency",
+      "name": "assess_caller_urgency",
+      "description": "Assess how urgent a caller's situation is.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          }
+        },
+        "required": [
+          "issue_summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.assess"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "log_helpline_call",
+      "name": "log_helpline_call",
+      "description": "Log a helpline call with its outcome and follow-up needed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "call_duration_minutes": {
+            "type": "integer",
+            "description": "Call duration in minutes.",
+            "minimum": 5,
+            "maximum": 120
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.log"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_follow_up_call",
+      "name": "schedule_follow_up_call",
+      "description": "Schedule a follow-up call with a caller.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "contact_name",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_repeat_callers",
+      "name": "detect_repeat_callers",
+      "description": "Detect repeat callers who may need extra support.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_caller_history",
+      "name": "summarize_caller_history",
+      "description": "Brief the next operator on a caller's past calls and agreed follow-ups.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_helpline_outcomes",
+      "name": "measure_helpline_outcomes",
+      "description": "Measure helpline outcomes such as resolved calls for a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "satisfaction_score": {
+            "type": "integer",
+            "description": "Satisfaction score out of 5.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_helpline_report",
+      "name": "generate_helpline_report",
+      "description": "Generate a weekly helpline report with call volume, outcomes and repeat callers.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

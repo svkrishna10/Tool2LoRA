@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "app_id": "petcare",
+  "app_family_id": "petcare",
+  "app_version": "1.0.0",
+  "name": "PetCare",
+  "description": "Care for pets with smart devices: feeding, water, activity and vet reminders.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to care for pets with smart devices: feeding, water, activity and vet reminders.",
+  "tools": [
+    {
+      "tool_id": "schedule_feeding",
+      "name": "schedule_feeding",
+      "description": "Schedule feeding times for a pet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "monitor_pet_activity",
+      "name": "monitor_pet_activity",
+      "description": "Monitor a pet's activity level over a day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_water_intake",
+      "name": "track_water_intake",
+      "description": "Track how much water a pet drinks in a day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "water_ml": {
+            "type": "integer",
+            "description": "Water in millilitres.",
+            "minimum": 50,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "remind_vet_visit",
+      "name": "remind_vet_visit",
+      "description": "Remind the owner about an upcoming vet visit for a pet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "reminder_time": {
+            "type": "string",
+            "description": "Reminder time."
+          }
+        },
+        "required": [
+          "pet_name",
+          "due_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.remind"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_unusual_behavior",
+      "name": "detect_unusual_behavior",
+      "description": "Detect unusual behaviour in a pet such as restlessness at night.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "adjust_feeding_amount",
+      "name": "adjust_feeding_amount",
+      "description": "Adjust how much food a pet gets per feeding.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.adjust"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "log_pet_weight",
+      "name": "log_pet_weight",
+      "description": "Log a pet's weight over time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "weight_kg": {
+            "type": "number",
+            "description": "Pet weight in kilograms.",
+            "minimum": 0.5,
+            "maximum": 80
+          },
+          "log_date": {
+            "type": "string",
+            "description": "Date the weight was logged, in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.log"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_pet_care_report",
+      "name": "generate_pet_care_report",
+      "description": "Generate a pet care report with feeding times, activity levels and weight trends.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pet_name": {
+            "type": "string",
+            "description": "Pet name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "pet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

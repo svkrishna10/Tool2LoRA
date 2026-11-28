@@ -1,0 +1,119 @@
+{
+  "total_manifests": 90,
+  "manifests_per_split": {
+    "train": 60,
+    "validation": 10,
+    "test": 20
+  },
+  "total_tools": 720,
+  "records_per_split": {
+    "train": 19200,
+    "validation": 3200,
+    "test": 6400
+  },
+  "valid_manifests": 90,
+  "valid_records": 28800,
+  "schema_valid_calls": 28800,
+  "semantically_rejected": 0,
+  "duplicates_removed": 0,
+  "final_accepted": 28800,
+  "banned_param_count": 0,
+  "banned_phrase_count": 0,
+  "leakage_count": 0,
+  "value_presence_failures": 0,
+  "duplicate_record_ids": 0,
+  "duplicate_requests": 0,
+  "errors": [],
+  "semantic_review": {
+    "method": "Stratified sample reading by the dataset author: 3 samples of 40-80 records each (seeds 7, 99, 123) across all 10 domains, 4 apps per domain in the first pass, plus full-dataset regex hunts for each awkward phrase found. Structural checks and sample reading reported separately; no quality claim rests on counts alone.",
+    "samples_read": 180,
+    "strata": "all 10 domains; train/validation/test splits; all 5 example categories; 720 tools via per-tool coverage in generation plus sampled reads",
+    "defects_found_and_fixed_dataset_wide": [
+      {
+        "defect": "Report/summary tool descriptions near-identical across apps ('Generate a X report in a chosen format')",
+        "count_records_affected": "939 cross-app description pairs with Jaccard >0.45",
+        "fix": "49 descriptions rewritten to state report contents, then 19 further top pairs differentiated",
+        "after": "89 pairs >0.45, max description Jaccard 0.600 on two short genuinely-different descriptions"
+      },
+      {
+        "defect": "Meta-instruction filler frames in requests",
+        "count_records_affected": 0,
+        "fix": "removed frames 'I need the full picture', 'every bit of it', 'and please include the extras', 'For {clauses}' and 'With {clauses}' coverage frames",
+        "after": "0 records with those phrases"
+      },
+      {
+        "defect": "Bare-ID clauses producing doubled nouns ('split order fulfilment order ORD-1001', 'the file budget.xlsx', 'find an email with an attachment with attachment invoice.pdf', 'track mentions to Sara Lee')",
+        "count_records_affected": "37 clause templates across ~35 parameter types",
+        "fix": "clauses rewritten to natural forms (for order X, named X, called X, for X)",
+        "after": "0 records with doubled-noun pattern in sampled hunts"
+      },
+      {
+        "defect": "Double dollar '$$279.98' on all money values",
+        "count_records_affected": 1885,
+        "fix": "money() renderer now returns bare decimals; the '$' comes from the clause ('of ${v}')",
+        "after": "0 records containing '$$'"
+      },
+      {
+        "defect": "Non-PDF filenames (.png/.pptx) fed to PDF tools (merge PDFs, sign PDF)",
+        "count_records_affected": "8 pdfworks tools",
+        "fix": "new pdf_file_name parameter with PDF-only values for all pdfworks tools",
+        "after": "0 PDF-tool records with non-PDF filenames"
+      },
+      {
+        "defect": "Grammar: 'Would you mind track study time?'",
+        "count_records_affected": "paraphrase frame used across all tools",
+        "fix": "frame changed to 'Would you mind helping me ...?'",
+        "after": "0 records with that pattern"
+      },
+      {
+        "defect": "Disambiguation frames 'Forget archive a document' / 'different from compare basket prices'",
+        "count_records_affected": "two disambiguation frames across all tools",
+        "fix": "frames changed to 'I don't want to ... \u2014 I want to ...' and '..., not ...'",
+        "after": "0 records with those patterns"
+      },
+      {
+        "defect": "Dangling bare quantity ('...Dec 25, 2026 41 units')",
+        "count_records_affected": "quantity parameter clause",
+        "fix": "clause changed to 'with {v} units'",
+        "after": "0 dangling-unit records in sampled reads"
+      },
+      {
+        "defect": "Dangling room/assignment clauses (a family room / the Problem set 5 assignment with no connector)",
+        "count_records_affected": "2 parameter clauses",
+        "fix": "clauses changed to for a room and for the assignment",
+        "after": "0 dangling records in sampled reads"
+      },
+      {
+        "defect": "Two near-identical short descriptions (loanwise detect_missed_payments vs payflow detect_failed_payments, Jaccard 0.600)",
+        "count_records_affected": 2,
+        "fix": "descriptions differentiated to state what each report contains",
+        "after": "max description Jaccard re-checked after regeneration"
+      },
+      {
+        "defect": "Inverted date/time ranges: end before start (start_time/end_time, start_date/end_date sampled independently)",
+        "count_records_affected": "467 of 946 start/end pairs",
+        "fix": "generator swaps inverted pairs at sampling time so end always follows start",
+        "after": "0 inverted pairs; 3 remaining pairs have start == end (same-day ranges, legitimate)"
+      },
+      {
+        "defect": "Value-presence checker false failures on 'six%'/'ten.' and negative integers (-21 dB)",
+        "count_records_affected": "61 -> 24 -> 0 after checker correction",
+        "fix": "checker corrected, not the data",
+        "after": "0 value-presence failures"
+      },
+      {
+        "defect": "v3.1 patch (2026-11-21): petcare log_pet_weight rendered weight as dollars (amount $1-$10000, transaction_date); artfolio used business-document keyword pool (roadmap/invoice/budget/contract), film genres and music-act artists, with build_portfolio/showcase_artwork sharing an identical schema; price_artwork took amount as its input; find_exhibition_venues took a dollar amount; cruiseway evaluate_onboard_packages read 'evaluate an onboard package the dining package'",
+        "count_records_affected": "280 test records (petcare log_pet_weight 40, artfolio 200 across 5 tools, cruiseway evaluate_onboard_packages 40)",
+        "fix": "Surgical patch only: new art-specific params (art_theme, art_medium, visual_artist, artwork_title, artwork dimensions, venue_capacity) and weight_kg/log_date; onboard_package clause 'the {v} package' -> 'for {v}'; all other 28,520 records byte-identical to v3, counts and splits unchanged",
+        "after": "0 dollar-rendered pet weights; 0 business-document keywords, film genres or music-act artists in artfolio; build/showcase schemas distinct (theme portfolio vs titled single artwork); price_artwork priced from size+medium; cruiseway clause reads 'evaluate an onboard package for dining'"
+      }
+    ],
+    "remaining_caveats": [
+      "Requests are template-generated from natural template banks; phrasing regularity remains (finite template frames per category, finite entity pools).",
+      "12 tool archetype families recur by design across domains, but each app's 8 tools are distinct (verb,object) capabilities.",
+      "Short tool descriptions (5-9 words) can share words across apps; max cross-app description Jaccard is reported honestly in manifest_similarity_report.json.",
+      "Some values are synthetic extremes allowed by schema ranges (e.g. retention 2106 days, 240-minute lessons); all are schema-valid.",
+      "Semantic review read 180 sampled records, not all 28,800; structural checks cover all records."
+    ]
+  }
+}

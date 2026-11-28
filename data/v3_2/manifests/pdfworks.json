@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0",
+  "app_id": "pdfworks",
+  "app_family_id": "pdfworks",
+  "app_version": "1.0.0",
+  "name": "PdfWorks",
+  "description": "Do everything a PDF needs: extract text, merge, split, redact, watermark, fill forms, compress and sign.",
+  "domain": "files",
+  "instructions": "Use the available tools to do everything a pdf needs: extract text, merge, split, redact, watermark, fill forms, compress and sign.",
+  "tools": [
+    {
+      "tool_id": "extract_pdf_text",
+      "name": "extract_pdf_text",
+      "description": "Extract the text from a PDF document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "page_count": {
+            "type": "integer",
+            "description": "Number of pages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          }
+        },
+        "required": [
+          "pdf_file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.extract"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "merge_pdfs",
+      "name": "merge_pdfs",
+      "description": "Merge several PDF files into one document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "page_count": {
+            "type": "integer",
+            "description": "Number of pages.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.merge"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "split_pdf_pages",
+      "name": "split_pdf_pages",
+      "description": "Split a PDF into separate files by page range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "page_count": {
+            "type": "integer",
+            "description": "Number of pages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "pdf_file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.split"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "redact_pdf_content",
+      "name": "redact_pdf_content",
+      "description": "Redact sensitive content such as names from a PDF.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "pdf_file_name",
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.redact"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "add_pdf_watermark",
+      "name": "add_pdf_watermark",
+      "description": "Add a watermark to a PDF document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "watermark_text": {
+            "type": "string",
+            "description": "Watermark text."
+          },
+          "page_count": {
+            "type": "integer",
+            "description": "Number of pages.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "pdf_file_name",
+          "watermark_text"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.add"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "fill_pdf_form",
+      "name": "fill_pdf_form",
+      "description": "Fill a form field in a PDF form.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "form_field": {
+            "type": "string",
+            "description": "Form field name."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "pdf_file_name",
+          "form_field"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.fill"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compress_pdf",
+      "name": "compress_pdf",
+      "description": "Compress a PDF to reduce its size at a chosen level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "compression_level": {
+            "type": "string",
+            "description": "Compression level.",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "pdf_file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.compress"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "sign_pdf_document",
+      "name": "sign_pdf_document",
+      "description": "Sign a PDF document digitally with a password-protected signature.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_file_name": {
+            "type": "string",
+            "description": "PDF file name."
+          },
+          "pdf_password": {
+            "type": "string",
+            "description": "PDF password."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "pdf_file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.sign"
+        ],
+        "timeout_seconds": 30
+      }
+    }
+  ]
+}

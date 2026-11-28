@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "app_id": "calldesk",
+  "app_family_id": "calldesk",
+  "app_version": "1.0.0",
+  "name": "CallDesk",
+  "description": "Run phone support: log calls, check quality, transcribe voicemails and schedule callbacks.",
+  "domain": "communication",
+  "instructions": "Use the available tools to run phone support: log calls, check quality, transcribe voicemails and schedule callbacks.",
+  "tools": [
+    {
+      "tool_id": "log_call",
+      "name": "log_call",
+      "description": "Log a phone call with duration, caller and summary.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "call_duration_minutes": {
+            "type": "integer",
+            "description": "Call duration in minutes.",
+            "minimum": 5,
+            "maximum": 120
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.log"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "check_call_quality",
+      "name": "check_call_quality",
+      "description": "Check the quality of a recorded call.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "call_quality": {
+            "type": "string",
+            "description": "Call quality.",
+            "enum": [
+              "poor",
+              "fair",
+              "good",
+              "excellent"
+            ]
+          },
+          "call_duration_minutes": {
+            "type": "integer",
+            "description": "Call duration in minutes.",
+            "minimum": 5,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "transcribe_voicemail",
+      "name": "transcribe_voicemail",
+      "description": "Transcribe a voicemail into text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "voicemail_length_seconds": {
+            "type": "integer",
+            "description": "Voicemail length in seconds.",
+            "minimum": 5,
+            "maximum": 300
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.transcribe"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_callback",
+      "name": "schedule_callback",
+      "description": "Schedule a callback to a caller at a chosen time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number."
+          }
+        },
+        "required": [
+          "contact_name",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "summarize_call_notes",
+      "name": "summarize_call_notes",
+      "description": "Summarize call notes into the issue and resolution.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_call_volume",
+      "name": "measure_call_volume",
+      "description": "Measure call volume for a day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "call_quality": {
+            "type": "string",
+            "description": "Call quality.",
+            "enum": [
+              "poor",
+              "fair",
+              "good",
+              "excellent"
+            ]
+          }
+        },
+        "required": [
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "escalate_call",
+      "name": "escalate_call",
+      "description": "Escalate a call to a higher support tier.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "escalation_level": {
+            "type": "string",
+            "description": "Escalation level.",
+            "enum": [
+              "tier_1",
+              "tier_2",
+              "tier_3"
+            ]
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          }
+        },
+        "required": [
+          "contact_name",
+          "escalation_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.escalate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "retrieve_call_recording",
+      "name": "retrieve_call_recording",
+      "description": "Retrieve a call recording by caller and date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "call_duration_minutes": {
+            "type": "integer",
+            "description": "Call duration in minutes.",
+            "minimum": 5,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "contact_name",
+          "transaction_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

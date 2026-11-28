@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "app_id": "goalpath",
+  "app_family_id": "goalpath",
+  "app_version": "1.0.0",
+  "name": "GoalPath",
+  "description": "Help people reach long-term goals: milestones, progress measurement, drift detection and scenario planning.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to help people reach long-term goals: milestones, progress measurement, drift detection and scenario planning.",
+  "tools": [
+    {
+      "tool_id": "define_goal_milestones",
+      "name": "define_goal_milestones",
+      "description": "Define milestones for a personal goal with target dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "goal_target",
+          "milestone_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.define"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_goal_progress",
+      "name": "measure_goal_progress",
+      "description": "Measure progress toward a goal as a percentage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "goal_target"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_goal_drift",
+      "name": "detect_goal_drift",
+      "description": "Detect when a goal is drifting off track and why.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "blocker_reason": {
+            "type": "string",
+            "description": "Reason work is blocked.",
+            "enum": [
+              "waiting_on_review",
+              "missing_data",
+              "dependency",
+              "unclear_requirements"
+            ]
+          }
+        },
+        "required": [
+          "goal_target"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_next_step",
+      "name": "recommend_next_step",
+      "description": "Recommend the next concrete step toward a goal.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          },
+          "effort_hours": {
+            "type": "number",
+            "description": "Estimated effort in hours.",
+            "minimum": 0.5,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "goal_target"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_goal_scenarios",
+      "name": "compare_goal_scenarios",
+      "description": "Compare optimistic, realistic and pessimistic scenarios for reaching a goal.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "scenario_name": {
+            "type": "string",
+            "description": "Scenario name."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "goal_target",
+          "scenario_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "celebrate_goal_completion",
+      "name": "celebrate_goal_completion",
+      "description": "Celebrate completing a goal and record what worked.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "goal_target"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.celebrate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "adjust_goal_target",
+      "name": "adjust_goal_target",
+      "description": "Adjust a goal target up or down with a new deadline.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "goal_amount": {
+            "type": "number",
+            "description": "Target amount for the goal.",
+            "minimum": 100,
+            "maximum": 10000
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "goal_target"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.adjust"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "generate_goal_review",
+      "name": "generate_goal_review",
+      "description": "Generate a monthly goal review with progress percent, drift warnings and next steps.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal_target": {
+            "type": "string",
+            "description": "Goal target description."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "goal_target",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "app_id": "stayhaven",
+  "app_family_id": "stayhaven",
+  "app_version": "1.0.0",
+  "name": "StayHaven",
+  "description": "Help travelers find and compare places to stay, understand cancellation terms and estimate the full cost of a stay.",
+  "domain": "travel",
+  "instructions": "Use the available tools to help travelers find and compare places to stay, understand cancellation terms and estimate the full cost of a stay.",
+  "tools": [
+    {
+      "tool_id": "search_hotel_stays",
+      "name": "search_hotel_stays",
+      "description": "Search hotels in a city for given check-in and check-out dates and guest count.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city_name": {
+            "type": "string",
+            "description": "City to search in."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "check_out_date": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "room_type": {
+            "type": "string",
+            "description": "Type of room.",
+            "enum": [
+              "standard",
+              "deluxe",
+              "suite",
+              "family"
+            ]
+          }
+        },
+        "required": [
+          "city_name",
+          "check_in_date",
+          "check_out_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_room_rates",
+      "name": "compare_room_rates",
+      "description": "Compare nightly rates across room types at one hotel for the same dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "description": "Hotel name."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "check_out_date": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "room_type": {
+            "type": "string",
+            "description": "Type of room.",
+            "enum": [
+              "standard",
+              "deluxe",
+              "suite",
+              "family"
+            ]
+          }
+        },
+        "required": [
+          "hotel_name",
+          "check_in_date",
+          "check_out_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "evaluate_cancellation_policy",
+      "name": "evaluate_cancellation_policy",
+      "description": "Evaluate how much a guest loses by cancelling a hotel stay on a given date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "description": "Hotel name."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "booking_reference": {
+            "type": "string",
+            "description": "Booking reference code."
+          }
+        },
+        "required": [
+          "hotel_name",
+          "check_in_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.evaluate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_family_friendly_stays",
+      "name": "find_family_friendly_stays",
+      "description": "Find stays suitable for families with children, including family rooms and kid amenities.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city_name": {
+            "type": "string",
+            "description": "City to search in."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "amenity": {
+            "type": "string",
+            "description": "Hotel amenity.",
+            "enum": [
+              "pool",
+              "gym",
+              "spa",
+              "wifi",
+              "breakfast"
+            ]
+          }
+        },
+        "required": [
+          "city_name",
+          "check_in_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_total_stay_cost",
+      "name": "estimate_total_stay_cost",
+      "description": "Estimate the full cost of a stay including taxes, fees and breakfast.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "description": "Hotel name."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "check_out_date": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "nightly_rate": {
+            "type": "number",
+            "description": "Nightly rate in dollars.",
+            "minimum": 40,
+            "maximum": 900
+          }
+        },
+        "required": [
+          "hotel_name",
+          "check_in_date",
+          "check_out_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_amenity_availability",
+      "name": "check_amenity_availability",
+      "description": "Check whether a specific amenity such as a pool or gym is available at a hotel on given dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "description": "Hotel name."
+          },
+          "amenity": {
+            "type": "string",
+            "description": "Hotel amenity.",
+            "enum": [
+              "pool",
+              "gym",
+              "spa",
+              "wifi",
+              "breakfast"
+            ]
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "hotel_name",
+          "amenity"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_nearby_stays",
+      "name": "recommend_nearby_stays",
+      "description": "Recommend stays near a landmark or venue for a trip.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city_name": {
+            "type": "string",
+            "description": "City to search in."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "star_rating": {
+            "type": "number",
+            "description": "Hotel star rating.",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "city_name",
+          "check_in_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_hotel_policies",
+      "name": "retrieve_hotel_policies",
+      "description": "Retrieve a hotel's check-in time, pet policy and quiet-hours rules.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "description": "Hotel name."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "hotel_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

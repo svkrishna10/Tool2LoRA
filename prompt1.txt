@@ -1,0 +1,1208 @@
+# Task: Generate a Complete Synthetic Dataset for Application-Level Hypernetwork-Based Tool Calling
+
+You are acting as a senior dataset engineer and research scientist specializing in LLM tool calling, synthetic data generation, function calling, parameter-efficient fine-tuning, and hypernetwork-based weight generation.
+
+I am conducting a research project on **application-level tool calling for resource-constrained edge devices**.
+
+The central research question is:
+
+**Can a hypernetwork generate useful LoRA adapter weights for a previously unseen application using only that application's manifest, allowing a relatively small language model to perform accurate tool calling for the application's tools without fine-tuning on that new application's examples?**
+
+I need you to construct a complete, carefully designed synthetic dataset for this research.
+
+This is an implementation task, not a request for a proposal. Do not merely explain how to generate the dataset or provide a few sample records. Generate the actual application manifests and training examples, validate them, and save the resulting files.
+
+Use the entire specification below.
+
+---
+
+# PART 1 — RESEARCH OBJECTIVE AND DATASET REQUIREMENTS
+
+## 1.1 Primary task
+
+The primary task is **single-turn, single-tool function calling**.
+
+Given:
+- A user request.
+- The complete tool manifest of an application.
+
+The model must:
+1. Understand the user's request.
+2. Identify the correct tool from the application's available tools.
+3. Extract the required arguments.
+4. Generate exactly one structured tool call.
+
+For example:
+
+User request:
+
+"Find me a flight from Boston to Seattle on December 12 for two passengers."
+
+Expected output:
+
+```json
+{
+  "name": "search_flights",
+  "arguments": {
+    "origin": "Boston",
+    "destination": "Seattle",
+    "departure_date": "2026-12-12",
+    "passengers": 2
+  }
+}
+```
+
+The model will receive the COMPLETE application tool list during training and inference.
+
+It must not receive the identity of the correct target tool as an input.
+
+The expected tool call is the supervision target only.
+
+## 1.2 What the dataset must demonstrate
+
+The dataset must allow us to test whether a hypernetwork can generalize from known applications to previously unseen applications.
+
+During hypernetwork training:
+
+- The hypernetwork receives application manifests for training applications.
+- The training procedure has access to the teacher LoRA adapters trained for those applications.
+- The hypernetwork learns to generate application-specific LoRA weights from the complete manifest.
+
+During inference on an unseen application:
+
+- The application manifest is provided.
+- The generated adapter is produced from the manifest alone.
+- The base LLM receives the user query and complete application tool definitions.
+- The model generates the correct single-tool call.
+
+The hypernetwork must not receive test application examples, test application teacher adapters, or target-tool labels as inputs.
+
+This distinction is essential.
+
+---
+
+# PART 2 — EXACT DATASET SIZE
+
+Generate the following dataset.
+
+## 2.1 Overall numbers
+
+| Measurement | Required count |
+|---|---:|
+| Total applications | 90 |
+| Training applications | 60 |
+| Validation applications | 10 |
+| Held-out testing applications | 20 |
+| Tools per application | Exactly 8 |
+| Total application-specific tool definitions | 720 |
+| Examples per tool | Exactly 40 |
+| Total single-tool-call examples | 28,800 |
+
+## 2.2 Exact split sizes
+
+**Training**
+
+- 60 applications.
+- 8 tools per application.
+- 40 examples per tool.
+- 480 application-specific tool definitions.
+- 19,200 examples.
+
+**Validation**
+
+- 10 applications.
+- 8 tools per application.
+- 40 examples per tool.
+- 80 application-specific tool definitions.
+- 3,200 examples.
+
+**Testing**
+
+- 20 completely held-out applications.
+- 8 tools per application.
+- 40 examples per tool.
+- 160 application-specific tool definitions.
+- 6,400 examples.
+
+Total:
+
+90 applications, 720 tool definitions, and 28,800 examples.
+
+Do not change these numbers.
+
+Each application must have exactly 8 tools.
+
+Each tool must have exactly 40 examples.
+
+Do not generate a smaller dataset and claim that it is complete.
+
+---
+
+# PART 3 — APPLICATION DOMAINS AND APPLICATION DESIGN
+
+## 3.1 Domains
+
+Use exactly 10 broad application domains.
+
+Generate exactly 9 distinct applications in each domain.
+
+Use these domains:
+
+1. Travel and Mobility.
+2. Productivity and Scheduling.
+3. File and Document Management.
+4. E-commerce and Inventory Management.
+5. Personal Finance and Expense Management.
+6. Communication, Contacts, and Customer Support.
+7. Developer Tools and IT Operations.
+8. Smart Home and IoT.
+9. Education and Research.
+10. Media and Content Management.
+
+This results in 90 applications.
+
+## 3.2 Application split distribution
+
+Within EACH domain, allocate:
+
+- 6 applications to training.
+- 1 application to validation.
+- 2 applications to testing.
+
+Therefore:
+
+| Domain | Training | Validation | Testing | Total |
+|---|---:|---:|---:|---:|
+| Each of 10 domains | 6 | 1 | 2 | 9 |
+
+Do this before generating any manifests or examples.
+
+Create and save a complete application catalog with the application IDs and their split assignments.
+
+## 3.3 Application diversity requirements
+
+Applications must be genuinely distinct, not merely renamed versions of one another.
+
+For example, within Travel and Mobility, possible applications could include:
+
+- Flight booking.
+- Hotel reservation.
+- Rail travel.
+- Airport operations.
+- Fleet management.
+- Local transportation.
+- Travel expense management.
+- Cruise management.
+- Car rental.
+
+These are just illustrative concepts. You should create 90 distinct, plausible fictional applications.
+
+Use fictional application names. Do not imitate existing commercial products.
+
+Do not create applications that differ only in name, description, or minor parameter changes.
+
+Applications within the same domain should still have meaningful differences in their functionality, available tools, workflows, and schemas.
+
+## 3.4 Application identity
+
+Each application must have:
+
+- A unique `app_id`.
+- A unique `app_family_id`.
+- An application version.
+- A name.
+- A description.
+- A domain.
+- A coherent collection of 8 tools.
+
+Use lowercase, identifier-friendly application IDs.
+
+For this dataset, assign each application's `app_family_id` the same unique value as its `app_id`.
+
+No application or application family may occur in more than one split.
+
+Test applications must be genuinely unseen application identities, not variations of training applications.
+
+Broad domains may appear in all three splits. The objective is to test generalization to new applications within domains that the model has encountered during training.
+
+---
+
+# PART 4 — APPLICATION MANIFEST FORMAT
+
+Every application must have exactly one complete manifest.
+
+Save each manifest as an individual JSON file:
+
+`manifests/<app_id>.json`
+
+The format must conform to the following structure.
+
+## 4.1 Required top-level fields
+
+Every manifest must contain:
+
+- `schema_version`
+- `app_id`
+- `app_family_id`
+- `app_version`
+- `name`
+- `description`
+- `domain`
+- `tools`
+
+Use:
+
+`schema_version = "1.0"`
+
+Use a valid semantic version such as:
+
+`app_version = "1.0.0"`
+
+## 4.2 Tool definition format
+
+Every tool must have:
+
+- `tool_id`
+- `name`
+- `description`
+- `parameters`
+- `execution`
+
+Tool identifiers and names must be valid function identifiers.
+
+Use:
+- Lowercase snake_case for tool IDs.
+- Lowercase snake_case for function names.
+- A unique tool ID and unique tool name within each application.
+
+Each tool description must clearly explain what the function does and distinguish it from similar functions in the same application.
+
+## 4.3 Parameter schema requirements
+
+Every tool must use a standard JSON Schema object for its parameters.
+
+The root of the parameter schema must look like:
+
+```json
+{
+  "type": "object",
+  "properties": {},
+  "required": [],
+  "additionalProperties": false
+}
+```
+
+Use standard JSON Schema types:
+
+- string
+- integer
+- number
+- boolean
+- array
+- object
+
+Use descriptions for every parameter.
+
+Use appropriate validation keywords, where applicable:
+
+- `enum`
+- `default`
+- `minimum`
+- `maximum`
+- `minLength`
+- `maxLength`
+- `format`
+- `pattern`
+- `items`
+
+Use nested objects and arrays occasionally to provide meaningful schema diversity, but keep the majority of schemas straightforward enough for a 0.5B-parameter model to handle.
+
+Do not use `"type": "dict"`.
+
+Do not generate malformed schemas.
+
+Do not use external `$ref` dependencies.
+
+Use `additionalProperties: false` for parameter objects unless there is a specific and justified need otherwise.
+
+Each tool should generally have 2–5 parameters. Some variation is encouraged.
+
+Every tool must have at least one optional property or an enumerated property so the dataset can exercise optional argument handling, enum choices, and defaults.
+
+The required parameter list must correctly reflect which fields are mandatory.
+
+Optional parameters must not be placed in `required`.
+
+## 4.4 Execution policy
+
+Each tool must also contain an `execution` object:
+
+```json
+{
+  "risk_level": "read_only",
+  "requires_confirmation": false,
+  "permission_scopes": [
+    "flights.search"
+  ],
+  "timeout_seconds": 10
+}
+```
+
+Use only these risk levels:
+
+- `read_only`
+- `low`
+- `medium`
+- `high`
+
+Use a boolean for `requires_confirmation`.
+
+Use an array of permission scopes.
+
+Use a timeout between 1 and 300 seconds.
+
+Assign reasonable permission scopes and risk levels.
+
+For example:
+
+- Searching for flights: read_only.
+- Creating a task: low.
+- Updating account configuration: medium.
+- Deleting a file or cancelling an important booking: high and normally requires confirmation.
+
+These are metadata fields, not instructions to execute real actions.
+
+Do not generate executable code, credentials, real API keys, or external service endpoints.
+
+## 4.5 Example application manifest
+
+The following is an illustrative excerpt from a TravelPilot application. It contains two example tools to demonstrate the format. Your actual manifests must contain exactly 8 tools each.
+
+```json
+{
+  "schema_version": "1.0",
+  "app_id": "travelpilot",
+  "app_family_id": "travelpilot",
+  "app_version": "1.0.0",
+  "name": "TravelPilot",
+  "description": "A travel management application for searching flights, managing bookings, and organizing travel details.",
+  "domain": "travel",
+  "instructions": "Use the available tools to manage travel-related requests.",
+  "tools": [
+    {
+      "tool_id": "search_flights",
+      "name": "search_flights",
+      "description": "Search available flights between two airports for a specified departure date and passenger count.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Departure city or airport."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city or airport."
+          },
+          "departure_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Departure date in YYYY-MM-DD format."
+          },
+          "passengers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "default": 1,
+            "description": "Number of passengers."
+          },
+          "cabin_class": {
+            "type": "string",
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ],
+            "default": "economy",
+            "description": "Preferred cabin class."
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "flights.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "get_booking_status",
+      "name": "get_booking_status",
+      "description": "Retrieve the current status and details of an existing travel booking using its booking reference.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_reference": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Unique booking reference."
+          },
+          "include_passenger_details": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to include passenger information."
+          }
+        },
+        "required": [
+          "booking_reference"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "bookings.read"
+        ],
+        "timeout_seconds": 10
+      }
+    }
+  ]
+}
+```
+
+Important: these two tools are examples of the required structure, not a fixed tool inventory. Develop a complete, coherent eight-tool collection for every application.
+
+---
+
+# PART 5 — GENERATING THE SINGLE-TOOL-CALL EXAMPLES
+
+This is the most important part of the dataset.
+
+Generate exactly 40 examples for every individual tool.
+
+Each example must contain:
+
+1. One natural-language user request.
+2. Exactly one target tool call.
+3. A structured arguments object.
+4. An association with the correct application ID and version.
+
+There must be exactly one user message and exactly one target call in the primary dataset.
+
+Do not generate multi-tool calls.
+
+Do not generate multi-turn conversations.
+
+Do not generate clarification examples.
+
+Do not generate no-tool examples.
+
+Do not generate refusal examples.
+
+Those can be explored in a later extension. The current benchmark must concentrate on single-tool calling.
+
+## 5.1 The 40-example distribution for EACH tool
+
+Use this exact distribution.
+
+### Type A — Direct and straightforward requests: 10 examples
+
+Generate 10 clear requests that directly express the functionality of the tool.
+
+Example:
+
+Tool: `search_flights`
+
+Request:
+
+"Find flights from Boston to Seattle on December 12."
+
+Target:
+
+```json
+{
+  "name": "search_flights",
+  "arguments": {
+    "origin": "Boston",
+    "destination": "Seattle",
+    "departure_date": "2026-12-12"
+  }
+}
+```
+
+Use different entities, values, and combinations.
+
+Do not make all ten examples minor variations of the same sentence.
+
+### Type B — Paraphrased and conversational requests: 10 examples
+
+Generate 10 naturally varied requests for the same underlying function.
+
+Examples:
+
+- "I need to get to Seattle from Boston on December 12. Can you look at flights?"
+- "Could you check what flights are available from Boston to Seattle on December 12?"
+- "Help me find an air ticket from Boston to Seattle for December 12."
+
+Use natural language, not repetitive template substitution.
+
+Some requests can be informal, but they must still clearly communicate the intended action and required values.
+
+### Type C — Argument coverage and value variation: 8 examples
+
+Generate 8 examples that exercise different combinations of arguments.
+
+Cover:
+
+- Different values for required arguments.
+- Multiple parameters supplied together.
+- Numeric arguments.
+- Boolean arguments.
+- Dates and times.
+- Array or nested-object arguments where the schema contains them.
+- Boundary values within the allowed schema constraints.
+
+Do not violate parameter constraints.
+
+Where a parameter has a minimum or maximum, include valid values near those boundaries when meaningful.
+
+The corresponding target arguments must accurately represent the user request.
+
+### Type D — Optional parameters, enums, and defaults: 6 examples
+
+Generate 6 requests that exercise optional parameter behavior.
+
+Cover:
+- Explicitly supplied optional parameters.
+- Enum selections.
+- Alternative enum values.
+- Omitted optional parameters.
+- Parameters with defaults.
+- Combinations of required and optional parameters.
+
+If an optional argument is omitted from the user request, do not invent its value.
+
+A schema default may be applied by the underlying tool implementation. Do not unnecessarily insert arbitrary defaults into the target arguments.
+
+All calls must remain valid under the JSON Schema.
+
+### Type E — Distinguishing similar tools: 6 examples
+
+This category is especially important.
+
+Each application contains 8 tools, and some tools should have related functionality.
+
+Generate examples that require choosing the correct function among similar sibling tools.
+
+For instance, an application may contain:
+
+- `search_flights`
+- `get_flight_details`
+- `get_flight_status`
+- `cancel_booking`
+
+The request should make clear which specific action is intended.
+
+Examples:
+
+- "Find available flights from Boston to Seattle." → `search_flights`
+- "Show me the details of flight AA123." → `get_flight_details`
+- "Check whether flight AA123 is delayed." → `get_flight_status`
+- "Cancel booking AB12345." → `cancel_booking`
+
+Generate examples for each tool that distinguish it from the other relevant tools.
+
+Avoid ambiguous requests.
+
+The user should provide enough information for one unambiguous target tool call.
+
+## 5.2 Total distribution
+
+For every tool:
+
+| Example category | Count |
+|---|---:|
+| Direct requests | 10 |
+| Conversational paraphrases | 10 |
+| Argument coverage | 8 |
+| Optional parameters, enums, defaults | 6 |
+| Similar-tool disambiguation | 6 |
+| **Total per tool** | **40** |
+
+Across all 720 tools, this produces exactly 28,800 records.
+
+## 5.3 Natural-language quality requirements
+
+The user requests must be realistic and varied.
+
+Avoid:
+- Repeating the function description word-for-word.
+- Using identical sentence templates with only city names changed.
+- Generating obviously artificial prompts.
+- Making every request start with "Please".
+- Reusing the same values excessively.
+- Creating requests that require knowledge not present in the request or manifest.
+
+Include natural variations such as:
+- Direct imperative requests.
+- Questions.
+- Polite requests.
+- Conversational wording.
+- Short requests.
+- Moderately detailed requests.
+
+Do not sacrifice semantic clarity for linguistic creativity.
+
+## 5.4 Argument correctness
+
+Every required argument must have a value that is explicitly provided by the user request.
+
+If the user request does not supply a required argument, do not fabricate it.
+
+Since the primary dataset contains only executable single-call examples, design each user request to contain all necessary information.
+
+Optional arguments can be omitted when they are not specified.
+
+All values must:
+- Have the correct JSON type.
+- Respect enum restrictions.
+- Respect minimum and maximum constraints.
+- Respect patterns and formats.
+- Satisfy required properties.
+- Avoid unexpected additional fields.
+
+For example, if `passengers` is an integer, do not generate `"passengers": "two"`.
+
+If `departure_date` requires ISO format, generate a valid date such as `"2026-12-12"`.
+
+---
+
+# PART 6 — TRAINING RECORD FORMAT
+
+Every example must conform to the following normalized training-record format.
+
+Save records as JSON Lines files: one JSON object per line.
+
+Every training record must contain exactly these top-level fields:
+
+- `record_id`
+- `app_id`
+- `app_version`
+- `messages`
+- `target`
+- `metadata`
+
+The only optional top-level field from the supported record format is `conversation_id`.
+
+Do not add arbitrary custom fields.
+
+## 6.1 Example training record
+
+```json
+{
+  "record_id": "travelpilot-search-flights-direct-0001",
+  "app_id": "travelpilot",
+  "app_version": "1.0.0",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Find me a flight from Boston to Seattle on December 12 for two passengers."
+    }
+  ],
+  "target": {
+    "kind": "tool_call",
+    "calls": [
+      {
+        "name": "search_flights",
+        "arguments": {
+          "origin": "Boston",
+          "destination": "Seattle",
+          "departure_date": "2026-12-12",
+          "passengers": 2
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "source_dataset": "claude_synthetic_v1",
+    "synthetic": true,
+    "quality_flags": [
+      "example_type:argument_coverage"
+    ]
+  }
+}
+```
+
+## 6.2 Important separation between input and target
+
+The user request must appear in `messages`.
+
+The expected tool call must appear in `target.calls`.
+
+Do not include the expected function name or expected arguments inside the user message.
+
+Do not include an assistant message that reveals the correct target tool.
+
+Do not put the target tool name into an input-only system or developer instruction.
+
+The complete application manifest will be retrieved separately using `app_id` and `app_version` when assembling model inputs.
+
+This means the model receives all 8 tool definitions, not just the target tool definition.
+
+The training record is not supposed to duplicate the manifest.
+
+## 6.3 Exact requirements for `target`
+
+Every record must have:
+
+```json
+{
+  "kind": "tool_call",
+  "calls": [
+    {
+      "name": "exact_manifest_tool_name",
+      "arguments": {}
+    }
+  ]
+}
+```
+
+The calls array must contain exactly one item.
+
+No other target kinds are permitted in this dataset.
+
+## 6.4 Metadata
+
+Use:
+
+```json
+{
+  "source_dataset": "claude_synthetic_v1",
+  "synthetic": true,
+  "quality_flags": [
+    "example_type:direct"
+  ]
+}
+```
+
+Use one of these quality flags, according to the example category:
+
+- `example_type:direct`
+- `example_type:paraphrase`
+- `example_type:argument_coverage`
+- `example_type:optional_enum_default`
+- `example_type:tool_disambiguation`
+
+Do not add license claims or invented source attribution.
+
+---
+
+# PART 7 — IMPORTANT DATASET QUALITY REQUIREMENTS
+
+The dataset must be designed for research, not merely to maximize its size.
+
+## 7.1 Complete application manifests
+
+Every manifest must include all 8 tools associated with its application.
+
+Do not generate one-tool manifests.
+
+Do not generate a separate application for every tool.
+
+Do not use the target-tool identity to construct the model input.
+
+## 7.2 Tool diversity
+
+The 720 application-specific tool definitions should cover a meaningful variety of functions and schemas.
+
+Across the dataset, include:
+- Retrieval tools.
+- Search tools.
+- Listing tools.
+- Creation tools.
+- Modification tools.
+- Deletion or cancellation tools.
+- Scheduling tools.
+- Comparison tools.
+- Filtering tools.
+- Status and detail retrieval tools.
+- Domain-specific operations.
+
+Across schemas, include:
+- Required and optional properties.
+- String arguments.
+- Integer arguments.
+- Number arguments.
+- Boolean arguments.
+- Enumerated arguments.
+- Arrays.
+- Nested objects.
+- Date and datetime values.
+- Sensible numerical constraints.
+
+Do not make every tool a variation of `create`, `get`, `update`, and `delete`.
+
+## 7.3 Avoid duplicate applications
+
+Application identities must be unique.
+
+Do not create the same underlying application in multiple splits.
+
+Avoid trivial renaming.
+
+Do not place alternate versions of an application in training and testing.
+
+## 7.4 Avoid duplicate examples
+
+Within each tool, examples must be genuinely distinct.
+
+Exact duplicate requests are prohibited.
+
+Near-duplicate templates should be avoided.
+
+Do not generate 40 examples by substituting a city, date, or product name into the same sentence.
+
+Across the complete dataset, avoid exact duplicates even across different applications.
+
+## 7.5 No target leakage
+
+The target function name and arguments belong only in the supervision target.
+
+The model's input should consist of:
+- The user's message.
+- The complete tool schemas from the associated application manifest.
+- The standard model/system instructions used by the eventual inference pipeline.
+
+The model must determine the correct function itself.
+
+## 7.6 No hidden context
+
+All required information must be available in the one user message.
+
+Do not generate examples that require previous conversations, hidden user preferences, unprovided account details, or external database knowledge.
+
+---
+
+# PART 8 — VALIDATION REQUIREMENTS
+
+Validation is mandatory.
+
+Do not consider the dataset complete simply because the JSON is syntactically valid.
+
+Validate both manifest structure and individual examples.
+
+## 8.1 Manifest validation
+
+For every manifest:
+
+- Verify required top-level fields.
+- Verify the schema version.
+- Verify application identifiers.
+- Verify semantic version formatting.
+- Verify exactly 8 tools.
+- Verify unique tool IDs.
+- Verify unique function names within the application.
+- Verify each tool has all required fields.
+- Verify parameter schemas are valid JSON Schema.
+- Verify every required parameter is declared.
+- Verify execution risk levels are allowed.
+- Verify confirmation flags are booleans.
+- Verify permission scopes are arrays of strings.
+- Verify timeout values are within 1–300 seconds.
+
+## 8.2 Training-record validation
+
+For every record:
+
+- Verify all required fields.
+- Verify the application ID exists.
+- Verify the application version matches its manifest.
+- Verify exactly one user message.
+- Verify the user message is nonempty.
+- Verify target kind is `tool_call`.
+- Verify the calls array contains exactly one function call.
+- Verify the target function exists in the application's manifest.
+- Verify arguments are a JSON object.
+- Verify all required arguments exist.
+- Verify every argument satisfies its JSON Schema.
+- Verify no unexpected arguments are present.
+- Verify the record ID is globally unique.
+
+## 8.3 Semantic validation
+
+Perform an additional semantic quality check.
+
+For each example, ask:
+
+1. Does the user actually request the function represented by the target?
+2. Do the target arguments accurately reflect the user request?
+3. Are any argument values invented?
+4. Is the target function appropriate among all 8 available tools?
+5. Could a similarly named sibling function be equally appropriate?
+6. Does the request contain enough information to construct the target call?
+7. Is the request a single action?
+
+Do not accept examples with misleading or ambiguous wording.
+
+Use a separate critic pass when possible, but do not let the critic modify validated records without revalidation.
+
+If semantic validation is uncertain, reject the record and regenerate it.
+
+## 8.4 Quality-report requirements
+
+Produce a machine-readable validation report containing:
+
+- Total manifests.
+- Total applications per split.
+- Total tool definitions.
+- Total records per split.
+- Examples per application.
+- Examples per tool.
+- Number of structurally valid manifests.
+- Number of structurally valid records.
+- Number of schema-valid calls.
+- Number of semantically rejected records.
+- Number of duplicates removed.
+- Final accepted record count.
+- Any remaining quality concerns.
+
+The final accepted dataset must have:
+
+- 90 valid manifests.
+- 720 application-specific tool definitions.
+- 19,200 accepted training records.
+- 3,200 accepted validation records.
+- 6,400 accepted test records.
+- 28,800 accepted records in total.
+
+If a generated example is rejected, regenerate it until the required counts are satisfied.
+
+Never silently replace a requested count with a smaller count.
+
+Do not claim zero errors unless validation has actually been performed.
+
+---
+
+# PART 9 — APPLICATION SPLITTING AND LEAKAGE PREVENTION
+
+The split must happen at the application level.
+
+The same application ID and application family must never appear across multiple splits.
+
+Use the application catalog to define the split before generating examples.
+
+The validation and testing applications are not part of hypernetwork training.
+
+The validation and test examples are used only for model evaluation.
+
+Do not use test application examples to train:
+- Teacher LoRAs.
+- The hypernetwork.
+- Manifest encoders.
+- Tool-selection classifiers.
+- Any other trainable component.
+
+The test manifests may be provided during inference, because manifest conditioning is the intended inference mechanism.
+
+Do not mix examples randomly across splits.
+
+---
+
+# PART 10 — OUTPUT FILES AND DIRECTORY STRUCTURE
+
+Create an actual downloadable directory or ZIP archive.
+
+Preferred archive name:
+
+`edge_tool_dataset_v1.zip`
+
+Use this structure:
+
+```text
+edge_tool_dataset_v1/
+│
+├── manifests/
+│   ├── application_001.json
+│   ├── application_002.json
+│   ├── ...
+│   └── application_090.json
+│
+├── data/
+│   ├── train.jsonl
+│   ├── validation.jsonl
+│   └── test.jsonl
+│
+├── metadata/
+│   ├── application_catalog.json
+│   ├── split_assignments.json
+│   ├── dataset_summary.json
+│   ├── validation_report.json
+│   └── per_tool_example_counts.json
+│
+└── README.md
+```
+
+The JSONL files must contain one valid JSON record per line.
+
+Every record must be traceable to its manifest using `app_id` and `app_version`.
+
+The application catalog must list:
+- Application ID.
+- Application family ID.
+- Application name.
+- Domain.
+- Split.
+- Number of tools.
+- Number of examples.
+
+The README must explain:
+- Dataset structure.
+- Record schema.
+- Manifest schema.
+- Split design.
+- Example categories.
+- How to load the JSONL files.
+- How records are associated with their application manifests.
+- Validation performed.
+- Known limitations.
+
+The final ZIP must contain the actual completed records, not scripts or instructions in place of data.
+
+You may also save a separate per-application JSONL file if useful for inspection, but the three consolidated split files are mandatory.
+
+---
+
+# PART 11 — GENERATION EXECUTION STRATEGY
+
+Generate the whole dataset, but manage generation in controlled batches to maintain consistency and avoid truncation.
+
+Follow this execution order:
+
+### Step 1: Create the application catalog
+
+Generate all 90 distinct application briefs.
+
+Assign all split labels.
+
+Verify:
+- 10 domains.
+- 9 applications per domain.
+- 6 training applications per domain.
+- 1 validation application per domain.
+- 2 testing applications per domain.
+
+Lock this catalog before further generation.
+
+### Step 2: Generate all manifests
+
+Generate all 90 complete application manifests.
+
+Each application must have exactly 8 tools.
+
+Validate the manifests before generating any training examples.
+
+If a manifest is invalid, repair or regenerate it.
+
+### Step 3: Generate training examples
+
+For each training application:
+- Generate 40 examples for each of the 8 tools.
+- Save the records.
+- Validate them.
+- Ensure exactly 320 accepted examples for that application.
+
+Repeat for all 60 training applications.
+
+### Step 4: Generate validation examples
+
+Repeat the same procedure for all 10 validation applications.
+
+### Step 5: Generate testing examples
+
+Repeat the same procedure for all 20 held-out test applications.
+
+### Step 6: Aggregate and validate
+
+Combine examples into the three required JSONL files.
+
+Check every count.
+
+Check every application ID and split assignment.
+
+Check all tool names against manifests.
+
+Check argument schemas.
+
+Check record uniqueness.
+
+Run the final audit.
+
+### Step 7: Package
+
+Create the ZIP archive containing the complete dataset.
+
+Do not stop after generating a few applications.
+
+Do not stop after generating example records.
+
+Do not substitute a dataset-generation script for the actual requested dataset unless you are technically unable to create the data files. If file generation is not supported in the current environment, state that limitation clearly rather than falsely claiming completion.
+
+If generation must be processed in batches, continue until the entire requested dataset is produced. Maintain a persistent progress ledger so that records are not lost or duplicated between batches.
+
+---
+
+# PART 12 — FINAL COMPLETION CHECKLIST
+
+Before reporting completion, verify this table:
+
+| Validation item | Required result |
+|---|---:|
+| Distinct applications | 90 |
+| Training applications | 60 |
+| Validation applications | 10 |
+| Testing applications | 20 |
+| Tools per application | 8 |
+| Application-specific tool definitions | 720 |
+| Examples per tool | 40 |
+| Training records | 19,200 |
+| Validation records | 3,200 |
+| Testing records | 6,400 |
+| Total records | 28,800 |
+| Invalid final manifests | 0 |
+| Invalid final records | 0 |
+| Invalid argument schemas | 0 |
+| Duplicate record IDs | 0 |
+| Application split overlaps | 0 |
+| Multi-call examples in primary dataset | 0 |
+| No-tool examples in primary dataset | 0 |
+| Clarification examples in primary dataset | 0 |
+
+If any required value does not match, do not declare completion.
+
+Report the actual numbers and explain what remains.
+
+---
+
+# FINAL INSTRUCTIONS
+
+Prioritize data quality, structural consistency, application diversity, and correct single-tool-call supervision.
+
+The goal is not to create 28,800 superficial examples. The goal is to construct a scientifically useful dataset that allows us to train application-specific LoRA teachers and subsequently train a manifest-conditioned hypernetwork.
+
+The distinction between applications, tools, and examples is fundamental.
+
+**The hypernetwork must learn at the application level. The language model must learn to select tools at the example level.**
+
+Generate the complete dataset, validate it, package it, and provide the downloadable archive and validation summary.
+
+Do not provide only a plan, an example, or a partial dataset.

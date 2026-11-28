@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "app_id": "langpath",
+  "app_family_id": "langpath",
+  "app_version": "1.0.0",
+  "name": "LangPath",
+  "description": "Learn a language: vocabulary, speaking practice, grammar drills and progress tracking.",
+  "domain": "education",
+  "instructions": "Use the available tools to learn a language: vocabulary, speaking practice, grammar drills and progress tracking.",
+  "tools": [
+    {
+      "tool_id": "learn_vocabulary",
+      "name": "learn_vocabulary",
+      "description": "Learn new vocabulary words in a language at a level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.learn"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "practice_speaking",
+      "name": "practice_speaking",
+      "description": "Practice speaking in a language for a set time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.practice"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "drill_grammar",
+      "name": "drill_grammar",
+      "description": "Drill grammar rules in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.drill"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_fluency_progress",
+      "name": "track_fluency_progress",
+      "description": "Track fluency progress in a language as a percentage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "review_vocabulary",
+      "name": "review_vocabulary",
+      "description": "Review vocabulary words learned in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.review"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "test_listening",
+      "name": "test_listening",
+      "description": "Test listening comprehension in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.test"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "recommend_next_lesson",
+      "name": "recommend_next_lesson",
+      "description": "Recommend the next lesson in a language course.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_learning_report",
+      "name": "generate_learning_report",
+      "description": "Generate a language learning report with vocabulary learned, speaking minutes and fluency progress.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

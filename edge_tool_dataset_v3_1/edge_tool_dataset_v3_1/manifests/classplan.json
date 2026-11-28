@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "app_id": "classplan",
+  "app_family_id": "classplan",
+  "app_version": "1.0.0",
+  "name": "ClassPlan",
+  "description": "Plan lessons: objectives, activities, materials and timing.",
+  "domain": "education",
+  "instructions": "Use the available tools to plan lessons: objectives, activities, materials and timing.",
+  "tools": [
+    {
+      "tool_id": "plan_lesson",
+      "name": "plan_lesson",
+      "description": "Plan a lesson for a course on a date with objectives.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          }
+        },
+        "required": [
+          "course_name",
+          "lesson_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.plan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "sequence_lesson_activities",
+      "name": "sequence_lesson_activities",
+      "description": "Sequence activities within a lesson by duration.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.sequence"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "prepare_lesson_materials",
+      "name": "prepare_lesson_materials",
+      "description": "Prepare materials for a lesson, such as handouts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          }
+        },
+        "required": [
+          "course_name",
+          "lesson_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.prepare"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_lesson_objectives",
+      "name": "set_lesson_objectives",
+      "description": "Set learning objectives for a lesson.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "grade_level": {
+            "type": "string",
+            "description": "Grade level.",
+            "enum": [
+              "6",
+              "8",
+              "10",
+              "12"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "time_lesson",
+      "name": "time_lesson",
+      "description": "Time the parts of a lesson to fit the period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.time"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "adapt_lesson_for_level",
+      "name": "adapt_lesson_for_level",
+      "description": "Adapt a lesson for a different grade level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "grade_level": {
+            "type": "string",
+            "description": "Grade level.",
+            "enum": [
+              "6",
+              "8",
+              "10",
+              "12"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          }
+        },
+        "required": [
+          "course_name",
+          "grade_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.adapt"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "share_lesson_plan",
+      "name": "share_lesson_plan",
+      "description": "Share a lesson plan with colleagues.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "course_name",
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.share"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_weekly_plan",
+      "name": "generate_weekly_plan",
+      "description": "Generate a weekly lesson plan for a course.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

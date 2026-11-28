@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "app_id": "voyageledger",
+  "app_family_id": "voyageledger",
+  "app_version": "1.0.0",
+  "name": "VoyageLedger",
+  "description": "Turn travel spending into compliant expense reports: categorization, policy checks, currency conversion and budgets.",
+  "domain": "travel",
+  "instructions": "Use the available tools to turn travel spending into compliant expense reports: categorization, policy checks, currency conversion and budgets.",
+  "tools": [
+    {
+      "tool_id": "categorize_travel_expense",
+      "name": "categorize_travel_expense",
+      "description": "Categorize a travel expense by type, amount and merchant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expense_type": {
+            "type": "string",
+            "description": "Expense type.",
+            "enum": [
+              "flight",
+              "hotel",
+              "meal",
+              "taxi",
+              "conference"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "expense_type",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.categorize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "audit_expense_policy",
+      "name": "audit_expense_policy",
+      "description": "Audit a set of expenses against a company travel policy for violations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "policy_name": {
+            "type": "string",
+            "description": "Policy name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          }
+        },
+        "required": [
+          "policy_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "convert_currency_amount",
+      "name": "convert_currency_amount",
+      "description": "Convert an expense amount from one currency to another at the trip rate.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code.",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "INR"
+            ]
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.convert"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "estimate_trip_budget",
+      "name": "estimate_trip_budget",
+      "description": "Estimate the budget needed for a trip given purpose, days and destination.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "trip_purpose": {
+            "type": "string",
+            "description": "Purpose of the trip.",
+            "enum": [
+              "business",
+              "leisure",
+              "family_visit",
+              "conference"
+            ]
+          },
+          "budget_amount": {
+            "type": "number",
+            "description": "Budget amount in dollars.",
+            "minimum": 100,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "destination",
+          "rental_days"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_duplicate_receipts",
+      "name": "detect_duplicate_receipts",
+      "description": "Detect duplicate receipts submitted for the same expense.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "receipt_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_expense_report",
+      "name": "generate_expense_report",
+      "description": "Generate a travel expense report listing expenses by type with policy flags.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "destination",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "flag_policy_violation",
+      "name": "flag_policy_violation",
+      "description": "Flag a specific expense that violates the travel policy, with the reason.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expense_type": {
+            "type": "string",
+            "description": "Expense type.",
+            "enum": [
+              "flight",
+              "hotel",
+              "meal",
+              "taxi",
+              "conference"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "policy_name": {
+            "type": "string",
+            "description": "Policy name."
+          },
+          "return_reason": {
+            "type": "string",
+            "description": "Reason for the return.",
+            "enum": [
+              "damaged",
+              "wrong_item",
+              "late_delivery",
+              "changed_mind"
+            ]
+          }
+        },
+        "required": [
+          "expense_type",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_exchange_rate",
+      "name": "retrieve_exchange_rate",
+      "description": "Retrieve the exchange rate used for a currency on a trip date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Currency code.",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "INR"
+            ]
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "currency",
+          "transaction_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

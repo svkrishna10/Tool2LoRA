@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "app_id": "fleetwise",
+  "app_family_id": "fleetwise",
+  "app_version": "1.0.0",
+  "name": "FleetWise",
+  "description": "Keep a vehicle fleet running: maintenance scheduling, fuel tracking, driver hours and fault detection.",
+  "domain": "travel",
+  "instructions": "Use the available tools to keep a vehicle fleet running: maintenance scheduling, fuel tracking, driver hours and fault detection.",
+  "tools": [
+    {
+      "tool_id": "schedule_vehicle_maintenance",
+      "name": "schedule_vehicle_maintenance",
+      "description": "Schedule maintenance for a vehicle by type and odometer reading.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "Device identifier."
+          },
+          "maintenance_type": {
+            "type": "string",
+            "description": "Type of maintenance.",
+            "enum": [
+              "oil_change",
+              "tire_rotation",
+              "brake_check",
+              "inspection"
+            ]
+          },
+          "odometer_km": {
+            "type": "integer",
+            "description": "Odometer reading in kilometers.",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "device_id",
+          "maintenance_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_fuel_consumption",
+      "name": "track_fuel_consumption",
+      "description": "Track fuel consumption for a vehicle over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "Device identifier."
+          },
+          "fuel_type": {
+            "type": "string",
+            "description": "Fuel type.",
+            "enum": [
+              "petrol",
+              "diesel",
+              "electric",
+              "hybrid"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "device_id",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "assign_driver_routes",
+      "name": "assign_driver_routes",
+      "description": "Assign a driver to a route for a given day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "driver_name": {
+            "type": "string",
+            "description": "Driver name."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          }
+        },
+        "required": [
+          "driver_name",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.assign"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "detect_vehicle_faults",
+      "name": "detect_vehicle_faults",
+      "description": "Detect faults reported by a vehicle's telemetry, such as brake or engine warnings.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "Device identifier."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "device_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "optimize_fleet_utilization",
+      "name": "optimize_fleet_utilization",
+      "description": "Optimize how vehicles are used across routes to reduce idle time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          }
+        },
+        "required": [
+          "warehouse_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.optimize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "monitor_driver_hours",
+      "name": "monitor_driver_hours",
+      "description": "Monitor how many hours a driver has worked against the legal limit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "driver_name": {
+            "type": "string",
+            "description": "Driver name."
+          },
+          "driver_hours": {
+            "type": "number",
+            "description": "Driver hours worked.",
+            "minimum": 0,
+            "maximum": 14
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "driver_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_maintenance_cost",
+      "name": "estimate_maintenance_cost",
+      "description": "Estimate the cost of a maintenance job for a vehicle.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "Device identifier."
+          },
+          "maintenance_type": {
+            "type": "string",
+            "description": "Type of maintenance.",
+            "enum": [
+              "oil_change",
+              "tire_rotation",
+              "brake_check",
+              "inspection"
+            ]
+          },
+          "odometer_km": {
+            "type": "integer",
+            "description": "Odometer reading in kilometers.",
+            "minimum": 0,
+            "maximum": 500000
+          }
+        },
+        "required": [
+          "device_id",
+          "maintenance_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_vehicle_telemetry",
+      "name": "retrieve_vehicle_telemetry",
+      "description": "Retrieve the latest telemetry readings for a vehicle, such as speed and fuel level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "Device identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Time window.",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          }
+        },
+        "required": [
+          "device_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

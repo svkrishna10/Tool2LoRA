@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0",
+  "app_id": "newswire",
+  "app_family_id": "newswire",
+  "app_version": "1.0.0",
+  "name": "NewsWire",
+  "description": "Follow the news: topics, alerts, summaries and source comparison.",
+  "domain": "media",
+  "instructions": "Use the available tools to follow the news: topics, alerts, summaries and source comparison.",
+  "tools": [
+    {
+      "tool_id": "follow_news_topic",
+      "name": "follow_news_topic",
+      "description": "Follow a news topic to get updates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.follow"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "summarize_article",
+      "name": "summarize_article",
+      "description": "Summarize a news article on a topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_news_sources",
+      "name": "compare_news_sources",
+      "description": "Compare how two sources cover the same topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_news_alert",
+      "name": "set_news_alert",
+      "description": "Set a news alert for a topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Whether to send a notification."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_articles_by_topic",
+      "name": "find_articles_by_topic",
+      "description": "Find articles on a topic from a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "article_topic",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_developing_story",
+      "name": "track_developing_story",
+      "description": "Track a developing story over days.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "filter_news_by_language",
+      "name": "filter_news_by_language",
+      "description": "Filter news on a topic by language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.filter"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_news_digest",
+      "name": "generate_news_digest",
+      "description": "Generate a daily news digest summarizing top stories on a topic with source links.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "article_topic": {
+            "type": "string",
+            "description": "Article topic."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "article_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

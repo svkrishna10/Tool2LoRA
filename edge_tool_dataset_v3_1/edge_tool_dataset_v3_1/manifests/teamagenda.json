@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "app_id": "teamagenda",
+  "app_family_id": "teamagenda",
+  "app_version": "1.0.0",
+  "name": "TeamAgenda",
+  "description": "Coordinate a team across time zones: capacity, on-call, updates and meeting load.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to coordinate a team across time zones: capacity, on-call, updates and meeting load.",
+  "tools": [
+    {
+      "tool_id": "rotate_meeting_facilitator",
+      "name": "rotate_meeting_facilitator",
+      "description": "Rotate the meeting facilitator role among team members.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "facilitator_name": {
+            "type": "string",
+            "description": "Meeting facilitator."
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.rotate"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "collect_team_updates",
+      "name": "collect_team_updates",
+      "description": "Collect weekly updates from a team for a given week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "update_week": {
+            "type": "string",
+            "description": "Week the update covers.",
+            "format": "date"
+          },
+          "template_name": {
+            "type": "string",
+            "description": "Template name."
+          }
+        },
+        "required": [
+          "group_name",
+          "update_week"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.collect"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_team_capacity",
+      "name": "track_team_capacity",
+      "description": "Track a team's capacity as a percentage for a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "capacity_percent": {
+            "type": "integer",
+            "description": "Team capacity percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "update_week": {
+            "type": "string",
+            "description": "Week the update covers.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "assign_on_call",
+      "name": "assign_on_call",
+      "description": "Assign an on-call rotation to a team member for a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "group_name",
+          "assignee"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.assign"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "measure_meeting_load",
+      "name": "measure_meeting_load",
+      "description": "Measure how many hours a team spends in meetings in a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "group_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "draft_team_announcement",
+      "name": "draft_team_announcement",
+      "description": "Draft an announcement for a team about a change or event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.draft"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "coordinate_time_zones",
+      "name": "coordinate_time_zones",
+      "description": "Coordinate a meeting time across team members in different time zones.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "Time zone.",
+            "enum": [
+              "EST",
+              "PST",
+              "GMT",
+              "IST",
+              "CET"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "group_name",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.coordinate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "summarize_team_feedback",
+      "name": "summarize_team_feedback",
+      "description": "Summarize feedback collected from a team after a project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "template_name": {
+            "type": "string",
+            "description": "Template name."
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

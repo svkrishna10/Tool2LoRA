@@ -1,0 +1,17 @@
+{
+  "method": "Jaccard similarity on lowercased word sets of tool descriptions (cross-app pairs only); application similarity = Jaccard on capability sets.",
+  "tool_description_jaccard": {
+    "mean": 0.0687,
+    "p95": 0.1538,
+    "max": 0.5714,
+    "max_pair": [
+      "meetplan/extract_action_items",
+      "noteforge/extract_action_items_from_note"
+    ]
+  },
+  "duplicate_tool_descriptions": 0,
+  "application_capability_jaccard": {
+    "mean": 0.0,
+    "max": 0.0667
+  }
+}

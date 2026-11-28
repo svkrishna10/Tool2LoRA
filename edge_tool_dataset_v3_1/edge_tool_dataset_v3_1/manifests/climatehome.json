@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "app_id": "climatehome",
+  "app_family_id": "climatehome",
+  "app_version": "1.0.0",
+  "name": "ClimateHome",
+  "description": "Keep the home comfortable efficiently: thermostat schedules, humidity, zones and energy.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to keep the home comfortable efficiently: thermostat schedules, humidity, zones and energy.",
+  "tools": [
+    {
+      "tool_id": "set_thermostat_schedule",
+      "name": "set_thermostat_schedule",
+      "description": "Set a thermostat schedule for a room by days and temperature.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "room_name",
+          "temperature_c"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "balance_room_temperatures",
+      "name": "balance_room_temperatures",
+      "description": "Balance temperatures across rooms in a home.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          },
+          "humidity_percent": {
+            "type": "integer",
+            "description": "Humidity percent.",
+            "minimum": 20,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.balance"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "control_humidity",
+      "name": "control_humidity",
+      "description": "Control humidity in a room to a target percent.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "humidity_percent": {
+            "type": "integer",
+            "description": "Humidity percent.",
+            "minimum": 20,
+            "maximum": 90
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "room_name",
+          "humidity_percent"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_heating_energy",
+      "name": "measure_heating_energy",
+      "description": "Measure heating energy used in a room over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "room_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_temperature_swings",
+      "name": "detect_temperature_swings",
+      "description": "Detect large temperature swings in a room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_eco_temperature",
+      "name": "recommend_eco_temperature",
+      "description": "Recommend an energy-saving temperature for a room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_sensor_readings",
+      "name": "retrieve_sensor_readings",
+      "description": "Retrieve temperature and humidity readings from a sensor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "description": "Sensor identifier."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "sensor_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_climate_report",
+      "name": "generate_climate_report",
+      "description": "Generate a climate report for a home with temperature ranges, humidity and heating energy.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0",
+  "app_id": "contactbook",
+  "app_family_id": "contactbook",
+  "app_version": "1.0.0",
+  "name": "ContactBook",
+  "description": "Keep contacts clean: deduplicate, enrich, group and find the right person fast.",
+  "domain": "communication",
+  "instructions": "Use the available tools to keep contacts clean: deduplicate, enrich, group and find the right person fast.",
+  "tools": [
+    {
+      "tool_id": "deduplicate_contacts",
+      "name": "deduplicate_contacts",
+      "description": "Deduplicate contacts with the same name and email.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "email_address": {
+            "type": "string",
+            "description": "Email address."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.deduplicate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "enrich_contact_details",
+      "name": "enrich_contact_details",
+      "description": "Enrich a contact with company and role details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "email_address": {
+            "type": "string",
+            "description": "Email address."
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.enrich"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "group_contacts",
+      "name": "group_contacts",
+      "description": "Group contacts by company or team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "email_address": {
+            "type": "string",
+            "description": "Email address."
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.group"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_contact_by_company",
+      "name": "find_contact_by_company",
+      "description": "Find contacts working at a company.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "update_contact_info",
+      "name": "update_contact_info",
+      "description": "Update a contact's phone number or email.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number."
+          },
+          "email_address": {
+            "type": "string",
+            "description": "Email address."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.update"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "detect_outdated_contacts",
+      "name": "detect_outdated_contacts",
+      "description": "Detect contacts whose details have not been updated in a year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "export_contact_list",
+      "name": "export_contact_list",
+      "description": "Export a contact list for a group in a chosen format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.export"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "merge_contact_records",
+      "name": "merge_contact_records",
+      "description": "Merge two contact records for the same person.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "email_address": {
+            "type": "string",
+            "description": "Email address."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.merge"
+        ],
+        "timeout_seconds": 30
+      }
+    }
+  ]
+}

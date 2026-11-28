@@ -1,0 +1,15 @@
+{
+  "total_applications": 90,
+  "total_tools": 720,
+  "total_records": 28800,
+  "records_per_split": {
+    "train": 19200,
+    "validation": 3200,
+    "test": 6400
+  },
+  "apps_per_split": {
+    "train": 60,
+    "validation": 10,
+    "test": 20
+  }
+}

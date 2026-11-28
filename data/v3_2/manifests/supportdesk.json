@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "app_id": "supportdesk",
+  "app_family_id": "supportdesk",
+  "app_version": "1.0.0",
+  "name": "SupportDesk",
+  "description": "Resolve support tickets: triage, prioritize, escalate, measure satisfaction and find answers.",
+  "domain": "communication",
+  "instructions": "Use the available tools to resolve support tickets: triage, prioritize, escalate, measure satisfaction and find answers.",
+  "tools": [
+    {
+      "tool_id": "triage_ticket_queue",
+      "name": "triage_ticket_queue",
+      "description": "Sort the support queue so the oldest severe tickets come first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.triage"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "prioritize_tickets",
+      "name": "prioritize_tickets",
+      "description": "Prioritize tickets by severity and customer impact.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          },
+          "satisfaction_score": {
+            "type": "integer",
+            "description": "Satisfaction score out of 5.",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.prioritize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "escalate_ticket",
+      "name": "escalate_ticket",
+      "description": "Escalate a ticket to a higher tier with a reason.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          },
+          "escalation_level": {
+            "type": "string",
+            "description": "Escalation level.",
+            "enum": [
+              "tier_1",
+              "tier_2",
+              "tier_3"
+            ]
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "ticket_id",
+          "escalation_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.escalate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_satisfaction",
+      "name": "measure_satisfaction",
+      "description": "Measure customer satisfaction for resolved tickets.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          },
+          "satisfaction_score": {
+            "type": "integer",
+            "description": "Satisfaction score out of 5.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_knowledge_article",
+      "name": "find_knowledge_article",
+      "description": "Find a knowledge-base article answering an issue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          }
+        },
+        "required": [
+          "issue_summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_ticket_history",
+      "name": "summarize_ticket_history",
+      "description": "Brief the next agent on a ticket's history, attempts and open questions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "escalation_level": {
+            "type": "string",
+            "description": "Escalation level.",
+            "enum": [
+              "tier_1",
+              "tier_2",
+              "tier_3"
+            ]
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_repeat_issues",
+      "name": "detect_repeat_issues",
+      "description": "Detect repeat issues reported by many customers.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "Support ticket identifier."
+          }
+        },
+        "required": [
+          "issue_summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_support_report",
+      "name": "generate_support_report",
+      "description": "Generate a weekly support report with ticket volume, resolution time and satisfaction scores.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

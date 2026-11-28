@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "app_id": "bookwise",
+  "app_family_id": "bookwise",
+  "app_version": "1.0.0",
+  "name": "BookWise",
+  "description": "Track reading: books read, goals, recommendations and notes.",
+  "domain": "media",
+  "instructions": "Use the available tools to track reading: books read, goals, recommendations and notes.",
+  "tools": [
+    {
+      "tool_id": "track_books_read",
+      "name": "track_books_read",
+      "description": "Track books read in a year by genre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_reading_goal",
+      "name": "set_reading_goal",
+      "description": "Set a reading goal for a year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "archive_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "recommend_books",
+      "name": "recommend_books",
+      "description": "Recommend books in a genre for a reader.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "reading_level": {
+            "type": "string",
+            "description": "Reading level.",
+            "enum": [
+              "elementary",
+              "middle",
+              "high",
+              "college"
+            ]
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "take_reading_notes",
+      "name": "take_reading_notes",
+      "description": "Take notes on a book while reading.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          }
+        },
+        "required": [
+          "book_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.take"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_reading_progress",
+      "name": "measure_reading_progress",
+      "description": "Measure reading progress toward a yearly goal.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "archive_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_books_by_author",
+      "name": "find_books_by_author",
+      "description": "Find books by an author.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "author_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "rate_book",
+      "name": "rate_book",
+      "description": "Rate a book after finishing it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "rating_min": {
+            "type": "number",
+            "description": "Minimum star rating.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "book_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.rate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_reading_summary",
+      "name": "generate_reading_summary",
+      "description": "Generate a yearly reading summary listing books finished, pages read and favorite genres.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "archive_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

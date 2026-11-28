@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "app_id": "snackrun",
+  "app_family_id": "snackrun",
+  "app_version": "1.0.0",
+  "name": "Snackrun",
+  "description": "Order food delivery from nearby restaurants.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to order food delivery from nearby restaurants.",
+  "tools": [
+    {
+      "tool_id": "search_restaurants",
+      "name": "search_restaurants",
+      "description": "Search nearby restaurants by dish or cuisine, optionally filtered by price and delivery time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dish": {
+            "type": "string",
+            "description": "Dish or food the user wants, e.g. 'veggie burrito'."
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "Cuisine type.",
+            "enum": [
+              "mexican",
+              "italian",
+              "indian",
+              "thai",
+              "japanese",
+              "american",
+              "chinese",
+              "mediterranean"
+            ]
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price per item in dollars.",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "max_delivery_minutes": {
+            "type": "integer",
+            "description": "Maximum delivery time in minutes.",
+            "minimum": 10,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "dish"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "app.read"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "view_menu",
+      "name": "view_menu",
+      "description": "Open a restaurant's menu, optionally only one menu section.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "restaurant_name": {
+            "type": "string",
+            "description": "Restaurant name."
+          },
+          "section": {
+            "type": "string",
+            "description": "Menu section.",
+            "enum": [
+              "mains",
+              "sides",
+              "drinks",
+              "desserts"
+            ]
+          }
+        },
+        "required": [
+          "restaurant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "app.read"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "add_to_cart",
+      "name": "add_to_cart",
+      "description": "Add a menu item from a restaurant to the cart.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "restaurant_name": {
+            "type": "string",
+            "description": "Restaurant name."
+          },
+          "item_name": {
+            "type": "string",
+            "description": "Menu item name."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "How many.",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 1
+          },
+          "special_instructions": {
+            "type": "string",
+            "description": "Notes for the kitchen."
+          }
+        },
+        "required": [
+          "restaurant_name",
+          "item_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "cart.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "checkout_order",
+      "name": "checkout_order",
+      "description": "Place the order for everything in the cart and pay with the saved method.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tip_percent": {
+            "type": "integer",
+            "description": "Tip for the courier in percent.",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "delivery_option": {
+            "type": "string",
+            "description": "Delivery speed.",
+            "enum": [
+              "standard",
+              "priority",
+              "scheduled"
+            ]
+          },
+          "scheduled_time": {
+            "type": "string",
+            "description": "Delivery time HH:MM when scheduled.",
+            "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "high",
+        "requires_confirmation": true,
+        "permission_scopes": [
+          "orders.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_order",
+      "name": "track_order",
+      "description": "Show live courier status and ETA for an existing order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order ID like SR-12345.",
+            "pattern": "^SR-[0-9]{5}$"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "app.read"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "rate_order",
+      "name": "rate_order",
+      "description": "Rate a delivered order and leave an optional comment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order ID like SR-12345.",
+            "pattern": "^SR-[0-9]{5}$"
+          },
+          "stars": {
+            "type": "integer",
+            "description": "Rating 1-5.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional review text."
+          }
+        },
+        "required": [
+          "order_id",
+          "stars"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "reviews.write"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

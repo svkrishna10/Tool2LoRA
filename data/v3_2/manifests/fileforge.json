@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "app_id": "fileforge",
+  "app_family_id": "fileforge",
+  "app_version": "1.0.0",
+  "name": "FileForge",
+  "description": "Reshape files: convert formats, compress, merge, split, rename in bulk and remove duplicates.",
+  "domain": "files",
+  "instructions": "Use the available tools to reshape files: convert formats, compress, merge, split, rename in bulk and remove duplicates.",
+  "tools": [
+    {
+      "tool_id": "convert_file_format",
+      "name": "convert_file_format",
+      "description": "Convert a file into another format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "target_format": {
+            "type": "string",
+            "description": "Target file format.",
+            "enum": [
+              "pdf",
+              "docx",
+              "csv",
+              "png",
+              "mp4"
+            ]
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "file_name",
+          "target_format"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.convert"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "compress_file",
+      "name": "compress_file",
+      "description": "Compress a file at a chosen compression level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "compression_level": {
+            "type": "string",
+            "description": "Compression level.",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.compress"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "rename_files_batch",
+      "name": "rename_files_batch",
+      "description": "Rename a batch of files in a folder by adding a prefix or suffix.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "file_type": {
+            "type": "string",
+            "description": "File type.",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "png",
+              "txt"
+            ]
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.rename"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_duplicate_files",
+      "name": "detect_duplicate_files",
+      "description": "Detect duplicate files in a folder above a similarity threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "similarity_threshold": {
+            "type": "number",
+            "description": "Similarity threshold percent.",
+            "minimum": 50,
+            "maximum": 100
+          },
+          "file_type": {
+            "type": "string",
+            "description": "File type.",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "png",
+              "txt"
+            ]
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "merge_files",
+      "name": "merge_files",
+      "description": "Merge several files into one combined file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "target_format": {
+            "type": "string",
+            "description": "Target file format.",
+            "enum": [
+              "pdf",
+              "docx",
+              "csv",
+              "png",
+              "mp4"
+            ]
+          }
+        },
+        "required": [
+          "folder_path",
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.merge"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "split_large_file",
+      "name": "split_large_file",
+      "description": "Split a large file into smaller parts of a chosen size.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.split"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "validate_file_integrity",
+      "name": "validate_file_integrity",
+      "description": "Validate a file's integrity by checking its size and format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "file_type": {
+            "type": "string",
+            "description": "File type.",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "png",
+              "txt"
+            ]
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.validate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "organize_files_by_date",
+      "name": "organize_files_by_date",
+      "description": "Organize files in a folder into subfolders by year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "file_type": {
+            "type": "string",
+            "description": "File type.",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "png",
+              "txt"
+            ]
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.organize"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

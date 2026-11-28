@@ -1,0 +1,4491 @@
+[
+  {
+    "app_id": "skyroute",
+    "app_family_id": "skyroute",
+    "name": "SkyRoute",
+    "domain": "travel",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Frequent flyers and travel planners comparing flights",
+    "core_purpose": "Help travelers compare flight itineraries, understand fare rules and baggage allowances, and recover from disruptions.",
+    "main_entities": [
+      "flights",
+      "fares",
+      "baggage allowances",
+      "connections",
+      "airline restrictions"
+    ],
+    "core_workflows": [
+      "Search itineraries and compare fares",
+      "Check baggage allowance and fare conditions",
+      "Detect disruptions and find alternative connections",
+      "Evaluate connection-time risk"
+    ],
+    "differs_from_domain_peers": "The only travel app focused on fare analysis and disruption recovery rather than booking a flight.",
+    "capabilities": [
+      "search_flight_itineraries",
+      "calculate_fare_difference",
+      "check_baggage_allowance",
+      "detect_flight_disruption",
+      "find_alternative_connections",
+      "evaluate_connection_risk",
+      "compare_fare_conditions",
+      "retrieve_airline_restrictions"
+    ],
+    "app_specific_capabilities": [
+      "search_flight_itineraries",
+      "calculate_fare_difference",
+      "check_baggage_allowance",
+      "detect_flight_disruption",
+      "find_alternative_connections",
+      "evaluate_connection_risk",
+      "compare_fare_conditions",
+      "retrieve_airline_restrictions"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "stayhaven",
+    "app_family_id": "stayhaven",
+    "name": "StayHaven",
+    "domain": "travel",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Travelers choosing where to stay",
+    "core_purpose": "Help travelers find and compare places to stay, understand cancellation terms and estimate the full cost of a stay.",
+    "main_entities": [
+      "hotels",
+      "rooms",
+      "rates",
+      "amenities",
+      "cancellation policies"
+    ],
+    "core_workflows": [
+      "Search stays by city and dates",
+      "Compare room rates and amenities",
+      "Evaluate cancellation policy",
+      "Estimate the total cost of a stay"
+    ],
+    "differs_from_domain_peers": "Focused on the stay itself \u2014 rates, rooms, amenities and cancellation terms \u2014 not on transport.",
+    "capabilities": [
+      "search_hotel_stays",
+      "compare_room_rates",
+      "evaluate_cancellation_policy",
+      "find_family_friendly_stays",
+      "estimate_total_stay_cost",
+      "check_amenity_availability",
+      "recommend_nearby_stays",
+      "retrieve_hotel_policies"
+    ],
+    "app_specific_capabilities": [
+      "search_hotel_stays",
+      "compare_room_rates",
+      "evaluate_cancellation_policy",
+      "find_family_friendly_stays",
+      "estimate_total_stay_cost",
+      "check_amenity_availability",
+      "recommend_nearby_stays",
+      "retrieve_hotel_policies"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "raillink",
+    "app_family_id": "raillink",
+    "name": "RailLink",
+    "domain": "travel",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Rail passengers planning train journeys",
+    "core_purpose": "Help rail passengers plan journeys, understand carriage facilities and cope with service changes.",
+    "main_entities": [
+      "trains",
+      "routes",
+      "carriages",
+      "platforms",
+      "timetables",
+      "fare products"
+    ],
+    "core_workflows": [
+      "Search train routes and times",
+      "Check carriage facilities and accessible seating",
+      "Handle disruptions and timetable changes",
+      "Compare regional fare products"
+    ],
+    "differs_from_domain_peers": "The only travel app built around rail: platforms, carriages, regional fare products and timetable changes.",
+    "capabilities": [
+      "search_train_routes",
+      "check_carriage_facilities",
+      "find_accessible_seating",
+      "retrieve_platform_assignments",
+      "detect_rail_disruption",
+      "compare_regional_fares",
+      "assess_transfer_risk",
+      "retrieve_timetable_changes"
+    ],
+    "app_specific_capabilities": [
+      "search_train_routes",
+      "check_carriage_facilities",
+      "find_accessible_seating",
+      "retrieve_platform_assignments",
+      "detect_rail_disruption",
+      "compare_regional_fares",
+      "assess_transfer_risk",
+      "retrieve_timetable_changes"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "airportops",
+    "app_family_id": "airportops",
+    "name": "AirportOps",
+    "domain": "travel",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Airport ground operations staff",
+    "core_purpose": "Coordinate airport ground operations: gates, baggage belts, ground services, runways and turnaround milestones.",
+    "main_entities": [
+      "gates",
+      "baggage belts",
+      "ground services",
+      "runways",
+      "turnarounds",
+      "alerts"
+    ],
+    "core_workflows": [
+      "Assign gates and detect conflicts",
+      "Track baggage belts and ground services",
+      "Monitor aircraft turnaround milestones",
+      "Inspect runway availability and alerts"
+    ],
+    "differs_from_domain_peers": "An operations tool for airport staff, not a passenger app \u2014 its tools assign, dispatch and monitor rather than search and book.",
+    "capabilities": [
+      "assign_gate",
+      "track_baggage_belt",
+      "dispatch_ground_service",
+      "inspect_runway_availability",
+      "monitor_turnaround_milestones",
+      "detect_gate_conflict",
+      "estimate_boarding_readiness",
+      "retrieve_operational_alerts"
+    ],
+    "app_specific_capabilities": [
+      "assign_gate",
+      "track_baggage_belt",
+      "dispatch_ground_service",
+      "inspect_runway_availability",
+      "monitor_turnaround_milestones",
+      "detect_gate_conflict",
+      "estimate_boarding_readiness",
+      "retrieve_operational_alerts"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "fleetwise",
+    "app_family_id": "fleetwise",
+    "name": "FleetWise",
+    "domain": "travel",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Fleet managers overseeing company vehicles",
+    "core_purpose": "Keep a vehicle fleet running: maintenance scheduling, fuel tracking, driver hours and fault detection.",
+    "main_entities": [
+      "vehicles",
+      "drivers",
+      "maintenance",
+      "fuel",
+      "routes",
+      "telemetry"
+    ],
+    "core_workflows": [
+      "Schedule maintenance by odometer and type",
+      "Track fuel consumption per vehicle",
+      "Monitor driver hours and assign routes",
+      "Detect faults and estimate repair costs"
+    ],
+    "differs_from_domain_peers": "Manages a fleet of vehicles over time, not a single trip \u2014 maintenance, fuel and driver-hours are its core.",
+    "capabilities": [
+      "schedule_vehicle_maintenance",
+      "track_fuel_consumption",
+      "assign_driver_routes",
+      "detect_vehicle_faults",
+      "optimize_fleet_utilization",
+      "monitor_driver_hours",
+      "estimate_maintenance_cost",
+      "retrieve_vehicle_telemetry"
+    ],
+    "app_specific_capabilities": [
+      "schedule_vehicle_maintenance",
+      "track_fuel_consumption",
+      "assign_driver_routes",
+      "detect_vehicle_faults",
+      "optimize_fleet_utilization",
+      "monitor_driver_hours",
+      "estimate_maintenance_cost",
+      "retrieve_vehicle_telemetry"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "cityride",
+    "app_family_id": "cityride",
+    "name": "CityRide",
+    "domain": "travel",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "City dwellers booking short rides",
+    "core_purpose": "Help riders get across town: fare estimates, nearby drivers, ride options and receipts.",
+    "main_entities": [
+      "rides",
+      "drivers",
+      "fares",
+      "surge pricing",
+      "receipts"
+    ],
+    "core_workflows": [
+      "Estimate a ride fare",
+      "Find nearby drivers and compare ride options",
+      "Track arrival and schedule pickups",
+      "Rate the ride and get the receipt"
+    ],
+    "differs_from_domain_peers": "Short urban rides with surge pricing and driver matching \u2014 a different problem from intercity travel.",
+    "capabilities": [
+      "estimate_ride_fare",
+      "find_nearby_drivers",
+      "compare_ride_options",
+      "track_ride_arrival",
+      "rate_ride_experience",
+      "schedule_ride_pickup",
+      "detect_surge_pricing",
+      "retrieve_ride_receipt"
+    ],
+    "app_specific_capabilities": [
+      "estimate_ride_fare",
+      "find_nearby_drivers",
+      "compare_ride_options",
+      "track_ride_arrival",
+      "rate_ride_experience",
+      "schedule_ride_pickup",
+      "detect_surge_pricing",
+      "retrieve_ride_receipt"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "voyageledger",
+    "app_family_id": "voyageledger",
+    "name": "VoyageLedger",
+    "domain": "travel",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Business travelers filing travel expenses",
+    "core_purpose": "Turn travel spending into compliant expense reports: categorization, policy checks, currency conversion and budgets.",
+    "main_entities": [
+      "expenses",
+      "receipts",
+      "policies",
+      "currencies",
+      "trip budgets"
+    ],
+    "core_workflows": [
+      "Categorize travel expenses",
+      "Audit expenses against company policy",
+      "Convert currencies and estimate trip budgets",
+      "Detect duplicate receipts and policy violations"
+    ],
+    "differs_from_domain_peers": "A finance-flavoured travel app: it audits spending against policy rather than booking travel.",
+    "capabilities": [
+      "categorize_travel_expense",
+      "audit_expense_policy",
+      "convert_currency_amount",
+      "estimate_trip_budget",
+      "detect_duplicate_receipts",
+      "generate_expense_report",
+      "flag_policy_violation",
+      "retrieve_exchange_rate"
+    ],
+    "app_specific_capabilities": [
+      "categorize_travel_expense",
+      "audit_expense_policy",
+      "convert_currency_amount",
+      "estimate_trip_budget",
+      "detect_duplicate_receipts",
+      "generate_expense_report",
+      "flag_policy_violation",
+      "retrieve_exchange_rate"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "cruiseway",
+    "app_family_id": "cruiseway",
+    "name": "CruiseWay",
+    "domain": "travel",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Cruise passengers planning a sailing",
+    "core_purpose": "Help cruise passengers choose a sailing, cabin and excursions, and understand embarkation requirements.",
+    "main_entities": [
+      "cruises",
+      "cabins",
+      "ports",
+      "excursions",
+      "onboard packages"
+    ],
+    "core_workflows": [
+      "Search cruise itineraries",
+      "Compare cabin categories and onboard packages",
+      "Check port schedules and embarkation requirements",
+      "Find shore excursions"
+    ],
+    "differs_from_domain_peers": "Sea travel with ports, cabins and shore excursions \u2014 none of the flight/hotel tools fit it.",
+    "capabilities": [
+      "search_cruise_itineraries",
+      "compare_cabin_categories",
+      "check_port_schedules",
+      "evaluate_onboard_packages",
+      "detect_itinerary_changes",
+      "estimate_cruise_cost",
+      "find_shore_excursions",
+      "retrieve_embarkation_requirements"
+    ],
+    "app_specific_capabilities": [
+      "search_cruise_itineraries",
+      "compare_cabin_categories",
+      "check_port_schedules",
+      "evaluate_onboard_packages",
+      "detect_itinerary_changes",
+      "estimate_cruise_cost",
+      "find_shore_excursions",
+      "retrieve_embarkation_requirements"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "search_cruise_itineraries",
+        "compare_cabin_categories",
+        "check_port_schedules",
+        "evaluate_onboard_packages",
+        "detect_itinerary_changes",
+        "estimate_cruise_cost",
+        "find_shore_excursions",
+        "retrieve_embarkation_requirements"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "drivehire",
+    "app_family_id": "drivehire",
+    "name": "DriveHire",
+    "domain": "travel",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Travelers renting a car",
+    "core_purpose": "Help renters compare rental rates, choose insurance and fuel policies, and understand rental terms.",
+    "main_entities": [
+      "rentals",
+      "vehicles",
+      "insurance",
+      "fuel policies",
+      "pickup locations"
+    ],
+    "core_workflows": [
+      "Compare rental rates by vehicle type",
+      "Check vehicle availability at pickup locations",
+      "Choose insurance and fuel policy",
+      "Understand rental restrictions and terms"
+    ],
+    "differs_from_domain_peers": "Car rental economics \u2014 daily rates, insurance tiers and fuel policies \u2014 not flight or hotel booking.",
+    "capabilities": [
+      "compare_rental_rates",
+      "check_vehicle_availability",
+      "estimate_rental_cost",
+      "select_insurance_coverage",
+      "find_pickup_locations",
+      "evaluate_fuel_policy",
+      "detect_rental_restrictions",
+      "retrieve_rental_terms"
+    ],
+    "app_specific_capabilities": [
+      "compare_rental_rates",
+      "check_vehicle_availability",
+      "estimate_rental_cost",
+      "select_insurance_coverage",
+      "find_pickup_locations",
+      "evaluate_fuel_policy",
+      "detect_rental_restrictions",
+      "retrieve_rental_terms"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "compare_rental_rates",
+        "check_vehicle_availability",
+        "estimate_rental_cost",
+        "select_insurance_coverage",
+        "find_pickup_locations",
+        "evaluate_fuel_policy",
+        "detect_rental_restrictions",
+        "retrieve_rental_terms"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "taskflow",
+    "app_family_id": "taskflow",
+    "name": "TaskFlow",
+    "domain": "productivity",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Knowledge workers managing many tasks",
+    "core_purpose": "Help people prioritize, estimate and track tasks, find dependencies and plan each day.",
+    "main_entities": [
+      "tasks",
+      "priorities",
+      "dependencies",
+      "daily plans"
+    ],
+    "core_workflows": [
+      "Prioritize the backlog",
+      "Estimate effort and detect overdue work",
+      "Find dependencies between tasks",
+      "Build a daily plan"
+    ],
+    "differs_from_domain_peers": "Task triage and daily planning \u2014 prioritization and dependency analysis, not just task storage.",
+    "capabilities": [
+      "prioritize_task_backlog",
+      "estimate_task_effort",
+      "detect_overdue_tasks",
+      "reassign_task",
+      "break_down_task",
+      "track_task_progress",
+      "find_task_dependencies",
+      "generate_daily_plan"
+    ],
+    "app_specific_capabilities": [
+      "prioritize_task_backlog",
+      "estimate_task_effort",
+      "detect_overdue_tasks",
+      "reassign_task",
+      "break_down_task",
+      "track_task_progress",
+      "find_task_dependencies",
+      "generate_daily_plan"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "meetplan",
+    "app_family_id": "meetplan",
+    "name": "MeetPlan",
+    "domain": "productivity",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People who spend their day in meetings",
+    "core_purpose": "Make meetings cheaper and sharper: find free time, draft agendas, detect conflicts and summarize outcomes.",
+    "main_entities": [
+      "meetings",
+      "agendas",
+      "attendees",
+      "conflicts",
+      "notes"
+    ],
+    "core_workflows": [
+      "Find a time that works for everyone",
+      "Draft an agenda and brief",
+      "Detect conflicts and cost",
+      "Summarize what was decided"
+    ],
+    "differs_from_domain_peers": "Meeting economics and preparation \u2014 cost, conflicts and agendas \u2014 not calendar storage.",
+    "capabilities": [
+      "find_free_time",
+      "draft_meeting_agenda",
+      "summarize_meeting_notes",
+      "detect_meeting_conflicts",
+      "calculate_meeting_cost",
+      "recommend_meeting_length",
+      "prepare_meeting_brief",
+      "extract_action_items"
+    ],
+    "app_specific_capabilities": [
+      "find_free_time",
+      "draft_meeting_agenda",
+      "summarize_meeting_notes",
+      "detect_meeting_conflicts",
+      "calculate_meeting_cost",
+      "recommend_meeting_length",
+      "prepare_meeting_brief",
+      "extract_action_items"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "noteforge",
+    "app_family_id": "noteforge",
+    "name": "NoteForge",
+    "domain": "productivity",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Researchers and writers keeping notes",
+    "core_purpose": "Turn scattered notes into usable knowledge: summaries, links, action items and organized folders.",
+    "main_entities": [
+      "notes",
+      "folders",
+      "tags",
+      "links",
+      "action items"
+    ],
+    "core_workflows": [
+      "Summarize and extract from notes",
+      "Link related notes together",
+      "Organize notes into folders",
+      "Convert notes into tasks"
+    ],
+    "differs_from_domain_peers": "Note sense-making \u2014 linking, summarizing and extracting \u2014 not file storage.",
+    "capabilities": [
+      "summarize_note",
+      "extract_action_items_from_note",
+      "link_related_notes",
+      "convert_note_to_task",
+      "search_notes_by_keyword",
+      "organize_note_folders",
+      "export_note",
+      "detect_duplicate_notes"
+    ],
+    "app_specific_capabilities": [
+      "summarize_note",
+      "extract_action_items_from_note",
+      "link_related_notes",
+      "convert_note_to_task",
+      "search_notes_by_keyword",
+      "organize_note_folders",
+      "export_note",
+      "detect_duplicate_notes"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "focusdesk",
+    "app_family_id": "focusdesk",
+    "name": "FocusDesk",
+    "domain": "productivity",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People protecting deep-work time",
+    "core_purpose": "Help people focus: timed sessions, distraction blocking, deep-work measurement and break scheduling.",
+    "main_entities": [
+      "focus sessions",
+      "distractions",
+      "deep work",
+      "breaks"
+    ],
+    "core_workflows": [
+      "Start a focus session",
+      "Block distractions during focus",
+      "Measure deep-work time",
+      "Schedule breaks and review patterns"
+    ],
+    "differs_from_domain_peers": "Attention management \u2014 measuring and protecting focus \u2014 not task lists.",
+    "capabilities": [
+      "start_focus_session",
+      "analyze_focus_patterns",
+      "block_distractions",
+      "measure_deep_work",
+      "recommend_break_schedule",
+      "track_time_allocation",
+      "detect_context_switching",
+      "generate_focus_report"
+    ],
+    "app_specific_capabilities": [
+      "start_focus_session",
+      "analyze_focus_patterns",
+      "block_distractions",
+      "measure_deep_work",
+      "recommend_break_schedule",
+      "track_time_allocation",
+      "detect_context_switching",
+      "generate_focus_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "teamagenda",
+    "app_family_id": "teamagenda",
+    "name": "TeamAgenda",
+    "domain": "productivity",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Team leads coordinating a distributed team",
+    "core_purpose": "Coordinate a team across time zones: capacity, on-call, updates and meeting load.",
+    "main_entities": [
+      "teams",
+      "capacity",
+      "on-call rotations",
+      "updates",
+      "time zones"
+    ],
+    "core_workflows": [
+      "Track team capacity",
+      "Rotate facilitators and on-call",
+      "Collect weekly updates",
+      "Measure meeting load across time zones"
+    ],
+    "differs_from_domain_peers": "Team coordination across time zones \u2014 capacity and on-call \u2014 not individual scheduling.",
+    "capabilities": [
+      "rotate_meeting_facilitator",
+      "collect_team_updates",
+      "track_team_capacity",
+      "assign_on_call",
+      "measure_meeting_load",
+      "draft_team_announcement",
+      "coordinate_time_zones",
+      "summarize_team_feedback"
+    ],
+    "app_specific_capabilities": [
+      "rotate_meeting_facilitator",
+      "collect_team_updates",
+      "track_team_capacity",
+      "assign_on_call",
+      "measure_meeting_load",
+      "draft_team_announcement",
+      "coordinate_time_zones",
+      "summarize_team_feedback"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "habitrack",
+    "app_family_id": "habitrack",
+    "name": "HabitTrack",
+    "domain": "productivity",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People building daily habits",
+    "core_purpose": "Help people build habits: streaks, consistency analysis, reminders and milestone celebrations.",
+    "main_entities": [
+      "habits",
+      "streaks",
+      "reminders",
+      "milestones"
+    ],
+    "core_workflows": [
+      "Log a habit and track the streak",
+      "Analyze consistency over time",
+      "Set reminders and stack habits",
+      "Celebrate milestones"
+    ],
+    "differs_from_domain_peers": "Behaviour change \u2014 streaks and consistency \u2014 not task completion.",
+    "capabilities": [
+      "log_habit_streak",
+      "analyze_habit_consistency",
+      "recommend_habit_stack",
+      "detect_streak_risk",
+      "compare_habit_progress",
+      "set_habit_reminder",
+      "celebrate_milestone",
+      "generate_habit_report"
+    ],
+    "app_specific_capabilities": [
+      "log_habit_streak",
+      "analyze_habit_consistency",
+      "recommend_habit_stack",
+      "detect_streak_risk",
+      "compare_habit_progress",
+      "set_habit_reminder",
+      "celebrate_milestone",
+      "generate_habit_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "projectpulse",
+    "app_family_id": "projectpulse",
+    "name": "ProjectPulse",
+    "domain": "productivity",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Project managers watching project health",
+    "core_purpose": "Give project managers an early warning system: health, forecasts, blockers, velocity and scope creep.",
+    "main_entities": [
+      "projects",
+      "milestones",
+      "velocity",
+      "blockers",
+      "scope"
+    ],
+    "core_workflows": [
+      "Assess project health",
+      "Forecast completion dates",
+      "Identify blocked work and scope creep",
+      "Recommend resource shifts"
+    ],
+    "differs_from_domain_peers": "Project diagnostics \u2014 forecasting and early warnings \u2014 not day-to-day task tracking.",
+    "capabilities": [
+      "assess_project_health",
+      "forecast_completion_date",
+      "identify_blocked_work",
+      "analyze_team_velocity",
+      "detect_scope_creep",
+      "recommend_resource_shift",
+      "track_milestone_progress",
+      "generate_status_digest"
+    ],
+    "app_specific_capabilities": [
+      "assess_project_health",
+      "forecast_completion_date",
+      "identify_blocked_work",
+      "analyze_team_velocity",
+      "detect_scope_creep",
+      "recommend_resource_shift",
+      "track_milestone_progress",
+      "generate_status_digest"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "timekeeper",
+    "app_family_id": "timekeeper",
+    "name": "TimeKeeper",
+    "domain": "productivity",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Consultants and freelancers billing by the hour",
+    "core_purpose": "Turn hours into accurate invoices: logging, categorization, unbilled-hour detection and timesheets.",
+    "main_entities": [
+      "time entries",
+      "timesheets",
+      "billable hours",
+      "pay periods"
+    ],
+    "core_workflows": [
+      "Log work hours per project",
+      "Categorize entries and find unbilled hours",
+      "Flag overtime",
+      "Generate timesheets and payroll summaries"
+    ],
+    "differs_from_domain_peers": "Billing-grade time tracking \u2014 billable ratios and payroll \u2014 not productivity focus.",
+    "capabilities": [
+      "log_work_hours",
+      "categorize_time_entries",
+      "detect_unbilled_hours",
+      "generate_timesheet",
+      "analyze_billable_ratio",
+      "flag_overtime",
+      "reconcile_time_entries",
+      "export_payroll_summary"
+    ],
+    "app_specific_capabilities": [
+      "log_work_hours",
+      "categorize_time_entries",
+      "detect_unbilled_hours",
+      "generate_timesheet",
+      "analyze_billable_ratio",
+      "flag_overtime",
+      "reconcile_time_entries",
+      "export_payroll_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "log_work_hours",
+        "categorize_time_entries",
+        "detect_unbilled_hours",
+        "generate_timesheet",
+        "analyze_billable_ratio",
+        "flag_overtime",
+        "reconcile_time_entries",
+        "export_payroll_summary"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "goalpath",
+    "app_family_id": "goalpath",
+    "name": "GoalPath",
+    "domain": "productivity",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People pursuing long-term personal goals",
+    "core_purpose": "Help people reach long-term goals: milestones, progress measurement, drift detection and scenario planning.",
+    "main_entities": [
+      "goals",
+      "milestones",
+      "progress",
+      "scenarios"
+    ],
+    "core_workflows": [
+      "Define goal milestones",
+      "Measure progress and detect drift",
+      "Compare scenarios and adjust targets",
+      "Review and celebrate completion"
+    ],
+    "differs_from_domain_peers": "Long-horizon goal pursuit with scenarios and drift \u2014 not daily task lists.",
+    "capabilities": [
+      "define_goal_milestones",
+      "measure_goal_progress",
+      "detect_goal_drift",
+      "recommend_next_step",
+      "compare_goal_scenarios",
+      "celebrate_goal_completion",
+      "adjust_goal_target",
+      "generate_goal_review"
+    ],
+    "app_specific_capabilities": [
+      "define_goal_milestones",
+      "measure_goal_progress",
+      "detect_goal_drift",
+      "recommend_next_step",
+      "compare_goal_scenarios",
+      "celebrate_goal_completion",
+      "adjust_goal_target",
+      "generate_goal_review"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "define_goal_milestones",
+        "measure_goal_progress",
+        "detect_goal_drift",
+        "recommend_next_step",
+        "compare_goal_scenarios",
+        "celebrate_goal_completion",
+        "adjust_goal_target",
+        "generate_goal_review"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "docvault",
+    "app_family_id": "docvault",
+    "name": "DocVault",
+    "domain": "files",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Compliance officers guarding sensitive documents",
+    "core_purpose": "Keep a document vault safe and compliant: classification, sensitive-content detection, expiry and access audits.",
+    "main_entities": [
+      "documents",
+      "classifications",
+      "access logs",
+      "expiry dates"
+    ],
+    "core_workflows": [
+      "Classify incoming documents",
+      "Detect sensitive content",
+      "Set expiry and audit access",
+      "Archive safely"
+    ],
+    "differs_from_domain_peers": "Document governance \u2014 classification and access auditing \u2014 not file conversion or editing.",
+    "capabilities": [
+      "classify_document",
+      "detect_sensitive_content",
+      "set_document_expiry",
+      "audit_document_access",
+      "find_related_documents",
+      "summarize_document",
+      "translate_document",
+      "archive_document"
+    ],
+    "app_specific_capabilities": [
+      "classify_document",
+      "detect_sensitive_content",
+      "set_document_expiry",
+      "audit_document_access",
+      "find_related_documents",
+      "summarize_document",
+      "translate_document",
+      "archive_document"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "fileforge",
+    "app_family_id": "fileforge",
+    "name": "FileForge",
+    "domain": "files",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People wrangling messy file collections",
+    "core_purpose": "Reshape files: convert formats, compress, merge, split, rename in bulk and remove duplicates.",
+    "main_entities": [
+      "files",
+      "formats",
+      "duplicates",
+      "batches"
+    ],
+    "core_workflows": [
+      "Convert and compress files",
+      "Merge and split large files",
+      "Rename files in bulk",
+      "Detect duplicates and validate integrity"
+    ],
+    "differs_from_domain_peers": "File transformation \u2014 formats, sizes and batches \u2014 not document content.",
+    "capabilities": [
+      "convert_file_format",
+      "compress_file",
+      "rename_files_batch",
+      "detect_duplicate_files",
+      "merge_files",
+      "split_large_file",
+      "validate_file_integrity",
+      "organize_files_by_date"
+    ],
+    "app_specific_capabilities": [
+      "convert_file_format",
+      "compress_file",
+      "rename_files_batch",
+      "detect_duplicate_files",
+      "merge_files",
+      "split_large_file",
+      "validate_file_integrity",
+      "organize_files_by_date"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "pdfworks",
+    "app_family_id": "pdfworks",
+    "name": "PdfWorks",
+    "domain": "files",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People working with PDF documents daily",
+    "core_purpose": "Do everything a PDF needs: extract text, merge, split, redact, watermark, fill forms, compress and sign.",
+    "main_entities": [
+      "PDFs",
+      "pages",
+      "forms",
+      "signatures",
+      "redactions"
+    ],
+    "core_workflows": [
+      "Extract and split PDF content",
+      "Redact and watermark sensitive PDFs",
+      "Fill and sign forms",
+      "Compress and merge PDFs"
+    ],
+    "differs_from_domain_peers": "PDF-specific operations \u2014 pages, redactions and signatures \u2014 not generic file handling.",
+    "capabilities": [
+      "extract_pdf_text",
+      "merge_pdfs",
+      "split_pdf_pages",
+      "redact_pdf_content",
+      "add_pdf_watermark",
+      "fill_pdf_form",
+      "compress_pdf",
+      "sign_pdf_document"
+    ],
+    "app_specific_capabilities": [
+      "extract_pdf_text",
+      "merge_pdfs",
+      "split_pdf_pages",
+      "redact_pdf_content",
+      "add_pdf_watermark",
+      "fill_pdf_form",
+      "compress_pdf",
+      "sign_pdf_document"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "scanarchive",
+    "app_family_id": "scanarchive",
+    "name": "ScanArchive",
+    "domain": "files",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Archivists digitizing paper records",
+    "core_purpose": "Digitize paper and keep the archive trustworthy: scanning, OCR, indexing, completeness checks and backups.",
+    "main_entities": [
+      "scans",
+      "archives",
+      "OCR text",
+      "backups"
+    ],
+    "core_workflows": [
+      "Scan and enhance paper documents",
+      "OCR and index the archive",
+      "Verify archive completeness",
+      "Back up and purge expired records"
+    ],
+    "differs_from_domain_peers": "Paper-to-digital archiving with OCR and completeness verification \u2014 not everyday file editing.",
+    "capabilities": [
+      "scan_document",
+      "enhance_scan_quality",
+      "ocr_document",
+      "index_scanned_archive",
+      "verify_archive_completeness",
+      "retrieve_archived_document",
+      "schedule_archive_backup",
+      "purge_expired_archives"
+    ],
+    "app_specific_capabilities": [
+      "scan_document",
+      "enhance_scan_quality",
+      "ocr_document",
+      "index_scanned_archive",
+      "verify_archive_completeness",
+      "retrieve_archived_document",
+      "schedule_archive_backup",
+      "purge_expired_archives"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "cloudcabinet",
+    "app_family_id": "cloudcabinet",
+    "name": "CloudCabinet",
+    "domain": "files",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Teams sharing files in the cloud",
+    "core_purpose": "Manage cloud storage: quotas, sharing links, sync status, permissions, recovery and deduplication.",
+    "main_entities": [
+      "folders",
+      "sharing links",
+      "quotas",
+      "sync jobs"
+    ],
+    "core_workflows": [
+      "Check quota and storage reports",
+      "Share folders with permissions",
+      "Monitor sync and recover deleted files",
+      "Deduplicate cloud files"
+    ],
+    "differs_from_domain_peers": "Cloud collaboration \u2014 sharing, sync and quotas \u2014 not local file editing.",
+    "capabilities": [
+      "check_storage_quota",
+      "share_folder_link",
+      "sync_folder_status",
+      "recover_deleted_file",
+      "set_folder_permissions",
+      "monitor_upload_progress",
+      "deduplicate_cloud_files",
+      "generate_storage_report"
+    ],
+    "app_specific_capabilities": [
+      "check_storage_quota",
+      "share_folder_link",
+      "sync_folder_status",
+      "recover_deleted_file",
+      "set_folder_permissions",
+      "monitor_upload_progress",
+      "deduplicate_cloud_files",
+      "generate_storage_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "textworks",
+    "app_family_id": "textworks",
+    "name": "TextWorks",
+    "domain": "files",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Writers and editors polishing text",
+    "core_purpose": "Polish writing: grammar, rewriting, word counts, translation, plagiarism checks and citations.",
+    "main_entities": [
+      "texts",
+      "paragraphs",
+      "citations",
+      "versions"
+    ],
+    "core_workflows": [
+      "Check grammar and rewrite passages",
+      "Count words and summarize",
+      "Translate and detect plagiarism",
+      "Format citations and compare versions"
+    ],
+    "differs_from_domain_peers": "Language quality \u2014 grammar, style and originality \u2014 not file management.",
+    "capabilities": [
+      "check_grammar",
+      "rewrite_paragraph",
+      "count_words",
+      "translate_text",
+      "summarize_text",
+      "detect_plagiarism",
+      "format_citations",
+      "compare_text_versions"
+    ],
+    "app_specific_capabilities": [
+      "check_grammar",
+      "rewrite_paragraph",
+      "count_words",
+      "translate_text",
+      "summarize_text",
+      "detect_plagiarism",
+      "format_citations",
+      "compare_text_versions"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "sheetmaster",
+    "app_family_id": "sheetmaster",
+    "name": "SheetMaster",
+    "domain": "files",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Analysts working in spreadsheets",
+    "core_purpose": "Make spreadsheets trustworthy: pivot summaries, formula validation, charts, cleaning and trend forecasts.",
+    "main_entities": [
+      "sheets",
+      "formulas",
+      "charts",
+      "trends"
+    ],
+    "core_workflows": [
+      "Summarize data with pivots",
+      "Validate formulas and clean data",
+      "Chart ranges and forecast trends",
+      "Find duplicate rows"
+    ],
+    "differs_from_domain_peers": "Spreadsheet analysis \u2014 pivots, formulas and forecasts \u2014 not document writing.",
+    "capabilities": [
+      "build_pivot_summary",
+      "validate_formula_errors",
+      "chart_data_range",
+      "clean_sheet_data",
+      "forecast_sheet_trend",
+      "find_duplicate_rows",
+      "apply_conditional_format",
+      "import_csv_data"
+    ],
+    "app_specific_capabilities": [
+      "build_pivot_summary",
+      "validate_formula_errors",
+      "chart_data_range",
+      "clean_sheet_data",
+      "forecast_sheet_trend",
+      "find_duplicate_rows",
+      "apply_conditional_format",
+      "import_csv_data"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "mediadocs",
+    "app_family_id": "mediadocs",
+    "name": "MediaDocs",
+    "domain": "files",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Video editors and media producers",
+    "core_purpose": "Work with media files as documents: transcripts, captions, scene detection, audio normalization, clips and quality analysis.",
+    "main_entities": [
+      "videos",
+      "audio tracks",
+      "chapters",
+      "captions",
+      "clips"
+    ],
+    "core_workflows": [
+      "Transcribe audio and generate captions",
+      "Detect scenes and extract chapters",
+      "Normalize audio and create clips",
+      "Analyze media quality and metadata"
+    ],
+    "differs_from_domain_peers": "Media as content \u2014 scenes, chapters, captions and audio levels \u2014 not file storage or text editing.",
+    "capabilities": [
+      "extract_audio_transcript",
+      "generate_accessibility_captions",
+      "detect_scene_changes",
+      "normalize_audio_levels",
+      "extract_highlight_reel",
+      "retrieve_encoding_metadata",
+      "generate_thumbnail_sheet",
+      "analyze_media_quality"
+    ],
+    "app_specific_capabilities": [
+      "extract_audio_transcript",
+      "generate_accessibility_captions",
+      "detect_scene_changes",
+      "normalize_audio_levels",
+      "extract_highlight_reel",
+      "retrieve_encoding_metadata",
+      "analyze_media_quality"
+    ],
+    "shared_capabilities": [
+      "generate_thumbnail_sheet"
+    ],
+    "num_app_specific_tools": 7,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "extract_audio_transcript",
+        "generate_accessibility_captions",
+        "detect_scene_changes",
+        "normalize_audio_levels",
+        "extract_highlight_reel",
+        "retrieve_encoding_metadata",
+        "analyze_media_quality"
+      ],
+      "num_novel_tools": 7
+    }
+  },
+  {
+    "app_id": "versionvault",
+    "app_family_id": "versionvault",
+    "name": "VersionVault",
+    "domain": "files",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Teams co-authoring documents",
+    "core_purpose": "Keep document versions straight: create versions, compare, restore, tag releases and resolve conflicts.",
+    "main_entities": [
+      "versions",
+      "branches",
+      "releases",
+      "conflicts"
+    ],
+    "core_workflows": [
+      "Create and tag document versions",
+      "Compare versions and restore old ones",
+      "Detect and merge conflicts",
+      "Approve version changes"
+    ],
+    "differs_from_domain_peers": "Document version control \u2014 branches, releases and conflicts \u2014 not single-file editing.",
+    "capabilities": [
+      "create_document_version",
+      "compare_document_versions",
+      "restore_previous_version",
+      "tag_release_version",
+      "detect_version_conflicts",
+      "list_version_history",
+      "approve_version_change",
+      "merge_document_branches"
+    ],
+    "app_specific_capabilities": [
+      "create_document_version",
+      "compare_document_versions",
+      "restore_previous_version",
+      "tag_release_version",
+      "detect_version_conflicts",
+      "list_version_history",
+      "approve_version_change",
+      "merge_document_branches"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "create_document_version",
+        "compare_document_versions",
+        "restore_previous_version",
+        "tag_release_version",
+        "detect_version_conflicts",
+        "list_version_history",
+        "approve_version_change",
+        "merge_document_branches"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "shopfront",
+    "app_family_id": "shopfront",
+    "name": "ShopFront",
+    "domain": "ecommerce",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Online store owners merchandising products",
+    "core_purpose": "Sell more: feature products, arrange displays, analyze views, cross-sell and plan promotions.",
+    "main_entities": [
+      "products",
+      "displays",
+      "views",
+      "promotions",
+      "best sellers"
+    ],
+    "core_workflows": [
+      "Feature and arrange products",
+      "Analyze product views",
+      "Recommend cross-sells",
+      "Plan promotions"
+    ],
+    "differs_from_domain_peers": "Storefront merchandising \u2014 what shoppers see and buy \u2014 not warehouse stock.",
+    "capabilities": [
+      "feature_product",
+      "arrange_product_display",
+      "analyze_product_views",
+      "recommend_cross_sell",
+      "update_product_description",
+      "audit_product_images",
+      "track_best_sellers",
+      "plan_promotion"
+    ],
+    "app_specific_capabilities": [
+      "feature_product",
+      "arrange_product_display",
+      "analyze_product_views",
+      "recommend_cross_sell",
+      "update_product_description",
+      "audit_product_images",
+      "track_best_sellers",
+      "plan_promotion"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "stockwise",
+    "app_family_id": "stockwise",
+    "name": "StockWise",
+    "domain": "ecommerce",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Inventory managers keeping shelves stocked",
+    "core_purpose": "Keep inventory right: forecast needs, detect low stock, reconcile counts, find slow movers.",
+    "main_entities": [
+      "stock",
+      "warehouses",
+      "reorder points",
+      "turnover"
+    ],
+    "core_workflows": [
+      "Forecast stock needs",
+      "Detect low stock and reorder points",
+      "Reconcile physical counts",
+      "Flag slow-moving items"
+    ],
+    "differs_from_domain_peers": "Inventory levels and turnover \u2014 quantities and forecasts \u2014 not storefront selling.",
+    "capabilities": [
+      "forecast_stock_needs",
+      "detect_low_stock",
+      "reconcile_inventory",
+      "calculate_reorder_point",
+      "track_stock_turnover",
+      "audit_warehouse_counts",
+      "flag_slow_movers",
+      "generate_stock_report"
+    ],
+    "app_specific_capabilities": [
+      "forecast_stock_needs",
+      "detect_low_stock",
+      "reconcile_inventory",
+      "calculate_reorder_point",
+      "track_stock_turnover",
+      "audit_warehouse_counts",
+      "flag_slow_movers",
+      "generate_stock_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "orderdesk",
+    "app_family_id": "orderdesk",
+    "name": "OrderDesk",
+    "domain": "ecommerce",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Order fulfilment teams shipping orders",
+    "core_purpose": "Get orders out the door: track shipments, split fulfilment, handle delays and backorders.",
+    "main_entities": [
+      "orders",
+      "shipments",
+      "backorders",
+      "packing lists"
+    ],
+    "core_workflows": [
+      "Track shipments",
+      "Split fulfilment across warehouses",
+      "Handle delays and backorders",
+      "Confirm payments and pack orders"
+    ],
+    "differs_from_domain_peers": "Order fulfilment operations \u2014 shipping, splitting and backorders \u2014 not product catalogues.",
+    "capabilities": [
+      "track_order_shipment",
+      "split_order_fulfillment",
+      "detect_delayed_orders",
+      "calculate_shipping_cost",
+      "prioritize_order_queue",
+      "confirm_order_payment",
+      "handle_backorder",
+      "generate_packing_list"
+    ],
+    "app_specific_capabilities": [
+      "track_order_shipment",
+      "split_order_fulfillment",
+      "detect_delayed_orders",
+      "calculate_shipping_cost",
+      "prioritize_order_queue",
+      "confirm_order_payment",
+      "handle_backorder",
+      "generate_packing_list"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "marketbasket",
+    "app_family_id": "marketbasket",
+    "name": "MarketBasket",
+    "domain": "ecommerce",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Shoppers planning weekly groceries",
+    "core_purpose": "Shop smarter: build lists, compare basket prices, find substitutes and track savings.",
+    "main_entities": [
+      "shopping lists",
+      "baskets",
+      "deals",
+      "substitutes"
+    ],
+    "core_workflows": [
+      "Build a shopping list",
+      "Compare basket prices across stores",
+      "Find substitute products",
+      "Track savings and deals"
+    ],
+    "differs_from_domain_peers": "The shopper's side \u2014 lists, prices and savings \u2014 not the seller's inventory.",
+    "capabilities": [
+      "build_shopping_list",
+      "compare_basket_prices",
+      "find_substitute_product",
+      "estimate_delivery_time",
+      "apply_loyalty_discount",
+      "track_basket_savings",
+      "recommend_weekly_deals",
+      "check_store_availability"
+    ],
+    "app_specific_capabilities": [
+      "build_shopping_list",
+      "compare_basket_prices",
+      "find_substitute_product",
+      "estimate_delivery_time",
+      "apply_loyalty_discount",
+      "track_basket_savings",
+      "recommend_weekly_deals",
+      "check_store_availability"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "pricewatch",
+    "app_family_id": "pricewatch",
+    "name": "PriceWatch",
+    "domain": "ecommerce",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Price-conscious shoppers and sellers",
+    "core_purpose": "Watch prices move: track changes, detect drops, compare competitors and time discounts.",
+    "main_entities": [
+      "prices",
+      "competitors",
+      "alerts",
+      "price history"
+    ],
+    "core_workflows": [
+      "Track price changes",
+      "Detect drops and pricing errors",
+      "Compare competitor prices",
+      "Time discounts and alerts"
+    ],
+    "differs_from_domain_peers": "Price movement over time \u2014 drops, history and competitor comparison \u2014 not inventory.",
+    "capabilities": [
+      "track_price_changes",
+      "detect_price_drops",
+      "compare_competitor_prices",
+      "set_price_alert",
+      "analyze_price_history",
+      "recommend_discount_timing",
+      "flag_pricing_errors",
+      "generate_price_report"
+    ],
+    "app_specific_capabilities": [
+      "track_price_changes",
+      "detect_price_drops",
+      "compare_competitor_prices",
+      "set_price_alert",
+      "analyze_price_history",
+      "recommend_discount_timing",
+      "flag_pricing_errors",
+      "generate_price_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "vendorhub",
+    "app_family_id": "vendorhub",
+    "name": "VendorHub",
+    "domain": "ecommerce",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Procurement managers working with suppliers",
+    "core_purpose": "Manage suppliers: evaluate performance, negotiate terms, track deliveries and flag risks.",
+    "main_entities": [
+      "vendors",
+      "quotes",
+      "deliveries",
+      "scorecards"
+    ],
+    "core_workflows": [
+      "Evaluate vendor performance",
+      "Compare quotes and negotiate",
+      "Track deliveries",
+      "Flag vendor risk and compliance"
+    ],
+    "differs_from_domain_peers": "Supplier relationships \u2014 performance, quotes and risk \u2014 not products or orders.",
+    "capabilities": [
+      "evaluate_vendor_performance",
+      "negotiate_vendor_terms",
+      "track_vendor_deliveries",
+      "audit_vendor_compliance",
+      "compare_vendor_quotes",
+      "onboard_new_vendor",
+      "flag_vendor_risk",
+      "generate_vendor_scorecard"
+    ],
+    "app_specific_capabilities": [
+      "evaluate_vendor_performance",
+      "negotiate_vendor_terms",
+      "track_vendor_deliveries",
+      "audit_vendor_compliance",
+      "compare_vendor_quotes",
+      "onboard_new_vendor",
+      "flag_vendor_risk",
+      "generate_vendor_scorecard"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "cartly",
+    "app_family_id": "cartly",
+    "name": "Cartly",
+    "domain": "ecommerce",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "E-commerce managers reducing cart abandonment",
+    "core_purpose": "Fix the checkout: understand why carts are abandoned, recover them and improve conversion.",
+    "main_entities": [
+      "carts",
+      "checkouts",
+      "conversion",
+      "offers"
+    ],
+    "core_workflows": [
+      "Analyze cart abandonment",
+      "Recover abandoned carts",
+      "Detect checkout friction",
+      "Improve conversion with offers"
+    ],
+    "differs_from_domain_peers": "Checkout behaviour \u2014 abandonment and conversion \u2014 not product or inventory management.",
+    "capabilities": [
+      "analyze_cart_abandonment",
+      "recover_abandoned_cart",
+      "recommend_checkout_improvements",
+      "estimate_cart_value",
+      "detect_checkout_friction",
+      "personalize_cart_offers",
+      "track_conversion_rate",
+      "generate_cart_insights"
+    ],
+    "app_specific_capabilities": [
+      "analyze_cart_abandonment",
+      "recover_abandoned_cart",
+      "recommend_checkout_improvements",
+      "estimate_cart_value",
+      "detect_checkout_friction",
+      "personalize_cart_offers",
+      "track_conversion_rate",
+      "generate_cart_insights"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "wareflow",
+    "app_family_id": "wareflow",
+    "name": "WareFlow",
+    "domain": "ecommerce",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Warehouse supervisors running a distribution centre",
+    "core_purpose": "Run the warehouse floor: picking routes, pallet locations, receiving, docks and capacity.",
+    "main_entities": [
+      "pallets",
+      "picking routes",
+      "docks",
+      "capacity"
+    ],
+    "core_workflows": [
+      "Assign picking routes",
+      "Track pallets and docks",
+      "Schedule inbound receiving",
+      "Monitor capacity and errors"
+    ],
+    "differs_from_domain_peers": "Physical warehouse operations \u2014 pallets, docks and picking \u2014 not system inventory counts.",
+    "capabilities": [
+      "assign_picking_routes",
+      "optimize_warehouse_layout",
+      "track_pallet_locations",
+      "schedule_inbound_receiving",
+      "detect_picking_errors",
+      "monitor_warehouse_capacity",
+      "coordinate_shipping_docks",
+      "generate_warehouse_report"
+    ],
+    "app_specific_capabilities": [
+      "assign_picking_routes",
+      "optimize_warehouse_layout",
+      "track_pallet_locations",
+      "schedule_inbound_receiving",
+      "detect_picking_errors",
+      "monitor_warehouse_capacity",
+      "coordinate_shipping_docks",
+      "generate_warehouse_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "assign_picking_routes",
+        "optimize_warehouse_layout",
+        "track_pallet_locations",
+        "schedule_inbound_receiving",
+        "detect_picking_errors",
+        "monitor_warehouse_capacity",
+        "coordinate_shipping_docks",
+        "generate_warehouse_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "returndesk",
+    "app_family_id": "returndesk",
+    "name": "ReturnDesk",
+    "domain": "ecommerce",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Customer service teams handling returns",
+    "core_purpose": "Handle returns fairly: eligibility, refunds, pickups, inspections and fraud detection.",
+    "main_entities": [
+      "returns",
+      "refunds",
+      "exchanges",
+      "inspections"
+    ],
+    "core_workflows": [
+      "Assess return eligibility",
+      "Calculate refunds and schedule pickups",
+      "Inspect returned items",
+      "Detect return fraud"
+    ],
+    "differs_from_domain_peers": "The returns lifecycle \u2014 eligibility, inspection and fraud \u2014 not order fulfilment.",
+    "capabilities": [
+      "assess_return_eligibility",
+      "calculate_refund_amount",
+      "schedule_return_pickup",
+      "inspect_returned_item",
+      "detect_return_fraud",
+      "process_exchange",
+      "track_return_status",
+      "generate_return_report"
+    ],
+    "app_specific_capabilities": [
+      "assess_return_eligibility",
+      "calculate_refund_amount",
+      "schedule_return_pickup",
+      "inspect_returned_item",
+      "detect_return_fraud",
+      "process_exchange",
+      "track_return_status",
+      "generate_return_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "assess_return_eligibility",
+        "calculate_refund_amount",
+        "schedule_return_pickup",
+        "inspect_returned_item",
+        "detect_return_fraud",
+        "process_exchange",
+        "track_return_status",
+        "generate_return_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "budgetwise",
+    "app_family_id": "budgetwise",
+    "name": "BudgetWise",
+    "domain": "finance",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Households keeping monthly spending in check",
+    "core_purpose": "Keep a household budget: set limits, spot overruns, forecast month-end spending and adjust.",
+    "main_entities": [
+      "budgets",
+      "spending categories",
+      "forecasts"
+    ],
+    "core_workflows": [
+      "Set monthly budgets",
+      "Analyze spending by category",
+      "Detect overruns and forecast month-end",
+      "Adjust budgets and allocate savings"
+    ],
+    "differs_from_domain_peers": "Budget control \u2014 limits, overruns and forecasts \u2014 not expense logging.",
+    "capabilities": [
+      "set_monthly_budget",
+      "analyze_spending_by_category",
+      "detect_budget_overrun",
+      "recommend_budget_adjustment",
+      "forecast_month_end_spending",
+      "compare_spending_months",
+      "allocate_savings",
+      "generate_budget_report"
+    ],
+    "app_specific_capabilities": [
+      "set_monthly_budget",
+      "analyze_spending_by_category",
+      "detect_budget_overrun",
+      "recommend_budget_adjustment",
+      "forecast_month_end_spending",
+      "compare_spending_months",
+      "allocate_savings",
+      "generate_budget_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "expensepad",
+    "app_family_id": "expensepad",
+    "name": "ExpensePad",
+    "domain": "finance",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Employees logging everyday expenses",
+    "core_purpose": "Log and understand expenses: categorization, receipts, duplicates and unusual spending.",
+    "main_entities": [
+      "expenses",
+      "receipts",
+      "categories",
+      "trends"
+    ],
+    "core_workflows": [
+      "Log and categorize expenses",
+      "Attach receipts",
+      "Detect duplicates and unusual spending",
+      "Export expense summaries"
+    ],
+    "differs_from_domain_peers": "Everyday expense logging with receipt matching \u2014 not budgeting or tax.",
+    "capabilities": [
+      "log_expense",
+      "categorize_expense",
+      "attach_receipt",
+      "detect_duplicate_expense",
+      "analyze_expense_trends",
+      "flag_unusual_spending",
+      "export_expense_summary",
+      "split_expense"
+    ],
+    "app_specific_capabilities": [
+      "log_expense",
+      "categorize_expense",
+      "attach_receipt",
+      "detect_duplicate_expense",
+      "analyze_expense_trends",
+      "flag_unusual_spending",
+      "export_expense_summary",
+      "split_expense"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "taxledger",
+    "app_family_id": "taxledger",
+    "name": "TaxLedger",
+    "domain": "finance",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Taxpayers preparing their annual return",
+    "core_purpose": "Prepare for tax time: estimate liability, track deductions, meet deadlines and audit records.",
+    "main_entities": [
+      "tax years",
+      "deductions",
+      "forms",
+      "deadlines"
+    ],
+    "core_workflows": [
+      "Estimate tax liability",
+      "Track deductible expenses",
+      "Generate tax summaries",
+      "Meet filing deadlines"
+    ],
+    "differs_from_domain_peers": "Tax preparation \u2014 liability, deductions and forms \u2014 not everyday spending.",
+    "capabilities": [
+      "estimate_tax_liability",
+      "track_deductible_expenses",
+      "generate_tax_summary",
+      "find_tax_deadlines",
+      "calculate_quarterly_payment",
+      "categorize_tax_forms",
+      "audit_tax_records",
+      "recommend_tax_savings"
+    ],
+    "app_specific_capabilities": [
+      "estimate_tax_liability",
+      "track_deductible_expenses",
+      "generate_tax_summary",
+      "find_tax_deadlines",
+      "calculate_quarterly_payment",
+      "categorize_tax_forms",
+      "audit_tax_records",
+      "recommend_tax_savings"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "investtrack",
+    "app_family_id": "investtrack",
+    "name": "InvestTrack",
+    "domain": "finance",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Individual investors watching a portfolio",
+    "core_purpose": "Watch investments: portfolio value, allocation, drift, returns and rebalancing.",
+    "main_entities": [
+      "portfolios",
+      "funds",
+      "allocations",
+      "returns"
+    ],
+    "core_workflows": [
+      "Track portfolio value",
+      "Analyze allocation and drift",
+      "Compare fund performance",
+      "Forecast retirement savings"
+    ],
+    "differs_from_domain_peers": "Investment portfolio analysis \u2014 allocation and drift \u2014 not spending or tax.",
+    "capabilities": [
+      "track_portfolio_value",
+      "analyze_asset_allocation",
+      "detect_portfolio_drift",
+      "calculate_investment_return",
+      "compare_fund_performance",
+      "set_rebalance_alert",
+      "forecast_retirement_savings",
+      "generate_portfolio_report"
+    ],
+    "app_specific_capabilities": [
+      "track_portfolio_value",
+      "analyze_asset_allocation",
+      "detect_portfolio_drift",
+      "calculate_investment_return",
+      "compare_fund_performance",
+      "set_rebalance_alert",
+      "forecast_retirement_savings"
+    ],
+    "shared_capabilities": [
+      "generate_portfolio_report"
+    ],
+    "num_app_specific_tools": 7,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "billpay",
+    "app_family_id": "billpay",
+    "name": "BillPay",
+    "domain": "finance",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Households paying monthly bills",
+    "core_purpose": "Never miss a bill: schedule payments, spot upcoming bills, compare utility rates and split shared bills.",
+    "main_entities": [
+      "bills",
+      "autopay",
+      "utility rates",
+      "due dates"
+    ],
+    "core_workflows": [
+      "Schedule bill payments",
+      "Detect upcoming and late bills",
+      "Compare utility rates",
+      "Split shared bills"
+    ],
+    "differs_from_domain_peers": "Bill payment operations \u2014 due dates, autopay and late risk \u2014 not budgeting.",
+    "capabilities": [
+      "schedule_bill_payment",
+      "detect_upcoming_bills",
+      "analyze_bill_trends",
+      "set_autopay",
+      "flag_late_payment_risk",
+      "compare_utility_rates",
+      "split_shared_bill",
+      "generate_bill_summary"
+    ],
+    "app_specific_capabilities": [
+      "schedule_bill_payment",
+      "detect_upcoming_bills",
+      "analyze_bill_trends",
+      "set_autopay",
+      "flag_late_payment_risk",
+      "compare_utility_rates",
+      "split_shared_bill",
+      "generate_bill_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "coinpurse",
+    "app_family_id": "coinpurse",
+    "name": "CoinPurse",
+    "domain": "finance",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People watching daily spending and subscriptions",
+    "core_purpose": "Watch the wallet: daily spending, subscription costs, recurring charges and large purchases.",
+    "main_entities": [
+      "daily spending",
+      "subscriptions",
+      "recurring charges",
+      "balances"
+    ],
+    "core_workflows": [
+      "Track daily spending",
+      "Audit subscriptions",
+      "Detect recurring charges",
+      "Round up spare change into savings"
+    ],
+    "differs_from_domain_peers": "Day-to-day wallet awareness \u2014 subscriptions and recurring charges \u2014 not monthly budgets.",
+    "capabilities": [
+      "track_daily_spending",
+      "set_spending_limit",
+      "analyze_subscription_costs",
+      "detect_recurring_charges",
+      "round_up_savings",
+      "compare_account_balances",
+      "flag_large_purchase",
+      "generate_spending_digest"
+    ],
+    "app_specific_capabilities": [
+      "track_daily_spending",
+      "set_spending_limit",
+      "analyze_subscription_costs",
+      "detect_recurring_charges",
+      "round_up_savings",
+      "compare_account_balances",
+      "flag_large_purchase",
+      "generate_spending_digest"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "loanwise",
+    "app_family_id": "loanwise",
+    "name": "LoanWise",
+    "domain": "finance",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Borrowers managing loans",
+    "core_purpose": "Manage loans: compare offers, track balances, calculate payoff dates and spot refinancing chances.",
+    "main_entities": [
+      "loans",
+      "offers",
+      "balances",
+      "payoff dates"
+    ],
+    "core_workflows": [
+      "Compare loan offers",
+      "Track balances and missed payments",
+      "Calculate payoff dates and interest costs",
+      "Recommend refinancing"
+    ],
+    "differs_from_domain_peers": "Loan lifecycle \u2014 offers, payoff and refinancing \u2014 not everyday spending.",
+    "capabilities": [
+      "estimate_loan_payment",
+      "compare_loan_offers",
+      "track_loan_balance",
+      "calculate_payoff_date",
+      "detect_missed_payments",
+      "analyze_interest_costs",
+      "recommend_refinancing",
+      "generate_loan_statement"
+    ],
+    "app_specific_capabilities": [
+      "estimate_loan_payment",
+      "compare_loan_offers",
+      "track_loan_balance",
+      "calculate_payoff_date",
+      "detect_missed_payments",
+      "analyze_interest_costs",
+      "recommend_refinancing",
+      "generate_loan_statement"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "receiptbox",
+    "app_family_id": "receiptbox",
+    "name": "ReceiptBox",
+    "domain": "finance",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People keeping receipts for records",
+    "core_purpose": "Keep receipts organized and trustworthy: scanning, totals, matching to expenses and completeness audits.",
+    "main_entities": [
+      "receipts",
+      "totals",
+      "archives"
+    ],
+    "core_workflows": [
+      "Scan and extract receipt totals",
+      "Match receipts to expenses",
+      "Organize receipts by month",
+      "Audit receipt completeness"
+    ],
+    "differs_from_domain_peers": "Receipt evidence \u2014 scanning, matching and completeness \u2014 not expense amounts themselves.",
+    "capabilities": [
+      "scan_receipt",
+      "extract_receipt_total",
+      "match_receipt_to_expense",
+      "detect_faded_receipts",
+      "organize_receipts_by_month",
+      "flag_missing_receipts",
+      "export_receipt_archive",
+      "audit_receipt_completeness"
+    ],
+    "app_specific_capabilities": [
+      "scan_receipt",
+      "extract_receipt_total",
+      "match_receipt_to_expense",
+      "detect_faded_receipts",
+      "organize_receipts_by_month",
+      "flag_missing_receipts",
+      "export_receipt_archive",
+      "audit_receipt_completeness"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "scan_receipt",
+        "extract_receipt_total",
+        "match_receipt_to_expense",
+        "detect_faded_receipts",
+        "organize_receipts_by_month",
+        "flag_missing_receipts",
+        "export_receipt_archive",
+        "audit_receipt_completeness"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "payflow",
+    "app_family_id": "payflow",
+    "name": "PayFlow",
+    "domain": "finance",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People and small businesses sending payments",
+    "core_purpose": "Keep payments flowing: recurring payments, status checks, failed-payment detection and reconciliation.",
+    "main_entities": [
+      "payments",
+      "recurring schedules",
+      "reconciliation"
+    ],
+    "core_workflows": [
+      "Schedule recurring payments",
+      "Verify payment status",
+      "Detect failed and duplicate payments",
+      "Reconcile payments"
+    ],
+    "differs_from_domain_peers": "Payment movement \u2014 scheduling, status and reconciliation \u2014 not budgeting or expenses.",
+    "capabilities": [
+      "schedule_recurring_payment",
+      "verify_payment_status",
+      "detect_failed_payments",
+      "reconcile_payments",
+      "set_payment_reminder",
+      "analyze_payment_methods",
+      "flag_duplicate_payments",
+      "generate_payment_report"
+    ],
+    "app_specific_capabilities": [
+      "schedule_recurring_payment",
+      "verify_payment_status",
+      "detect_failed_payments",
+      "reconcile_payments",
+      "set_payment_reminder",
+      "analyze_payment_methods",
+      "flag_duplicate_payments",
+      "generate_payment_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "schedule_recurring_payment",
+        "verify_payment_status",
+        "detect_failed_payments",
+        "reconcile_payments",
+        "set_payment_reminder",
+        "analyze_payment_methods",
+        "flag_duplicate_payments",
+        "generate_payment_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "mailhub",
+    "app_family_id": "mailhub",
+    "name": "MailHub",
+    "domain": "communication",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People drowning in email",
+    "core_purpose": "Tame email: triage, spam, summaries, drafts and follow-ups.",
+    "main_entities": [
+      "emails",
+      "folders",
+      "spam",
+      "follow-ups"
+    ],
+    "core_workflows": [
+      "Triage the inbox",
+      "Detect spam",
+      "Summarize long threads",
+      "Draft replies and schedule follow-ups"
+    ],
+    "differs_from_domain_peers": "Email triage and drafting \u2014 spam scores and summaries \u2014 not chat or calls.",
+    "capabilities": [
+      "triage_inbox",
+      "detect_spam",
+      "summarize_email_thread",
+      "draft_email_reply",
+      "schedule_follow_up",
+      "find_attachment",
+      "archive_old_emails",
+      "measure_response_time"
+    ],
+    "app_specific_capabilities": [
+      "triage_inbox",
+      "detect_spam",
+      "summarize_email_thread",
+      "draft_email_reply",
+      "schedule_follow_up",
+      "find_attachment",
+      "archive_old_emails",
+      "measure_response_time"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "chatbridge",
+    "app_family_id": "chatbridge",
+    "name": "ChatBridge",
+    "domain": "communication",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Teams chatting across channels",
+    "core_purpose": "Keep team chat useful: summarize channels, find messages, manage threads and mute noise.",
+    "main_entities": [
+      "channels",
+      "threads",
+      "messages",
+      "mentions"
+    ],
+    "core_workflows": [
+      "Summarize busy channels",
+      "Find messages and threads",
+      "Manage mentions",
+      "Mute noisy channels"
+    ],
+    "differs_from_domain_peers": "Chat channels and threads \u2014 real-time conversation \u2014 not email.",
+    "capabilities": [
+      "summarize_channel",
+      "find_message",
+      "manage_thread",
+      "track_mentions",
+      "mute_noisy_channel",
+      "search_chat_history",
+      "draft_channel_announcement",
+      "measure_channel_activity"
+    ],
+    "app_specific_capabilities": [
+      "summarize_channel",
+      "find_message",
+      "manage_thread",
+      "track_mentions",
+      "mute_noisy_channel",
+      "search_chat_history",
+      "draft_channel_announcement",
+      "measure_channel_activity"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "calldesk",
+    "app_family_id": "calldesk",
+    "name": "CallDesk",
+    "domain": "communication",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Support agents on phone calls",
+    "core_purpose": "Run phone support: log calls, check quality, transcribe voicemails and schedule callbacks.",
+    "main_entities": [
+      "calls",
+      "voicemails",
+      "callbacks",
+      "quality scores"
+    ],
+    "core_workflows": [
+      "Log and summarize calls",
+      "Check call quality",
+      "Transcribe voicemails",
+      "Schedule callbacks"
+    ],
+    "differs_from_domain_peers": "Voice calls \u2014 quality, voicemail and callbacks \u2014 not text channels.",
+    "capabilities": [
+      "log_call",
+      "check_call_quality",
+      "transcribe_voicemail",
+      "schedule_callback",
+      "summarize_call_notes",
+      "measure_call_volume",
+      "escalate_call",
+      "retrieve_call_recording"
+    ],
+    "app_specific_capabilities": [
+      "log_call",
+      "check_call_quality",
+      "transcribe_voicemail",
+      "schedule_callback",
+      "summarize_call_notes",
+      "measure_call_volume",
+      "escalate_call",
+      "retrieve_call_recording"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "contactbook",
+    "app_family_id": "contactbook",
+    "name": "ContactBook",
+    "domain": "communication",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People managing a large contact list",
+    "core_purpose": "Keep contacts clean: deduplicate, enrich, group and find the right person fast.",
+    "main_entities": [
+      "contacts",
+      "groups",
+      "duplicates",
+      "details"
+    ],
+    "core_workflows": [
+      "Deduplicate contacts",
+      "Enrich contact details",
+      "Group contacts",
+      "Find contacts by company or role"
+    ],
+    "differs_from_domain_peers": "Contact data quality \u2014 duplicates and enrichment \u2014 not messaging.",
+    "capabilities": [
+      "deduplicate_contacts",
+      "enrich_contact_details",
+      "group_contacts",
+      "find_contact_by_company",
+      "update_contact_info",
+      "detect_outdated_contacts",
+      "export_contact_list",
+      "merge_contact_records"
+    ],
+    "app_specific_capabilities": [
+      "deduplicate_contacts",
+      "enrich_contact_details",
+      "group_contacts",
+      "find_contact_by_company",
+      "update_contact_info",
+      "detect_outdated_contacts",
+      "export_contact_list",
+      "merge_contact_records"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "supportdesk",
+    "app_family_id": "supportdesk",
+    "name": "SupportDesk",
+    "domain": "communication",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Support teams resolving tickets",
+    "core_purpose": "Resolve support tickets: triage, prioritize, escalate, measure satisfaction and find answers.",
+    "main_entities": [
+      "tickets",
+      "queues",
+      "satisfaction",
+      "knowledge base"
+    ],
+    "core_workflows": [
+      "Triage and prioritize tickets",
+      "Escalate stuck tickets",
+      "Measure satisfaction",
+      "Find answers in the knowledge base"
+    ],
+    "differs_from_domain_peers": "Ticket resolution \u2014 queues, escalation and satisfaction \u2014 not general messaging.",
+    "capabilities": [
+      "triage_ticket_queue",
+      "prioritize_tickets",
+      "escalate_ticket",
+      "measure_satisfaction",
+      "find_knowledge_article",
+      "summarize_ticket_history",
+      "detect_repeat_issues",
+      "generate_support_report"
+    ],
+    "app_specific_capabilities": [
+      "triage_ticket_queue",
+      "prioritize_tickets",
+      "escalate_ticket",
+      "measure_satisfaction",
+      "find_knowledge_article",
+      "summarize_ticket_history",
+      "detect_repeat_issues",
+      "generate_support_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "teampost",
+    "app_family_id": "teampost",
+    "name": "TeamPost",
+    "domain": "communication",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Internal communications teams",
+    "core_purpose": "Run internal communications: draft updates, schedule posts, measure readership and gather feedback.",
+    "main_entities": [
+      "posts",
+      "announcements",
+      "readership",
+      "feedback"
+    ],
+    "core_workflows": [
+      "Draft internal updates",
+      "Schedule posts",
+      "Measure readership",
+      "Gather feedback"
+    ],
+    "differs_from_domain_peers": "Internal broadcast communications \u2014 readership and feedback \u2014 not 1:1 messaging.",
+    "capabilities": [
+      "draft_internal_update",
+      "schedule_post",
+      "measure_readership",
+      "collect_feedback",
+      "find_past_announcement",
+      "translate_announcement",
+      "pin_important_post",
+      "generate_comms_digest"
+    ],
+    "app_specific_capabilities": [
+      "draft_internal_update",
+      "schedule_post",
+      "measure_readership",
+      "collect_feedback",
+      "find_past_announcement",
+      "translate_announcement",
+      "pin_important_post",
+      "generate_comms_digest"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "voicebox",
+    "app_family_id": "voicebox",
+    "name": "VoiceBox",
+    "domain": "communication",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People managing voicemail and voice notes",
+    "core_purpose": "Handle voice messages: transcribe, prioritize, summarize and route them.",
+    "main_entities": [
+      "voicemails",
+      "transcripts",
+      "priorities"
+    ],
+    "core_workflows": [
+      "Transcribe voicemails",
+      "Prioritize urgent messages",
+      "Summarize long messages",
+      "Route messages to the right person"
+    ],
+    "differs_from_domain_peers": "Voice messages specifically \u2014 transcription and prioritization \u2014 not live calls.",
+    "capabilities": [
+      "transcribe_voicemail_batch",
+      "prioritize_voice_messages",
+      "summarize_long_voicemail",
+      "route_voicemail",
+      "detect_urgent_voicemails",
+      "archive_old_voicemails",
+      "measure_voicemail_volume",
+      "generate_voicemail_digest"
+    ],
+    "app_specific_capabilities": [
+      "transcribe_voicemail_batch",
+      "prioritize_voice_messages",
+      "summarize_long_voicemail",
+      "route_voicemail",
+      "detect_urgent_voicemails",
+      "archive_old_voicemails",
+      "measure_voicemail_volume",
+      "generate_voicemail_digest"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "newsletter",
+    "app_family_id": "newsletter",
+    "name": "NewsLetter",
+    "domain": "communication",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Newsletter editors growing an audience",
+    "core_purpose": "Run a newsletter: grow subscribers, measure opens, segment audiences and schedule sends.",
+    "main_entities": [
+      "subscribers",
+      "segments",
+      "open rates",
+      "sends"
+    ],
+    "core_workflows": [
+      "Grow and segment subscribers",
+      "Measure open rates",
+      "A/B test subjects",
+      "Schedule sends"
+    ],
+    "differs_from_domain_peers": "Audience publishing \u2014 subscribers and open rates \u2014 not internal team chat.",
+    "capabilities": [
+      "grow_subscriber_list",
+      "segment_audience",
+      "measure_open_rate",
+      "test_subject_lines",
+      "schedule_newsletter_send",
+      "detect_unsubscribes",
+      "recommend_send_time",
+      "generate_newsletter_report"
+    ],
+    "app_specific_capabilities": [
+      "grow_subscriber_list",
+      "segment_audience",
+      "measure_open_rate",
+      "test_subject_lines",
+      "schedule_newsletter_send",
+      "detect_unsubscribes",
+      "recommend_send_time",
+      "generate_newsletter_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "grow_subscriber_list",
+        "segment_audience",
+        "measure_open_rate",
+        "test_subject_lines",
+        "schedule_newsletter_send",
+        "detect_unsubscribes",
+        "recommend_send_time",
+        "generate_newsletter_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "helpline",
+    "app_family_id": "helpline",
+    "name": "HelpLine",
+    "domain": "communication",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Helpline operators supporting callers in need",
+    "core_purpose": "Run a helpline: route callers, assess urgency, follow up and measure outcomes.",
+    "main_entities": [
+      "callers",
+      "urgency",
+      "follow-ups",
+      "outcomes"
+    ],
+    "core_workflows": [
+      "Route callers to the right helper",
+      "Assess urgency",
+      "Follow up after a call",
+      "Measure outcomes"
+    ],
+    "differs_from_domain_peers": "Helpline support \u2014 urgency assessment and follow-up care \u2014 not commercial ticketing.",
+    "capabilities": [
+      "route_caller",
+      "assess_caller_urgency",
+      "log_helpline_call",
+      "schedule_follow_up_call",
+      "detect_repeat_callers",
+      "summarize_caller_history",
+      "measure_helpline_outcomes",
+      "generate_helpline_report"
+    ],
+    "app_specific_capabilities": [
+      "route_caller",
+      "assess_caller_urgency",
+      "log_helpline_call",
+      "schedule_follow_up_call",
+      "detect_repeat_callers",
+      "summarize_caller_history",
+      "measure_helpline_outcomes",
+      "generate_helpline_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "route_caller",
+        "assess_caller_urgency",
+        "log_helpline_call",
+        "schedule_follow_up_call",
+        "detect_repeat_callers",
+        "summarize_caller_history",
+        "measure_helpline_outcomes",
+        "generate_helpline_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "codebase",
+    "app_family_id": "codebase",
+    "name": "CodeBase",
+    "domain": "developer",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Developers reviewing code changes",
+    "core_purpose": "Review code well: summarize changes, spot risky code, review diffs and track review time.",
+    "main_entities": [
+      "repositories",
+      "pull requests",
+      "diffs",
+      "reviewers"
+    ],
+    "core_workflows": [
+      "Summarize code changes",
+      "Identify risky code",
+      "Review diffs",
+      "Track review turnaround"
+    ],
+    "differs_from_domain_peers": "Code review \u2014 diffs and risk \u2014 not builds or deployments.",
+    "capabilities": [
+      "summarize_code_changes",
+      "identify_regression_prone_code",
+      "generate_code_review_summary",
+      "detect_large_diffs",
+      "compare_api_schemas",
+      "measure_review_time",
+      "find_code_owner",
+      "flag_unreviewed_changes"
+    ],
+    "app_specific_capabilities": [
+      "summarize_code_changes",
+      "identify_regression_prone_code",
+      "generate_code_review_summary",
+      "detect_large_diffs",
+      "compare_api_schemas",
+      "measure_review_time",
+      "find_code_owner",
+      "flag_unreviewed_changes"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "deployhub",
+    "app_family_id": "deployhub",
+    "name": "DeployHub",
+    "domain": "developer",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Release engineers shipping software",
+    "core_purpose": "Ship safely: check deployment health, plan rollbacks, compare releases and monitor rollouts.",
+    "main_entities": [
+      "deployments",
+      "releases",
+      "rollouts",
+      "rollbacks"
+    ],
+    "core_workflows": [
+      "Check deployment health",
+      "Plan rollbacks",
+      "Compare releases",
+      "Monitor staged rollouts"
+    ],
+    "differs_from_domain_peers": "Release operations \u2014 health, rollbacks and rollouts \u2014 not code writing.",
+    "capabilities": [
+      "inspect_deployment_health",
+      "plan_rollback",
+      "compare_releases",
+      "monitor_rollout",
+      "generate_release_changelog",
+      "verify_deployment_readiness",
+      "detect_failed_deployments",
+      "schedule_deployment_window"
+    ],
+    "app_specific_capabilities": [
+      "inspect_deployment_health",
+      "plan_rollback",
+      "compare_releases",
+      "monitor_rollout",
+      "generate_release_changelog",
+      "verify_deployment_readiness",
+      "detect_failed_deployments",
+      "schedule_deployment_window"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "logwatch",
+    "app_family_id": "logwatch",
+    "name": "LogWatch",
+    "domain": "developer",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "On-call engineers reading logs",
+    "core_purpose": "Make sense of logs: find errors, trace requests, detect spikes and summarize incidents.",
+    "main_entities": [
+      "logs",
+      "errors",
+      "traces",
+      "spikes"
+    ],
+    "core_workflows": [
+      "Find errors in logs",
+      "Trace a request across services",
+      "Detect error spikes",
+      "Summarize an incident from logs"
+    ],
+    "differs_from_domain_peers": "Log analysis \u2014 errors, traces and spikes \u2014 not metrics dashboards.",
+    "capabilities": [
+      "find_errors_in_logs",
+      "trace_request",
+      "detect_error_spikes",
+      "summarize_incident_logs",
+      "measure_log_volume",
+      "filter_logs_by_level",
+      "identify_noisy_services",
+      "export_log_excerpt"
+    ],
+    "app_specific_capabilities": [
+      "find_errors_in_logs",
+      "trace_request",
+      "detect_error_spikes",
+      "summarize_incident_logs",
+      "measure_log_volume",
+      "filter_logs_by_level",
+      "identify_noisy_services",
+      "export_log_excerpt"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "testforge",
+    "app_family_id": "testforge",
+    "name": "TestForge",
+    "domain": "developer",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "QA engineers keeping tests green",
+    "core_purpose": "Keep tests useful: find flaky tests, measure coverage, prioritize failures and track test time.",
+    "main_entities": [
+      "test suites",
+      "flaky tests",
+      "coverage",
+      "failures"
+    ],
+    "core_workflows": [
+      "Find flaky tests",
+      "Measure coverage",
+      "Prioritize test failures",
+      "Track test run time"
+    ],
+    "differs_from_domain_peers": "Test quality \u2014 flakiness and coverage \u2014 not writing features.",
+    "capabilities": [
+      "find_flaky_tests",
+      "measure_test_coverage",
+      "prioritize_test_failures",
+      "track_test_run_time",
+      "identify_untested_code",
+      "compare_test_runs",
+      "generate_test_report",
+      "quarantine_flaky_test"
+    ],
+    "app_specific_capabilities": [
+      "find_flaky_tests",
+      "measure_test_coverage",
+      "prioritize_test_failures",
+      "track_test_run_time",
+      "identify_untested_code",
+      "compare_test_runs",
+      "generate_test_report",
+      "quarantine_flaky_test"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "apigate",
+    "app_family_id": "apigate",
+    "name": "ApiGate",
+    "domain": "developer",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "API platform engineers",
+    "core_purpose": "Run an API gateway: rate limits, versioning, breaking changes and latency.",
+    "main_entities": [
+      "endpoints",
+      "versions",
+      "rate limits",
+      "latency"
+    ],
+    "core_workflows": [
+      "Compare API versions",
+      "Set rate limits",
+      "Monitor latency",
+      "Detect breaking changes"
+    ],
+    "differs_from_domain_peers": "API gateway operations \u2014 versions, limits and latency \u2014 not application code.",
+    "capabilities": [
+      "compare_api_versions",
+      "set_rate_limit",
+      "monitor_api_latency",
+      "detect_breaking_changes",
+      "track_api_usage",
+      "validate_api_schema",
+      "identify_slow_endpoints",
+      "generate_api_changelog"
+    ],
+    "app_specific_capabilities": [
+      "compare_api_versions",
+      "set_rate_limit",
+      "monitor_api_latency",
+      "detect_breaking_changes",
+      "track_api_usage",
+      "validate_api_schema",
+      "identify_slow_endpoints",
+      "generate_api_changelog"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "bugtrack",
+    "app_family_id": "bugtrack",
+    "name": "BugTrack",
+    "domain": "developer",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Engineers triaging bugs",
+    "core_purpose": "Triage bugs: find duplicates, assess severity, assign owners and track resolution time.",
+    "main_entities": [
+      "bugs",
+      "duplicates",
+      "severities",
+      "owners"
+    ],
+    "core_workflows": [
+      "Triage incoming bugs",
+      "Find duplicate reports",
+      "Assess severity",
+      "Track time to fix"
+    ],
+    "differs_from_domain_peers": "Bug triage \u2014 duplicates, severity and ownership \u2014 not feature work.",
+    "capabilities": [
+      "triage_bug_queue",
+      "find_duplicate_bugs",
+      "assess_bug_severity",
+      "assign_bug_owner",
+      "track_bug_resolution_time",
+      "detect_regressions",
+      "summarize_bug_report",
+      "measure_bug_backlog"
+    ],
+    "app_specific_capabilities": [
+      "triage_bug_queue",
+      "find_duplicate_bugs",
+      "assess_bug_severity",
+      "assign_bug_owner",
+      "track_bug_resolution_time",
+      "detect_regressions",
+      "summarize_bug_report",
+      "measure_bug_backlog"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "serverops",
+    "app_family_id": "serverops",
+    "name": "ServerOps",
+    "domain": "developer",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Sysadmins keeping servers healthy",
+    "core_purpose": "Keep servers healthy: CPU and memory thresholds, uptime, incidents and capacity planning.",
+    "main_entities": [
+      "servers",
+      "thresholds",
+      "uptime",
+      "incidents"
+    ],
+    "core_workflows": [
+      "Monitor CPU and memory",
+      "Track uptime",
+      "Respond to incidents",
+      "Plan capacity"
+    ],
+    "differs_from_domain_peers": "Server health \u2014 thresholds, uptime and capacity \u2014 not code or deployments.",
+    "capabilities": [
+      "monitor_cpu_usage",
+      "monitor_memory_usage",
+      "track_uptime",
+      "respond_incident",
+      "forecast_capacity_needs",
+      "detect_disk_pressure",
+      "analyze_incident_patterns",
+      "generate_ops_report"
+    ],
+    "app_specific_capabilities": [
+      "monitor_cpu_usage",
+      "monitor_memory_usage",
+      "track_uptime",
+      "respond_incident",
+      "forecast_capacity_needs",
+      "detect_disk_pressure",
+      "analyze_incident_patterns",
+      "generate_ops_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "gitflow",
+    "app_family_id": "gitflow",
+    "name": "GitFlow",
+    "domain": "developer",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Developers managing branches and merges",
+    "core_purpose": "Keep branches clean: compare branches, detect conflicts, manage merges and releases.",
+    "main_entities": [
+      "branches",
+      "merges",
+      "conflicts",
+      "releases"
+    ],
+    "core_workflows": [
+      "Compare branches",
+      "Detect merge conflicts",
+      "Manage pull requests",
+      "Tag releases"
+    ],
+    "differs_from_domain_peers": "Branch and merge workflow \u2014 conflicts and releases \u2014 not code review content.",
+    "capabilities": [
+      "compare_branches",
+      "detect_merge_conflicts",
+      "manage_pull_requests",
+      "tag_release",
+      "find_stale_branches",
+      "merge_branches",
+      "track_branch_activity",
+      "generate_branch_report"
+    ],
+    "app_specific_capabilities": [
+      "compare_branches",
+      "detect_merge_conflicts",
+      "manage_pull_requests",
+      "tag_release",
+      "find_stale_branches",
+      "merge_branches",
+      "track_branch_activity",
+      "generate_branch_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "compare_branches",
+        "detect_merge_conflicts",
+        "manage_pull_requests",
+        "tag_release",
+        "find_stale_branches",
+        "merge_branches",
+        "track_branch_activity",
+        "generate_branch_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "monitorly",
+    "app_family_id": "monitorly",
+    "name": "MonitorLy",
+    "domain": "developer",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "SREs watching production systems",
+    "core_purpose": "Watch production: alerts, latency, error budgets and incident timelines.",
+    "main_entities": [
+      "alerts",
+      "latency",
+      "error budgets",
+      "incidents"
+    ],
+    "core_workflows": [
+      "Tune alerts",
+      "Monitor latency and error budgets",
+      "Build incident timelines",
+      "Measure reliability"
+    ],
+    "differs_from_domain_peers": "Production reliability \u2014 alerts and error budgets \u2014 not server maintenance.",
+    "capabilities": [
+      "tune_alerts",
+      "monitor_service_latency",
+      "measure_error_budget",
+      "build_incident_timeline",
+      "detect_anomalies",
+      "compare_reliability_windows",
+      "track_slo_compliance",
+      "generate_reliability_report"
+    ],
+    "app_specific_capabilities": [
+      "tune_alerts",
+      "monitor_service_latency",
+      "measure_error_budget",
+      "build_incident_timeline",
+      "detect_anomalies",
+      "compare_reliability_windows",
+      "track_slo_compliance",
+      "generate_reliability_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "tune_alerts",
+        "monitor_service_latency",
+        "measure_error_budget",
+        "build_incident_timeline",
+        "detect_anomalies",
+        "compare_reliability_windows",
+        "track_slo_compliance",
+        "generate_reliability_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "homely",
+    "app_family_id": "homely",
+    "name": "Homely",
+    "domain": "smart_home",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Homeowners automating their house",
+    "core_purpose": "Automate the home: rules, scenes, triggers and schedules that tie devices together.",
+    "main_entities": [
+      "automation rules",
+      "scenes",
+      "triggers",
+      "schedules"
+    ],
+    "core_workflows": [
+      "Create automation rules",
+      "Coordinate lighting scenes",
+      "Schedule devices by time",
+      "Test rules before enabling"
+    ],
+    "differs_from_domain_peers": "Home automation logic \u2014 rules, triggers and scenes \u2014 not single-device control.",
+    "capabilities": [
+      "configure_automation_rule",
+      "coordinate_lighting_scenes",
+      "schedule_device_schedule",
+      "test_automation_rule",
+      "detect_rule_conflicts",
+      "optimize_automation_timing",
+      "list_active_rules",
+      "generate_automation_summary"
+    ],
+    "app_specific_capabilities": [
+      "configure_automation_rule",
+      "coordinate_lighting_scenes",
+      "schedule_device_schedule",
+      "test_automation_rule",
+      "detect_rule_conflicts",
+      "optimize_automation_timing",
+      "list_active_rules",
+      "generate_automation_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "lightwise",
+    "app_family_id": "lightwise",
+    "name": "LightWise",
+    "domain": "smart_home",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People tuning home lighting",
+    "core_purpose": "Tune lighting: brightness, color, scenes and energy use per room.",
+    "main_entities": [
+      "lights",
+      "brightness",
+      "color modes",
+      "scenes"
+    ],
+    "core_workflows": [
+      "Set brightness and color per room",
+      "Build lighting scenes",
+      "Schedule lights",
+      "Measure lighting energy"
+    ],
+    "differs_from_domain_peers": "Lighting specifically \u2014 brightness, color and scenes \u2014 not whole-home automation.",
+    "capabilities": [
+      "set_brightness",
+      "set_light_color",
+      "build_lighting_scene",
+      "schedule_lights",
+      "measure_lighting_energy",
+      "detect_faulty_bulbs",
+      "dim_lights_for_movie",
+      "generate_lighting_report"
+    ],
+    "app_specific_capabilities": [
+      "set_brightness",
+      "set_light_color",
+      "build_lighting_scene",
+      "schedule_lights",
+      "measure_lighting_energy",
+      "detect_faulty_bulbs",
+      "dim_lights_for_movie",
+      "generate_lighting_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "climatehome",
+    "app_family_id": "climatehome",
+    "name": "ClimateHome",
+    "domain": "smart_home",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Homeowners managing heating and cooling",
+    "core_purpose": "Keep the home comfortable efficiently: thermostat schedules, humidity, zones and energy.",
+    "main_entities": [
+      "thermostats",
+      "zones",
+      "humidity",
+      "schedules"
+    ],
+    "core_workflows": [
+      "Set thermostat schedules",
+      "Balance temperature across zones",
+      "Control humidity",
+      "Measure heating energy"
+    ],
+    "differs_from_domain_peers": "Climate control \u2014 temperature, humidity and zones \u2014 not lighting or security.",
+    "capabilities": [
+      "set_thermostat_schedule",
+      "balance_room_temperatures",
+      "control_humidity",
+      "measure_heating_energy",
+      "detect_temperature_swings",
+      "recommend_eco_temperature",
+      "retrieve_sensor_readings",
+      "generate_climate_report"
+    ],
+    "app_specific_capabilities": [
+      "set_thermostat_schedule",
+      "balance_room_temperatures",
+      "control_humidity",
+      "measure_heating_energy",
+      "detect_temperature_swings",
+      "recommend_eco_temperature",
+      "retrieve_sensor_readings",
+      "generate_climate_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "lockguard",
+    "app_family_id": "lockguard",
+    "name": "LockGuard",
+    "domain": "smart_home",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Homeowners securing doors and access",
+    "core_purpose": "Secure the home: lock schedules, access codes, entry logs and alerts.",
+    "main_entities": [
+      "locks",
+      "access codes",
+      "entry logs",
+      "alerts"
+    ],
+    "core_workflows": [
+      "Schedule locks",
+      "Manage access codes",
+      "Review entry logs",
+      "Respond to forced-entry alerts"
+    ],
+    "differs_from_domain_peers": "Physical access security \u2014 locks, codes and entry logs \u2014 not cameras or sensors.",
+    "capabilities": [
+      "schedule_lock",
+      "manage_access_codes",
+      "review_entry_logs",
+      "detect_forced_entry",
+      "grant_temporary_access",
+      "revoke_access",
+      "check_lock_battery",
+      "generate_security_summary"
+    ],
+    "app_specific_capabilities": [
+      "schedule_lock",
+      "manage_access_codes",
+      "review_entry_logs",
+      "detect_forced_entry",
+      "grant_temporary_access",
+      "revoke_access",
+      "check_lock_battery",
+      "generate_security_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "energysaver",
+    "app_family_id": "energysaver",
+    "name": "EnergySaver",
+    "domain": "smart_home",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Homeowners cutting electricity bills",
+    "core_purpose": "Cut energy waste: detect unusual consumption, optimize settings and analyze usage by meter.",
+    "main_entities": [
+      "meters",
+      "consumption",
+      "devices",
+      "thresholds"
+    ],
+    "core_workflows": [
+      "Detect unusual consumption",
+      "Analyze usage by meter and time",
+      "Optimize device settings",
+      "Compare usage across periods"
+    ],
+    "differs_from_domain_peers": "Energy analytics \u2014 consumption patterns and optimization \u2014 not device control.",
+    "capabilities": [
+      "detect_abnormal_energy_usage",
+      "analyze_energy_usage",
+      "optimize_energy_settings",
+      "compare_usage_periods",
+      "identify_energy_hogs",
+      "estimate_monthly_bill",
+      "set_energy_alert",
+      "generate_energy_report"
+    ],
+    "app_specific_capabilities": [
+      "detect_abnormal_energy_usage",
+      "analyze_energy_usage",
+      "optimize_energy_settings",
+      "compare_usage_periods",
+      "identify_energy_hogs",
+      "estimate_monthly_bill",
+      "set_energy_alert",
+      "generate_energy_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "voicehome",
+    "app_family_id": "voicehome",
+    "name": "VoiceHome",
+    "domain": "smart_home",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "People controlling their home by voice",
+    "core_purpose": "Control the home by voice: commands, routines, recognition and troubleshooting.",
+    "main_entities": [
+      "voice commands",
+      "routines",
+      "speakers",
+      "recognition"
+    ],
+    "core_workflows": [
+      "Run voice routines",
+      "Recognize household members",
+      "Troubleshoot misunderstood commands",
+      "Schedule voice announcements"
+    ],
+    "differs_from_domain_peers": "Voice interaction \u2014 commands, routines and recognition \u2014 not dashboards or schedules.",
+    "capabilities": [
+      "run_voice_routine",
+      "recognize_household_member",
+      "troubleshoot_voice_command",
+      "schedule_voice_announcement",
+      "set_voice_volume",
+      "detect_unrecognized_speakers",
+      "customize_wake_word",
+      "generate_voice_usage_report"
+    ],
+    "app_specific_capabilities": [
+      "run_voice_routine",
+      "recognize_household_member",
+      "troubleshoot_voice_command",
+      "schedule_voice_announcement",
+      "set_voice_volume",
+      "detect_unrecognized_speakers",
+      "customize_wake_word",
+      "generate_voice_usage_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "gardenwise",
+    "app_family_id": "gardenwise",
+    "name": "GardenWise",
+    "domain": "smart_home",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Home gardeners watering and feeding plants",
+    "core_purpose": "Keep a garden alive: watering schedules, soil moisture, plant health and harvest timing.",
+    "main_entities": [
+      "plants",
+      "soil moisture",
+      "watering",
+      "harvests"
+    ],
+    "core_workflows": [
+      "Schedule watering by soil moisture",
+      "Monitor plant health",
+      "Feed plants on schedule",
+      "Time harvests"
+    ],
+    "differs_from_domain_peers": "Garden care \u2014 soil, watering and harvests \u2014 not indoor climate or lighting.",
+    "capabilities": [
+      "schedule_watering",
+      "monitor_soil_moisture",
+      "detect_plant_stress",
+      "recommend_feeding_schedule",
+      "estimate_harvest_time",
+      "track_plant_growth",
+      "adjust_watering_amount",
+      "generate_garden_report"
+    ],
+    "app_specific_capabilities": [
+      "schedule_watering",
+      "monitor_soil_moisture",
+      "detect_plant_stress",
+      "recommend_feeding_schedule",
+      "estimate_harvest_time",
+      "track_plant_growth",
+      "adjust_watering_amount",
+      "generate_garden_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "petcare",
+    "app_family_id": "petcare",
+    "name": "PetCare",
+    "domain": "smart_home",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Pet owners automating pet care",
+    "core_purpose": "Care for pets with smart devices: feeding, water, activity and vet reminders.",
+    "main_entities": [
+      "pets",
+      "feeders",
+      "activity",
+      "vet visits"
+    ],
+    "core_workflows": [
+      "Schedule feeding",
+      "Monitor pet activity",
+      "Track water intake",
+      "Remind about vet visits"
+    ],
+    "differs_from_domain_peers": "Pet care \u2014 feeding, activity and vet visits \u2014 not home climate or security.",
+    "capabilities": [
+      "schedule_feeding",
+      "monitor_pet_activity",
+      "track_water_intake",
+      "remind_vet_visit",
+      "detect_unusual_behavior",
+      "adjust_feeding_amount",
+      "log_pet_weight",
+      "generate_pet_care_report"
+    ],
+    "app_specific_capabilities": [
+      "schedule_feeding",
+      "monitor_pet_activity",
+      "track_water_intake",
+      "remind_vet_visit",
+      "detect_unusual_behavior",
+      "adjust_feeding_amount",
+      "log_pet_weight",
+      "generate_pet_care_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "schedule_feeding",
+        "monitor_pet_activity",
+        "track_water_intake",
+        "remind_vet_visit",
+        "detect_unusual_behavior",
+        "adjust_feeding_amount",
+        "log_pet_weight",
+        "generate_pet_care_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "securityhub",
+    "app_family_id": "securityhub",
+    "name": "SecurityHub",
+    "domain": "smart_home",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Homeowners monitoring home security",
+    "core_purpose": "Monitor home security: cameras, motion, alarms and incident review.",
+    "main_entities": [
+      "cameras",
+      "motion events",
+      "alarms",
+      "incidents"
+    ],
+    "core_workflows": [
+      "Review motion events",
+      "Arm and disarm alarms",
+      "Investigate incidents",
+      "Tune motion sensitivity"
+    ],
+    "differs_from_domain_peers": "Security monitoring \u2014 cameras, motion and alarms \u2014 not locks or automation.",
+    "capabilities": [
+      "review_motion_events",
+      "arm_alarm",
+      "disarm_alarm",
+      "investigate_security_incident",
+      "tune_motion_sensitivity",
+      "detect_unknown_faces",
+      "retrieve_camera_clip",
+      "generate_security_report"
+    ],
+    "app_specific_capabilities": [
+      "review_motion_events",
+      "arm_alarm",
+      "disarm_alarm",
+      "investigate_security_incident",
+      "tune_motion_sensitivity",
+      "detect_unknown_faces",
+      "retrieve_camera_clip",
+      "generate_security_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "review_motion_events",
+        "arm_alarm",
+        "disarm_alarm",
+        "investigate_security_incident",
+        "tune_motion_sensitivity",
+        "detect_unknown_faces",
+        "retrieve_camera_clip",
+        "generate_security_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "studyhub",
+    "app_family_id": "studyhub",
+    "name": "StudyHub",
+    "domain": "education",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Students planning study time",
+    "core_purpose": "Plan study: schedules, spaced repetition, focus and progress tracking.",
+    "main_entities": [
+      "study plans",
+      "sessions",
+      "subjects",
+      "progress"
+    ],
+    "core_workflows": [
+      "Plan a study schedule",
+      "Run spaced-repetition reviews",
+      "Track study time",
+      "Measure subject progress"
+    ],
+    "differs_from_domain_peers": "Study planning \u2014 schedules and spaced repetition \u2014 not quizzes or grading.",
+    "capabilities": [
+      "plan_study_schedule",
+      "run_spaced_repetition",
+      "track_study_time",
+      "measure_subject_progress",
+      "recommend_study_breaks",
+      "detect_study_gaps",
+      "prioritize_study_topics",
+      "generate_study_report"
+    ],
+    "app_specific_capabilities": [
+      "plan_study_schedule",
+      "run_spaced_repetition",
+      "track_study_time",
+      "measure_subject_progress",
+      "recommend_study_breaks",
+      "detect_study_gaps",
+      "prioritize_study_topics",
+      "generate_study_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "quizmaster",
+    "app_family_id": "quizmaster",
+    "name": "QuizMaster",
+    "domain": "education",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Teachers creating quizzes",
+    "core_purpose": "Create and grade quizzes: question banks, difficulty, timing and results analysis.",
+    "main_entities": [
+      "quizzes",
+      "questions",
+      "results",
+      "difficulty"
+    ],
+    "core_workflows": [
+      "Build quizzes from question banks",
+      "Set difficulty and timing",
+      "Grade and analyze results",
+      "Identify weak topics"
+    ],
+    "differs_from_domain_peers": "Quiz authoring and grading \u2014 questions, difficulty and results \u2014 not lesson planning.",
+    "capabilities": [
+      "build_quiz",
+      "set_quiz_difficulty",
+      "grade_quiz_results",
+      "analyze_quiz_results",
+      "identify_weak_topics",
+      "time_quiz",
+      "generate_question_bank",
+      "export_quiz_results"
+    ],
+    "app_specific_capabilities": [
+      "build_quiz",
+      "set_quiz_difficulty",
+      "grade_quiz_results",
+      "analyze_quiz_results",
+      "identify_weak_topics",
+      "time_quiz",
+      "generate_question_bank",
+      "export_quiz_results"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "researchdesk",
+    "app_family_id": "researchdesk",
+    "name": "ResearchDesk",
+    "domain": "education",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Researchers managing papers and citations",
+    "core_purpose": "Manage research: find papers, organize citations, summarize findings and track references.",
+    "main_entities": [
+      "papers",
+      "citations",
+      "topics",
+      "references"
+    ],
+    "core_workflows": [
+      "Find papers on a topic",
+      "Organize citations",
+      "Summarize findings",
+      "Track references"
+    ],
+    "differs_from_domain_peers": "Research workflow \u2014 papers, citations and findings \u2014 not teaching.",
+    "capabilities": [
+      "find_papers",
+      "organize_citations",
+      "summarize_research_findings",
+      "track_references",
+      "compare_studies",
+      "detect_citation_gaps",
+      "format_bibliography",
+      "generate_literature_review"
+    ],
+    "app_specific_capabilities": [
+      "find_papers",
+      "organize_citations",
+      "summarize_research_findings",
+      "track_references",
+      "compare_studies",
+      "detect_citation_gaps",
+      "format_bibliography",
+      "generate_literature_review"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "classplan",
+    "app_family_id": "classplan",
+    "name": "ClassPlan",
+    "domain": "education",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Teachers planning lessons",
+    "core_purpose": "Plan lessons: objectives, activities, materials and timing.",
+    "main_entities": [
+      "lessons",
+      "objectives",
+      "activities",
+      "materials"
+    ],
+    "core_workflows": [
+      "Plan lessons by objective",
+      "Sequence activities",
+      "Prepare materials",
+      "Time lessons"
+    ],
+    "differs_from_domain_peers": "Lesson planning \u2014 objectives, activities and timing \u2014 not grading or quizzes.",
+    "capabilities": [
+      "plan_lesson",
+      "sequence_lesson_activities",
+      "prepare_lesson_materials",
+      "set_lesson_objectives",
+      "time_lesson",
+      "adapt_lesson_for_level",
+      "share_lesson_plan",
+      "generate_weekly_plan"
+    ],
+    "app_specific_capabilities": [
+      "plan_lesson",
+      "sequence_lesson_activities",
+      "prepare_lesson_materials",
+      "set_lesson_objectives",
+      "time_lesson",
+      "adapt_lesson_for_level",
+      "share_lesson_plan",
+      "generate_weekly_plan"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "langpath",
+    "app_family_id": "langpath",
+    "name": "LangPath",
+    "domain": "education",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Language learners building fluency",
+    "core_purpose": "Learn a language: vocabulary, speaking practice, grammar drills and progress tracking.",
+    "main_entities": [
+      "vocabulary",
+      "speaking practice",
+      "grammar",
+      "fluency"
+    ],
+    "core_workflows": [
+      "Learn vocabulary by level",
+      "Practice speaking",
+      "Drill grammar",
+      "Track fluency progress"
+    ],
+    "differs_from_domain_peers": "Language learning \u2014 vocabulary, speaking and grammar \u2014 not general study.",
+    "capabilities": [
+      "learn_vocabulary",
+      "practice_speaking",
+      "drill_grammar",
+      "track_fluency_progress",
+      "review_vocabulary",
+      "test_listening",
+      "recommend_next_lesson",
+      "generate_learning_report"
+    ],
+    "app_specific_capabilities": [
+      "learn_vocabulary",
+      "practice_speaking",
+      "drill_grammar",
+      "track_fluency_progress",
+      "review_vocabulary",
+      "test_listening",
+      "recommend_next_lesson",
+      "generate_learning_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "gradetrack",
+    "app_family_id": "gradetrack",
+    "name": "GradeTrack",
+    "domain": "education",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Teachers recording and analyzing grades",
+    "core_purpose": "Track grades: record scores, analyze class performance, spot struggling students and report to parents.",
+    "main_entities": [
+      "grades",
+      "assignments",
+      "students",
+      "reports"
+    ],
+    "core_workflows": [
+      "Record assignment scores",
+      "Analyze class performance",
+      "Spot struggling students",
+      "Report grades"
+    ],
+    "differs_from_domain_peers": "Grade analytics \u2014 class performance and struggling students \u2014 not quiz authoring.",
+    "capabilities": [
+      "record_assignment_score",
+      "analyze_class_performance",
+      "identify_struggling_students",
+      "calculate_class_average",
+      "compare_assignment_results",
+      "generate_grade_report",
+      "flag_missing_assignments",
+      "track_grade_trends"
+    ],
+    "app_specific_capabilities": [
+      "record_assignment_score",
+      "analyze_class_performance",
+      "identify_struggling_students",
+      "calculate_class_average",
+      "compare_assignment_results",
+      "generate_grade_report",
+      "flag_missing_assignments",
+      "track_grade_trends"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "librarywise",
+    "app_family_id": "librarywise",
+    "name": "LibraryWise",
+    "domain": "education",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Librarians managing a collection",
+    "core_purpose": "Run a library: catalog books, track loans, recommend reads and manage returns.",
+    "main_entities": [
+      "books",
+      "loans",
+      "catalog",
+      "recommendations"
+    ],
+    "core_workflows": [
+      "Catalog new books",
+      "Track loans and due dates",
+      "Recommend books",
+      "Manage returns and fines"
+    ],
+    "differs_from_domain_peers": "Library operations \u2014 catalog, loans and recommendations \u2014 not classroom teaching.",
+    "capabilities": [
+      "catalog_new_book",
+      "track_book_loans",
+      "recommend_books",
+      "find_book_by_author",
+      "check_book_availability",
+      "calculate_late_fine",
+      "reserve_book",
+      "generate_library_report"
+    ],
+    "app_specific_capabilities": [
+      "catalog_new_book",
+      "track_book_loans",
+      "find_book_by_author",
+      "check_book_availability",
+      "calculate_late_fine",
+      "reserve_book",
+      "generate_library_report"
+    ],
+    "shared_capabilities": [
+      "recommend_books"
+    ],
+    "num_app_specific_tools": 7,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "tutormatch",
+    "app_family_id": "tutormatch",
+    "name": "TutorMatch",
+    "domain": "education",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Parents finding tutors for their children",
+    "core_purpose": "Match students with tutors: find by subject, compare rates, schedule sessions and review progress.",
+    "main_entities": [
+      "tutors",
+      "subjects",
+      "sessions",
+      "rates"
+    ],
+    "core_workflows": [
+      "Find tutors by subject",
+      "Compare tutor rates",
+      "Schedule sessions",
+      "Review tutor progress"
+    ],
+    "differs_from_domain_peers": "Tutor marketplace \u2014 matching, rates and sessions \u2014 not classroom teaching.",
+    "capabilities": [
+      "find_tutors",
+      "compare_tutor_rates",
+      "schedule_tutoring_session",
+      "review_tutor_progress",
+      "check_tutor_availability",
+      "rate_tutor",
+      "match_tutor_to_student",
+      "generate_tutoring_summary"
+    ],
+    "app_specific_capabilities": [
+      "find_tutors",
+      "compare_tutor_rates",
+      "schedule_tutoring_session",
+      "review_tutor_progress",
+      "check_tutor_availability",
+      "rate_tutor",
+      "match_tutor_to_student",
+      "generate_tutoring_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "find_tutors",
+        "compare_tutor_rates",
+        "schedule_tutoring_session",
+        "review_tutor_progress",
+        "check_tutor_availability",
+        "rate_tutor",
+        "match_tutor_to_student",
+        "generate_tutoring_summary"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "courseforge",
+    "app_family_id": "courseforge",
+    "name": "CourseForge",
+    "domain": "education",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Instructors building online courses",
+    "core_purpose": "Build online courses: structure modules, create content, set pricing and track enrolment.",
+    "main_entities": [
+      "courses",
+      "modules",
+      "enrolment",
+      "pricing"
+    ],
+    "core_workflows": [
+      "Structure course modules",
+      "Create lesson content",
+      "Set pricing",
+      "Track enrolment"
+    ],
+    "differs_from_domain_peers": "Online course creation \u2014 modules, pricing and enrolment \u2014 not classroom lessons.",
+    "capabilities": [
+      "structure_course_modules",
+      "create_lesson_content",
+      "set_course_price",
+      "track_enrolment",
+      "analyze_course_feedback",
+      "publish_course",
+      "compare_course_pricing",
+      "generate_course_report"
+    ],
+    "app_specific_capabilities": [
+      "structure_course_modules",
+      "create_lesson_content",
+      "set_course_price",
+      "track_enrolment",
+      "analyze_course_feedback",
+      "publish_course",
+      "compare_course_pricing",
+      "generate_course_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "structure_course_modules",
+        "create_lesson_content",
+        "set_course_price",
+        "track_enrolment",
+        "analyze_course_feedback",
+        "publish_course",
+        "compare_course_pricing",
+        "generate_course_report"
+      ],
+      "num_novel_tools": 8
+    }
+  },
+  {
+    "app_id": "streamhub",
+    "app_family_id": "streamhub",
+    "name": "StreamHub",
+    "domain": "media",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Viewers managing what to watch",
+    "core_purpose": "Help viewers find and organize streaming content: recommendations, watchlists and quality.",
+    "main_entities": [
+      "shows",
+      "watchlists",
+      "recommendations",
+      "quality"
+    ],
+    "core_workflows": [
+      "Recommend shows by genre",
+      "Build watchlists",
+      "Track what was watched",
+      "Choose streaming quality"
+    ],
+    "differs_from_domain_peers": "Viewer-side streaming \u2014 recommendations and watchlists \u2014 not video production.",
+    "capabilities": [
+      "recommend_shows",
+      "build_watchlist",
+      "track_watched_shows",
+      "find_show_by_genre",
+      "compare_streaming_quality",
+      "schedule_watch_party",
+      "rate_show",
+      "generate_watch_summary"
+    ],
+    "app_specific_capabilities": [
+      "recommend_shows",
+      "build_watchlist",
+      "track_watched_shows",
+      "find_show_by_genre",
+      "compare_streaming_quality",
+      "schedule_watch_party",
+      "rate_show",
+      "generate_watch_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "photolab",
+    "app_family_id": "photolab",
+    "name": "PhotoLab",
+    "domain": "media",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Photographers editing and organizing photos",
+    "core_purpose": "Edit and organize photos: enhance, crop, tag, compare and export.",
+    "main_entities": [
+      "photos",
+      "edits",
+      "tags",
+      "albums"
+    ],
+    "core_workflows": [
+      "Enhance and crop photos",
+      "Tag and organize albums",
+      "Compare edits",
+      "Export for print or web"
+    ],
+    "differs_from_domain_peers": "Photo editing and organization \u2014 enhancement and albums \u2014 not video.",
+    "capabilities": [
+      "enhance_photo",
+      "crop_photo",
+      "tag_photos",
+      "organize_photo_albums",
+      "compare_photo_edits",
+      "export_photo",
+      "detect_blurry_photos",
+      "generate_photo_report"
+    ],
+    "app_specific_capabilities": [
+      "enhance_photo",
+      "crop_photo",
+      "tag_photos",
+      "organize_photo_albums",
+      "compare_photo_edits",
+      "export_photo",
+      "detect_blurry_photos",
+      "generate_photo_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "podcastdesk",
+    "app_family_id": "podcastdesk",
+    "name": "PodcastDesk",
+    "domain": "media",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Podcasters producing episodes",
+    "core_purpose": "Produce podcasts: plan episodes, edit audio, publish and track listeners.",
+    "main_entities": [
+      "episodes",
+      "audio",
+      "listeners",
+      "show notes"
+    ],
+    "core_workflows": [
+      "Plan episodes",
+      "Edit audio and remove filler",
+      "Publish episodes",
+      "Track listeners"
+    ],
+    "differs_from_domain_peers": "Podcast production \u2014 episodes, audio editing and listeners \u2014 not video.",
+    "capabilities": [
+      "plan_episode",
+      "edit_episode_audio",
+      "publish_episode",
+      "track_listeners",
+      "generate_show_notes",
+      "analyze_listener_feedback",
+      "schedule_recording",
+      "compare_episode_performance"
+    ],
+    "app_specific_capabilities": [
+      "plan_episode",
+      "edit_episode_audio",
+      "publish_episode",
+      "track_listeners",
+      "generate_show_notes",
+      "analyze_listener_feedback",
+      "schedule_recording",
+      "compare_episode_performance"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "videocut",
+    "app_family_id": "videocut",
+    "name": "VideoCut",
+    "domain": "media",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Video editors cutting footage",
+    "core_purpose": "Cut video: chapters, clips, transitions, subtitles and exports.",
+    "main_entities": [
+      "videos",
+      "chapters",
+      "clips",
+      "transitions"
+    ],
+    "core_workflows": [
+      "Extract chapters and detect transitions",
+      "Create clips",
+      "Add subtitles",
+      "Export at the right resolution"
+    ],
+    "differs_from_domain_peers": "Video editing \u2014 chapters, clips and transitions \u2014 not streaming or photos.",
+    "capabilities": [
+      "extract_video_chapters",
+      "create_video_clip",
+      "detect_scene_transitions",
+      "generate_subtitles",
+      "normalize_audio",
+      "export_video",
+      "generate_thumbnail_sheet",
+      "analyze_video_quality"
+    ],
+    "app_specific_capabilities": [
+      "extract_video_chapters",
+      "create_video_clip",
+      "detect_scene_transitions",
+      "generate_subtitles",
+      "normalize_audio",
+      "export_video",
+      "analyze_video_quality"
+    ],
+    "shared_capabilities": [
+      "generate_thumbnail_sheet"
+    ],
+    "num_app_specific_tools": 7,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "musicbox",
+    "app_family_id": "musicbox",
+    "name": "MusicBox",
+    "domain": "media",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Music lovers building playlists",
+    "core_purpose": "Enjoy music: playlists, recommendations, artist discovery and listening history.",
+    "main_entities": [
+      "playlists",
+      "artists",
+      "tracks",
+      "listening history"
+    ],
+    "core_workflows": [
+      "Build playlists",
+      "Discover artists",
+      "Recommend tracks",
+      "Review listening history"
+    ],
+    "differs_from_domain_peers": "Music listening \u2014 playlists and discovery \u2014 not audio production.",
+    "capabilities": [
+      "build_playlist",
+      "discover_artists",
+      "recommend_tracks",
+      "track_listening_history",
+      "find_songs_by_artist",
+      "compare_playlists",
+      "share_playlist",
+      "generate_listening_summary"
+    ],
+    "app_specific_capabilities": [
+      "build_playlist",
+      "discover_artists",
+      "recommend_tracks",
+      "track_listening_history",
+      "find_songs_by_artist",
+      "compare_playlists",
+      "share_playlist",
+      "generate_listening_summary"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "newswire",
+    "app_family_id": "newswire",
+    "name": "NewsWire",
+    "domain": "media",
+    "split": "train",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "News readers following topics",
+    "core_purpose": "Follow the news: topics, alerts, summaries and source comparison.",
+    "main_entities": [
+      "articles",
+      "topics",
+      "alerts",
+      "sources"
+    ],
+    "core_workflows": [
+      "Follow news topics",
+      "Summarize articles",
+      "Compare sources",
+      "Set news alerts"
+    ],
+    "differs_from_domain_peers": "News consumption \u2014 topics, alerts and source comparison \u2014 not publishing.",
+    "capabilities": [
+      "follow_news_topic",
+      "summarize_article",
+      "compare_news_sources",
+      "set_news_alert",
+      "find_articles_by_topic",
+      "track_developing_story",
+      "filter_news_by_language",
+      "generate_news_digest"
+    ],
+    "app_specific_capabilities": [
+      "follow_news_topic",
+      "summarize_article",
+      "compare_news_sources",
+      "set_news_alert",
+      "find_articles_by_topic",
+      "track_developing_story",
+      "filter_news_by_language",
+      "generate_news_digest"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "bookwise",
+    "app_family_id": "bookwise",
+    "name": "BookWise",
+    "domain": "media",
+    "split": "validation",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Readers tracking books and reading goals",
+    "core_purpose": "Track reading: books read, goals, recommendations and notes.",
+    "main_entities": [
+      "books",
+      "reading goals",
+      "notes",
+      "recommendations"
+    ],
+    "core_workflows": [
+      "Track books read",
+      "Set reading goals",
+      "Get recommendations",
+      "Take reading notes"
+    ],
+    "differs_from_domain_peers": "Personal reading tracking \u2014 goals and notes \u2014 not library lending.",
+    "capabilities": [
+      "track_books_read",
+      "set_reading_goal",
+      "recommend_books",
+      "take_reading_notes",
+      "measure_reading_progress",
+      "find_books_by_author",
+      "rate_book",
+      "generate_reading_summary"
+    ],
+    "app_specific_capabilities": [
+      "track_books_read",
+      "set_reading_goal",
+      "take_reading_notes",
+      "measure_reading_progress",
+      "find_books_by_author",
+      "rate_book",
+      "generate_reading_summary"
+    ],
+    "shared_capabilities": [
+      "recommend_books"
+    ],
+    "num_app_specific_tools": 7,
+    "capability_novelty_vs_training": null
+  },
+  {
+    "app_id": "artfolio",
+    "app_family_id": "artfolio",
+    "name": "ArtFolio",
+    "domain": "media",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Artists showcasing their work",
+    "core_purpose": "Showcase art: portfolios, exhibitions, sales and commissions.",
+    "main_entities": [
+      "artworks",
+      "portfolios",
+      "exhibitions",
+      "commissions"
+    ],
+    "core_workflows": [
+      "Build a portfolio",
+      "Plan exhibitions",
+      "Track sales",
+      "Manage commissions"
+    ],
+    "differs_from_domain_peers": "Artist portfolios and exhibitions \u2014 showcasing and selling art \u2014 not photo editing.",
+    "capabilities": [
+      "build_portfolio",
+      "plan_exhibition",
+      "track_art_sales",
+      "manage_commissions",
+      "price_artwork",
+      "showcase_artwork",
+      "find_exhibition_venues",
+      "generate_portfolio_report"
+    ],
+    "app_specific_capabilities": [
+      "build_portfolio",
+      "plan_exhibition",
+      "track_art_sales",
+      "manage_commissions",
+      "price_artwork",
+      "showcase_artwork",
+      "find_exhibition_venues"
+    ],
+    "shared_capabilities": [
+      "generate_portfolio_report"
+    ],
+    "num_app_specific_tools": 7,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "build_portfolio",
+        "plan_exhibition",
+        "track_art_sales",
+        "manage_commissions",
+        "price_artwork",
+        "showcase_artwork",
+        "find_exhibition_venues"
+      ],
+      "num_novel_tools": 7
+    }
+  },
+  {
+    "app_id": "clipforge",
+    "app_family_id": "clipforge",
+    "name": "ClipForge",
+    "domain": "media",
+    "split": "test",
+    "num_tools": 8,
+    "num_examples": 320,
+    "primary_persona": "Short-form video creators",
+    "core_purpose": "Make short clips: trim, caption, add music and publish for social platforms.",
+    "main_entities": [
+      "clips",
+      "captions",
+      "music",
+      "platforms"
+    ],
+    "core_workflows": [
+      "Trim clips",
+      "Add captions and music",
+      "Schedule posts",
+      "Track clip performance"
+    ],
+    "differs_from_domain_peers": "Short-form social video \u2014 trimming, captions and posting \u2014 not long-form editing.",
+    "capabilities": [
+      "trim_clip",
+      "add_captions",
+      "add_background_music",
+      "schedule_clip_post",
+      "track_clip_performance",
+      "detect_trending_sounds",
+      "convert_clip_format",
+      "generate_clip_report"
+    ],
+    "app_specific_capabilities": [
+      "trim_clip",
+      "add_captions",
+      "add_background_music",
+      "schedule_clip_post",
+      "track_clip_performance",
+      "detect_trending_sounds",
+      "convert_clip_format",
+      "generate_clip_report"
+    ],
+    "shared_capabilities": [],
+    "num_app_specific_tools": 8,
+    "capability_novelty_vs_training": {
+      "novel_tools": [
+        "trim_clip",
+        "add_captions",
+        "add_background_music",
+        "schedule_clip_post",
+        "track_clip_performance",
+        "detect_trending_sounds",
+        "convert_clip_format",
+        "generate_clip_report"
+      ],
+      "num_novel_tools": 8
+    }
+  }
+]

@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "app_id": "cartly",
+  "app_family_id": "cartly",
+  "app_version": "1.0.0",
+  "name": "Cartly",
+  "description": "Fix the checkout: understand why carts are abandoned, recover them and improve conversion.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to fix the checkout: understand why carts are abandoned, recover them and improve conversion.",
+  "tools": [
+    {
+      "tool_id": "analyze_cart_abandonment",
+      "name": "analyze_cart_abandonment",
+      "description": "Analyze cart abandonment rates for a store over a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "abandonment_rate": {
+            "type": "number",
+            "description": "Cart abandonment rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recover_abandoned_cart",
+      "name": "recover_abandoned_cart",
+      "description": "Recover an abandoned cart by sending the shopper a reminder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "description": "Customer name."
+          },
+          "abandonment_rate": {
+            "type": "number",
+            "description": "Cart abandonment rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "customer_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.recover"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "recommend_checkout_improvements",
+      "name": "recommend_checkout_improvements",
+      "description": "Recommend checkout improvements based on abandonment data.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "abandonment_rate": {
+            "type": "number",
+            "description": "Cart abandonment rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "conversion_rate": {
+            "type": "number",
+            "description": "Conversion rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          }
+        },
+        "required": [
+          "abandonment_rate"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_cart_value",
+      "name": "estimate_cart_value",
+      "description": "Estimate the average cart value for a store.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_checkout_friction",
+      "name": "detect_checkout_friction",
+      "description": "Detect friction points in checkout, such as a failing payment step.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "payment_status": {
+            "type": "string",
+            "description": "Payment status.",
+            "enum": [
+              "pending",
+              "completed",
+              "failed",
+              "refunded"
+            ]
+          },
+          "conversion_rate": {
+            "type": "number",
+            "description": "Conversion rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          }
+        },
+        "required": [
+          "payment_status"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "personalize_cart_offers",
+      "name": "personalize_cart_offers",
+      "description": "Personalize an offer for a shopper's cart based on its contents.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "description": "Customer name."
+          },
+          "discount_percent": {
+            "type": "number",
+            "description": "Discount percentage.",
+            "minimum": 5,
+            "maximum": 70
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          }
+        },
+        "required": [
+          "customer_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.personalize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_conversion_rate",
+      "name": "track_conversion_rate",
+      "description": "Track the conversion rate for a store over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "conversion_rate": {
+            "type": "number",
+            "description": "Conversion rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_cart_insights",
+      "name": "generate_cart_insights",
+      "description": "Generate cart insights with abandonment rates, top drop-off steps and recovered carts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

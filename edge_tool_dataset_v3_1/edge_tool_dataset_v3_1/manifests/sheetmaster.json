@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "app_id": "sheetmaster",
+  "app_family_id": "sheetmaster",
+  "app_version": "1.0.0",
+  "name": "SheetMaster",
+  "description": "Make spreadsheets trustworthy: pivot summaries, formula validation, charts, cleaning and trend forecasts.",
+  "domain": "files",
+  "instructions": "Use the available tools to make spreadsheets trustworthy: pivot summaries, formula validation, charts, cleaning and trend forecasts.",
+  "tools": [
+    {
+      "tool_id": "build_pivot_summary",
+      "name": "build_pivot_summary",
+      "description": "Build a pivot summary of a sheet grouped by a field.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "pivot_field": {
+            "type": "string",
+            "description": "Pivot field."
+          },
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          }
+        },
+        "required": [
+          "sheet_name",
+          "pivot_field"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "validate_formula_errors",
+      "name": "validate_formula_errors",
+      "description": "Validate a sheet for formula errors in a cell range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Cell range like A1:B10."
+          },
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          }
+        },
+        "required": [
+          "sheet_name",
+          "cell_range"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.validate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "chart_data_range",
+      "name": "chart_data_range",
+      "description": "Chart a data range in a sheet as a chosen chart type.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Cell range like A1:B10."
+          },
+          "chart_type": {
+            "type": "string",
+            "description": "Chart type.",
+            "enum": [
+              "bar",
+              "line",
+              "pie",
+              "scatter"
+            ]
+          }
+        },
+        "required": [
+          "sheet_name",
+          "cell_range"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.chart"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "clean_sheet_data",
+      "name": "clean_sheet_data",
+      "description": "Clean messy data in a sheet, such as blanks and inconsistent values.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Cell range like A1:B10."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          }
+        },
+        "required": [
+          "sheet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.clean"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "forecast_sheet_trend",
+      "name": "forecast_sheet_trend",
+      "description": "Forecast a trend from sheet data over a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "trend_period": {
+            "type": "string",
+            "description": "Trend period.",
+            "enum": [
+              "month",
+              "quarter",
+              "year"
+            ]
+          },
+          "pivot_field": {
+            "type": "string",
+            "description": "Pivot field."
+          }
+        },
+        "required": [
+          "sheet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.forecast"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_duplicate_rows",
+      "name": "find_duplicate_rows",
+      "description": "Find duplicate rows in a sheet by a field.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "pivot_field": {
+            "type": "string",
+            "description": "Pivot field."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Cell range like A1:B10."
+          }
+        },
+        "required": [
+          "sheet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "apply_conditional_format",
+      "name": "apply_conditional_format",
+      "description": "Apply conditional formatting to a cell range in a sheet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Cell range like A1:B10."
+          },
+          "similarity_threshold": {
+            "type": "number",
+            "description": "Similarity threshold percent.",
+            "minimum": 50,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "sheet_name",
+          "cell_range"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.apply"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "import_csv_data",
+      "name": "import_csv_data",
+      "description": "Import CSV data into a sheet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "sheet_name": {
+            "type": "string",
+            "description": "Spreadsheet sheet name."
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "file_name",
+          "sheet_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.import"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

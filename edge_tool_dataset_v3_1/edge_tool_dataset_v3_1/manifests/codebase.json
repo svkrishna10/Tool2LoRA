@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "app_id": "codebase",
+  "app_family_id": "codebase",
+  "app_version": "1.0.0",
+  "name": "CodeBase",
+  "description": "Review code well: summarize changes, spot risky code, review diffs and track review time.",
+  "domain": "developer",
+  "instructions": "Use the available tools to review code well: summarize changes, spot risky code, review diffs and track review time.",
+  "tools": [
+    {
+      "tool_id": "summarize_code_changes",
+      "name": "summarize_code_changes",
+      "description": "Summarize code changes in a branch for reviewers.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "lines_changed": {
+            "type": "integer",
+            "description": "Lines of code changed.",
+            "minimum": 1,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "repo_name",
+          "branch_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "identify_regression_prone_code",
+      "name": "identify_regression_prone_code",
+      "description": "Identify code most likely to cause regressions from its change history.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          },
+          "lines_changed": {
+            "type": "integer",
+            "description": "Lines of code changed.",
+            "minimum": 1,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "repo_name",
+          "file_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_code_review_summary",
+      "name": "generate_code_review_summary",
+      "description": "Generate a summary of a code review for a branch.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "reviewer_name": {
+            "type": "string",
+            "description": "Code reviewer."
+          }
+        },
+        "required": [
+          "repo_name",
+          "branch_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_large_diffs",
+      "name": "detect_large_diffs",
+      "description": "Detect unusually large diffs in a branch that need splitting.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "lines_changed": {
+            "type": "integer",
+            "description": "Lines of code changed.",
+            "minimum": 1,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "repo_name",
+          "branch_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_api_schemas",
+      "name": "compare_api_schemas",
+      "description": "Compare API schemas between two versions to find breaking changes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "api_version": {
+            "type": "string",
+            "description": "API version.",
+            "enum": [
+              "v1",
+              "v2",
+              "v3"
+            ]
+          },
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          }
+        },
+        "required": [
+          "api_endpoint",
+          "api_version"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_review_time",
+      "name": "measure_review_time",
+      "description": "Measure how long code reviews take for a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "response_time_hours": {
+            "type": "number",
+            "description": "Response time in hours.",
+            "minimum": 0.5,
+            "maximum": 72
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_code_owner",
+      "name": "find_code_owner",
+      "description": "Find the code owner for a file in a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "reviewer_name": {
+            "type": "string",
+            "description": "Code reviewer."
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "flag_unreviewed_changes",
+      "name": "flag_unreviewed_changes",
+      "description": "Flag changes in a repository that have not been reviewed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "reviewer_name": {
+            "type": "string",
+            "description": "Code reviewer."
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

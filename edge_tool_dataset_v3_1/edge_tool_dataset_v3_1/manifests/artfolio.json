@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "app_id": "artfolio",
+  "app_family_id": "artfolio",
+  "app_version": "1.0.0",
+  "name": "ArtFolio",
+  "description": "Showcase art: portfolios, exhibitions, sales and commissions.",
+  "domain": "media",
+  "instructions": "Use the available tools to showcase art: portfolios, exhibitions, sales and commissions.",
+  "tools": [
+    {
+      "tool_id": "build_portfolio",
+      "name": "build_portfolio",
+      "description": "Build an art portfolio around a theme.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "art_theme": {
+            "type": "string",
+            "description": "Art theme.",
+            "enum": [
+              "portrait",
+              "landscape",
+              "abstract",
+              "still_life",
+              "seascape",
+              "urban"
+            ]
+          },
+          "visual_artist": {
+            "type": "string",
+            "description": "Visual artist name."
+          },
+          "art_medium": {
+            "type": "string",
+            "description": "Art medium.",
+            "enum": [
+              "oil",
+              "watercolour",
+              "acrylic",
+              "charcoal",
+              "pastel",
+              "digital"
+            ]
+          }
+        },
+        "required": [
+          "art_theme"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "plan_exhibition",
+      "name": "plan_exhibition",
+      "description": "Plan an exhibition for a set of artworks.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "city_name": {
+            "type": "string",
+            "description": "City to search in."
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.plan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_art_sales",
+      "name": "track_art_sales",
+      "description": "Track art sales over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "manage_commissions",
+      "name": "manage_commissions",
+      "description": "Manage art commissions from clients.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "description": "Customer name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "customer_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.manage"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "price_artwork",
+      "name": "price_artwork",
+      "description": "Price an artwork based on size and medium.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "artwork_title": {
+            "type": "string",
+            "description": "Artwork title."
+          },
+          "art_medium": {
+            "type": "string",
+            "description": "Art medium.",
+            "enum": [
+              "oil",
+              "watercolour",
+              "acrylic",
+              "charcoal",
+              "pastel",
+              "digital"
+            ]
+          },
+          "artwork_width_cm": {
+            "type": "integer",
+            "description": "Artwork width in centimetres.",
+            "minimum": 20,
+            "maximum": 200
+          },
+          "artwork_height_cm": {
+            "type": "integer",
+            "description": "Artwork height in centimetres.",
+            "minimum": 20,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "artwork_title",
+          "art_medium"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.price"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "showcase_artwork",
+      "name": "showcase_artwork",
+      "description": "Showcase a single artwork in a portfolio.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "artwork_title": {
+            "type": "string",
+            "description": "Artwork title."
+          },
+          "visual_artist": {
+            "type": "string",
+            "description": "Visual artist name."
+          },
+          "art_medium": {
+            "type": "string",
+            "description": "Art medium.",
+            "enum": [
+              "oil",
+              "watercolour",
+              "acrylic",
+              "charcoal",
+              "pastel",
+              "digital"
+            ]
+          }
+        },
+        "required": [
+          "artwork_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.showcase"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_exhibition_venues",
+      "name": "find_exhibition_venues",
+      "description": "Find exhibition venues in a city.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city_name": {
+            "type": "string",
+            "description": "City to search in."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "venue_capacity": {
+            "type": "integer",
+            "description": "Venue seating capacity.",
+            "minimum": 20,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "city_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_portfolio_report",
+      "name": "generate_portfolio_report",
+      "description": "Generate a report on an art portfolio's sales and exhibitions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "visual_artist": {
+            "type": "string",
+            "description": "Visual artist name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "visual_artist"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "app_id": "energysaver",
+  "app_family_id": "energysaver",
+  "app_version": "1.0.0",
+  "name": "EnergySaver",
+  "description": "Cut energy waste: detect unusual consumption, optimize settings and analyze usage by meter.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to cut energy waste: detect unusual consumption, optimize settings and analyze usage by meter.",
+  "tools": [
+    {
+      "tool_id": "detect_abnormal_energy_usage",
+      "name": "detect_abnormal_energy_usage",
+      "description": "Detect unusual electricity consumption on a meter overnight.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          },
+          "energy_threshold_kwh": {
+            "type": "number",
+            "description": "Energy threshold in kWh.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "meter_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_energy_usage",
+      "name": "analyze_energy_usage",
+      "description": "Analyze energy usage for a meter over a date range with aggregation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End date and time.",
+            "format": "date-time"
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Time window.",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          }
+        },
+        "required": [
+          "meter_id",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "optimize_energy_settings",
+      "name": "optimize_energy_settings",
+      "description": "Optimize energy settings for a home to reduce consumption.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "power_watts": {
+            "type": "number",
+            "description": "Power draw in watts.",
+            "minimum": 10,
+            "maximum": 3000
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Time window.",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.optimize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compare_usage_periods",
+      "name": "compare_usage_periods",
+      "description": "Compare energy usage between two periods for a meter.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "meter_id",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "identify_energy_hogs",
+      "name": "identify_energy_hogs",
+      "description": "Identify the devices using the most energy in a home.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "power_watts": {
+            "type": "number",
+            "description": "Power draw in watts.",
+            "minimum": 10,
+            "maximum": 3000
+          },
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_monthly_bill",
+      "name": "estimate_monthly_bill",
+      "description": "Estimate the monthly electricity bill from meter readings.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          },
+          "energy_threshold_kwh": {
+            "type": "number",
+            "description": "Energy threshold in kWh.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "meter_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_energy_alert",
+      "name": "set_energy_alert",
+      "description": "Set an alert when energy use passes a threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          },
+          "energy_threshold_kwh": {
+            "type": "number",
+            "description": "Energy threshold in kWh.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Whether to send a notification."
+          }
+        },
+        "required": [
+          "meter_id",
+          "energy_threshold_kwh"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_energy_report",
+      "name": "generate_energy_report",
+      "description": "Generate an energy report for a meter with usage by day, peak hours and estimated bill.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "Electricity meter identifier."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "meter_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

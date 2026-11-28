@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "app_id": "raillink",
+  "app_family_id": "raillink",
+  "app_version": "1.0.0",
+  "name": "RailLink",
+  "description": "Help rail passengers plan journeys, understand carriage facilities and cope with service changes.",
+  "domain": "travel",
+  "instructions": "Use the available tools to help rail passengers plan journeys, understand carriage facilities and cope with service changes.",
+  "tools": [
+    {
+      "tool_id": "search_train_routes",
+      "name": "search_train_routes",
+      "description": "Search train routes between two stations on a date, with carriage class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "station_name": {
+            "type": "string",
+            "description": "Station name."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "carriage_class": {
+            "type": "string",
+            "description": "Carriage class.",
+            "enum": [
+              "standard",
+              "first",
+              "sleeper",
+              "quiet"
+            ]
+          }
+        },
+        "required": [
+          "station_name",
+          "destination",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_carriage_facilities",
+      "name": "check_carriage_facilities",
+      "description": "Check what facilities a train carriage offers, such as wifi, power sockets or a quiet zone.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string",
+            "description": "Train service number."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "carriage_class": {
+            "type": "string",
+            "description": "Carriage class.",
+            "enum": [
+              "standard",
+              "first",
+              "sleeper",
+              "quiet"
+            ]
+          }
+        },
+        "required": [
+          "train_number",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_accessible_seating",
+      "name": "find_accessible_seating",
+      "description": "Find step-free accessible seating on a train for a passenger with mobility needs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string",
+            "description": "Train service number."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "seat_preference": {
+            "type": "string",
+            "description": "Preferred seat type.",
+            "enum": [
+              "window",
+              "aisle",
+              "middle",
+              "extra_legroom"
+            ]
+          }
+        },
+        "required": [
+          "train_number",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_platform_assignments",
+      "name": "retrieve_platform_assignments",
+      "description": "Retrieve the departure platform for a train on a given date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string",
+            "description": "Train service number."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "station_name": {
+            "type": "string",
+            "description": "Station name."
+          }
+        },
+        "required": [
+          "train_number",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_rail_disruption",
+      "name": "detect_rail_disruption",
+      "description": "Detect delays or cancellations on a rail service and the reason.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string",
+            "description": "Train service number."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "disruption_reason": {
+            "type": "string",
+            "description": "Reason for the disruption.",
+            "enum": [
+              "weather",
+              "mechanical",
+              "staffing",
+              "signal_failure"
+            ]
+          }
+        },
+        "required": [
+          "train_number",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_regional_fares",
+      "name": "compare_regional_fares",
+      "description": "Compare regional fare products such as day passes and advance tickets for a route.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "station_name": {
+            "type": "string",
+            "description": "Station name."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "fare_class": {
+            "type": "string",
+            "description": "Fare class code.",
+            "enum": [
+              "basic",
+              "standard",
+              "flexible",
+              "refundable"
+            ]
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "station_name",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "assess_transfer_risk",
+      "name": "assess_transfer_risk",
+      "description": "Assess whether a rail transfer is feasible given the transfer time and station.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "station_name": {
+            "type": "string",
+            "description": "Station name."
+          },
+          "transfer_minutes": {
+            "type": "integer",
+            "description": "Minutes available to transfer.",
+            "minimum": 5,
+            "maximum": 180
+          },
+          "train_number": {
+            "type": "string",
+            "description": "Train service number."
+          }
+        },
+        "required": [
+          "station_name",
+          "transfer_minutes"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.assess"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_timetable_changes",
+      "name": "retrieve_timetable_changes",
+      "description": "Retrieve timetable changes for a route over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "station_name": {
+            "type": "string",
+            "description": "Station name."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "station_name",
+          "destination",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

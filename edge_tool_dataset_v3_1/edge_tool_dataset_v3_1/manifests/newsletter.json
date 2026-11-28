@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "app_id": "newsletter",
+  "app_family_id": "newsletter",
+  "app_version": "1.0.0",
+  "name": "NewsLetter",
+  "description": "Run a newsletter: grow subscribers, measure opens, segment audiences and schedule sends.",
+  "domain": "communication",
+  "instructions": "Use the available tools to run a newsletter: grow subscribers, measure opens, segment audiences and schedule sends.",
+  "tools": [
+    {
+      "tool_id": "grow_subscriber_list",
+      "name": "grow_subscriber_list",
+      "description": "Grow a subscriber list for a newsletter topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.grow"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "segment_audience",
+      "name": "segment_audience",
+      "description": "Segment a newsletter audience by interest.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.segment"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_open_rate",
+      "name": "measure_open_rate",
+      "description": "Measure the open rate for a newsletter send.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "open_rate": {
+            "type": "number",
+            "description": "Newsletter open rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "send_time": {
+            "type": "string",
+            "description": "Send date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "test_subject_lines",
+      "name": "test_subject_lines",
+      "description": "Test two subject lines for a newsletter send.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "subject_line": {
+            "type": "string",
+            "description": "Email subject."
+          },
+          "open_rate": {
+            "type": "number",
+            "description": "Newsletter open rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.test"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_newsletter_send",
+      "name": "schedule_newsletter_send",
+      "description": "Schedule a newsletter send at a chosen time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "send_time": {
+            "type": "string",
+            "description": "Send date and time.",
+            "format": "date-time"
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "newsletter_topic",
+          "send_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_unsubscribes",
+      "name": "detect_unsubscribes",
+      "description": "Detect a spike in unsubscribes after a send.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          },
+          "send_time": {
+            "type": "string",
+            "description": "Send date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_send_time",
+      "name": "recommend_send_time",
+      "description": "Recommend the best send time for a newsletter topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "open_rate": {
+            "type": "number",
+            "description": "Newsletter open rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "send_time": {
+            "type": "string",
+            "description": "Send date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_newsletter_report",
+      "name": "generate_newsletter_report",
+      "description": "Generate a newsletter performance report with open rates, unsubscribes and best send times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "newsletter_topic": {
+            "type": "string",
+            "description": "Newsletter topic."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "newsletter_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

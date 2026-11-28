@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0",
+  "app_id": "orderdesk",
+  "app_family_id": "orderdesk",
+  "app_version": "1.0.0",
+  "name": "OrderDesk",
+  "description": "Get orders out the door: track shipments, split fulfilment, handle delays and backorders.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to get orders out the door: track shipments, split fulfilment, handle delays and backorders.",
+  "tools": [
+    {
+      "tool_id": "track_order_shipment",
+      "name": "track_order_shipment",
+      "description": "Follow an order's shipment from warehouse to doorstep.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "shipment_id": {
+            "type": "string",
+            "description": "Shipment identifier."
+          },
+          "shipping_method": {
+            "type": "string",
+            "description": "Shipping method.",
+            "enum": [
+              "standard",
+              "express",
+              "overnight",
+              "pickup"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "split_order_fulfillment",
+      "name": "split_order_fulfillment",
+      "description": "Split an order's fulfilment across two warehouses.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "order_id",
+          "warehouse_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.split"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "detect_delayed_orders",
+      "name": "detect_delayed_orders",
+      "description": "Detect orders delayed beyond their promised delivery date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "delivery_days": {
+            "type": "integer",
+            "description": "Delivery time in days.",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "shipping_method": {
+            "type": "string",
+            "description": "Shipping method.",
+            "enum": [
+              "standard",
+              "express",
+              "overnight",
+              "pickup"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_shipping_cost",
+      "name": "calculate_shipping_cost",
+      "description": "Calculate the shipping cost for an order by method and distance.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "shipping_method": {
+            "type": "string",
+            "description": "Shipping method.",
+            "enum": [
+              "standard",
+              "express",
+              "overnight",
+              "pickup"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "order_id",
+          "shipping_method"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "prioritize_order_queue",
+      "name": "prioritize_order_queue",
+      "description": "Prioritize the order queue by shipping method and delivery promise.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "shipping_method": {
+            "type": "string",
+            "description": "Shipping method.",
+            "enum": [
+              "standard",
+              "express",
+              "overnight",
+              "pickup"
+            ]
+          },
+          "delivery_days": {
+            "type": "integer",
+            "description": "Delivery time in days.",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          }
+        },
+        "required": [
+          "shipping_method"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.prioritize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "confirm_order_payment",
+      "name": "confirm_order_payment",
+      "description": "Confirm payment was received for an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          },
+          "payment_status": {
+            "type": "string",
+            "description": "Payment status.",
+            "enum": [
+              "pending",
+              "completed",
+              "failed",
+              "refunded"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.confirm"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "handle_backorder",
+      "name": "handle_backorder",
+      "description": "Handle a backordered item by estimating its availability date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "delivery_days": {
+            "type": "integer",
+            "description": "Delivery time in days.",
+            "minimum": 1,
+            "maximum": 14
+          }
+        },
+        "required": [
+          "product_name",
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.handle"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_packing_list",
+      "name": "generate_packing_list",
+      "description": "Generate a packing list for an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

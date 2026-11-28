@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "app_id": "mediadocs",
+  "app_family_id": "mediadocs",
+  "app_version": "1.0.0",
+  "name": "MediaDocs",
+  "description": "Work with media files as documents: transcripts, captions, scene detection, audio normalization, clips and quality analysis.",
+  "domain": "files",
+  "instructions": "Use the available tools to work with media files as documents: transcripts, captions, scene detection, audio normalization, clips and quality analysis.",
+  "tools": [
+    {
+      "tool_id": "extract_audio_transcript",
+      "name": "extract_audio_transcript",
+      "description": "Extract a transcript from a video's audio track in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "transcript_language": {
+            "type": "string",
+            "description": "Transcript language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "audio_track": {
+            "type": "string",
+            "description": "Audio track name."
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.extract"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_accessibility_captions",
+      "name": "generate_accessibility_captions",
+      "description": "Generate accessibility captions for a video so viewers who are deaf or hard of hearing can follow the dialogue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "subtitle_language": {
+            "type": "string",
+            "description": "Subtitle language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title",
+          "subtitle_language"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_scene_changes",
+      "name": "detect_scene_changes",
+      "description": "Detect scene changes in a video and list their timestamps.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "chapter_timestamp": {
+            "type": "string",
+            "description": "Chapter timestamp in MM:SS."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "normalize_audio_levels",
+      "name": "normalize_audio_levels",
+      "description": "Normalize audio levels across a media file's tracks to a target decibel level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "audio_level_db": {
+            "type": "integer",
+            "description": "Audio level in decibels.",
+            "minimum": -30,
+            "maximum": 0
+          },
+          "audio_track": {
+            "type": "string",
+            "description": "Audio track name."
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.normalize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "extract_highlight_reel",
+      "name": "extract_highlight_reel",
+      "description": "Extract a highlight reel from a video by selecting its best moments.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "clip_duration_seconds": {
+            "type": "integer",
+            "description": "Clip duration in seconds.",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "chapter_timestamp": {
+            "type": "string",
+            "description": "Chapter timestamp in MM:SS."
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.extract"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "retrieve_encoding_metadata",
+      "name": "retrieve_encoding_metadata",
+      "description": "Retrieve encoding metadata for a video such as bitrate and resolution.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "bitrate_kbps": {
+            "type": "integer",
+            "description": "Bitrate in kbps.",
+            "minimum": 500,
+            "maximum": 20000
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_thumbnail_sheet",
+      "name": "generate_thumbnail_sheet",
+      "description": "Generate a contact sheet of thumbnails from a media file for quick review.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "thumbnail_count": {
+            "type": "integer",
+            "description": "Number of thumbnails.",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_media_quality",
+      "name": "analyze_media_quality",
+      "description": "Analyze the quality of a media file and give it a score.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "quality_score": {
+            "type": "integer",
+            "description": "Quality score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "bitrate_kbps": {
+            "type": "integer",
+            "description": "Bitrate in kbps.",
+            "minimum": 500,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

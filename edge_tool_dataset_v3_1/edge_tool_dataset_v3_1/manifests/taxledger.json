@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "app_id": "taxledger",
+  "app_family_id": "taxledger",
+  "app_version": "1.0.0",
+  "name": "TaxLedger",
+  "description": "Prepare for tax time: estimate liability, track deductions, meet deadlines and audit records.",
+  "domain": "finance",
+  "instructions": "Use the available tools to prepare for tax time: estimate liability, track deductions, meet deadlines and audit records.",
+  "tools": [
+    {
+      "tool_id": "estimate_tax_liability",
+      "name": "estimate_tax_liability",
+      "description": "Estimate tax liability for a tax year from income and deductions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "deductible_amount": {
+            "type": "number",
+            "description": "Deductible amount in dollars.",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_deductible_expenses",
+      "name": "track_deductible_expenses",
+      "description": "Track deductible expenses for a tax year by category.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          },
+          "deductible_amount": {
+            "type": "number",
+            "description": "Deductible amount in dollars.",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_tax_summary",
+      "name": "generate_tax_summary",
+      "description": "Generate a tax summary for a tax year listing income, deductions and estimated liability.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "tax_form": {
+            "type": "string",
+            "description": "Tax form type.",
+            "enum": [
+              "W-2",
+              "1099",
+              "1040",
+              "Schedule C"
+            ]
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_tax_deadlines",
+      "name": "find_tax_deadlines",
+      "description": "Find tax filing deadlines for a tax year and form type.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "tax_form": {
+            "type": "string",
+            "description": "Tax form type.",
+            "enum": [
+              "W-2",
+              "1099",
+              "1040",
+              "Schedule C"
+            ]
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_quarterly_payment",
+      "name": "calculate_quarterly_payment",
+      "description": "Calculate the quarterly estimated tax payment for a year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "deductible_amount": {
+            "type": "number",
+            "description": "Deductible amount in dollars.",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "categorize_tax_forms",
+      "name": "categorize_tax_forms",
+      "description": "Categorize tax documents by form type for a tax year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "tax_form": {
+            "type": "string",
+            "description": "Tax form type.",
+            "enum": [
+              "W-2",
+              "1099",
+              "1040",
+              "Schedule C"
+            ]
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          }
+        },
+        "required": [
+          "tax_year",
+          "tax_form"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.categorize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "audit_tax_records",
+      "name": "audit_tax_records",
+      "description": "Audit tax records for a year for missing documents.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "tax_form": {
+            "type": "string",
+            "description": "Tax form type.",
+            "enum": [
+              "W-2",
+              "1099",
+              "1040",
+              "Schedule C"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_tax_savings",
+      "name": "recommend_tax_savings",
+      "description": "Recommend ways to save on tax for a year, such as retirement contributions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "Tax year.",
+            "minimum": 2022,
+            "maximum": 2026
+          },
+          "savings_rate": {
+            "type": "number",
+            "description": "Savings rate percent.",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

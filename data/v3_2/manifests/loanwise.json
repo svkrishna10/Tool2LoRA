@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "app_id": "loanwise",
+  "app_family_id": "loanwise",
+  "app_version": "1.0.0",
+  "name": "LoanWise",
+  "description": "Manage loans: compare offers, track balances, calculate payoff dates and spot refinancing chances.",
+  "domain": "finance",
+  "instructions": "Use the available tools to manage loans: compare offers, track balances, calculate payoff dates and spot refinancing chances.",
+  "tools": [
+    {
+      "tool_id": "estimate_loan_payment",
+      "name": "estimate_loan_payment",
+      "description": "Estimate the monthly payment for a loan from amount, rate and term.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "interest_rate": {
+            "type": "number",
+            "description": "Annual interest rate percent.",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "required": [
+          "loan_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_loan_offers",
+      "name": "compare_loan_offers",
+      "description": "Compare loan offers by interest rate and term.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "interest_rate": {
+            "type": "number",
+            "description": "Annual interest rate percent.",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_loan_balance",
+      "name": "track_loan_balance",
+      "description": "Track the remaining balance on a loan.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_payoff_date",
+      "name": "calculate_payoff_date",
+      "description": "Calculate the payoff date for a loan from its balance and payment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "payoff_date": {
+            "type": "string",
+            "description": "Payoff date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_missed_payments",
+      "name": "detect_missed_payments",
+      "description": "Detect missed loan payments over a date range and report how many instalments were skipped.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "loan_id",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_interest_costs",
+      "name": "analyze_interest_costs",
+      "description": "Analyze total interest costs on a loan.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "interest_rate": {
+            "type": "number",
+            "description": "Annual interest rate percent.",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_refinancing",
+      "name": "recommend_refinancing",
+      "description": "Recommend whether refinancing a loan would save money.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "interest_rate": {
+            "type": "number",
+            "description": "Annual interest rate percent.",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_loan_statement",
+      "name": "generate_loan_statement",
+      "description": "Generate a loan statement showing balance, payments made and interest paid.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan identifier."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

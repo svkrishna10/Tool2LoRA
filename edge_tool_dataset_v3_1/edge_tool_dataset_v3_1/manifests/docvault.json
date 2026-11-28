@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "app_id": "docvault",
+  "app_family_id": "docvault",
+  "app_version": "1.0.0",
+  "name": "DocVault",
+  "description": "Keep a document vault safe and compliant: classification, sensitive-content detection, expiry and access audits.",
+  "domain": "files",
+  "instructions": "Use the available tools to keep a document vault safe and compliant: classification, sensitive-content detection, expiry and access audits.",
+  "tools": [
+    {
+      "tool_id": "classify_document",
+      "name": "classify_document",
+      "description": "Classify a document by sensitivity level and topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "sensitivity_level": {
+            "type": "string",
+            "description": "Sensitivity level.",
+            "enum": [
+              "public",
+              "internal",
+              "confidential",
+              "restricted"
+            ]
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.classify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_sensitive_content",
+      "name": "detect_sensitive_content",
+      "description": "Detect sensitive content such as personal data in a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "sensitivity_level": {
+            "type": "string",
+            "description": "Sensitivity level.",
+            "enum": [
+              "public",
+              "internal",
+              "confidential",
+              "restricted"
+            ]
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_document_expiry",
+      "name": "set_document_expiry",
+      "description": "Set an expiry date for a document so it is reviewed or purged.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "expiry_date": {
+            "type": "string",
+            "description": "Expiry date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "retention_days": {
+            "type": "integer",
+            "description": "Retention period in days.",
+            "minimum": 30,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "document_title",
+          "expiry_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "audit_document_access",
+      "name": "audit_document_access",
+      "description": "Audit who accessed a document over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_related_documents",
+      "name": "find_related_documents",
+      "description": "Find documents related to a given document by keyword and author.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title",
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_document",
+      "name": "summarize_document",
+      "description": "Boil a long document down to its decisions and deadlines.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "translate_document",
+      "name": "translate_document",
+      "description": "Translate a document's full text into another language for a colleague.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title",
+          "language"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.translate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "archive_document",
+      "name": "archive_document",
+      "description": "Archive a document into long-term storage with a retention period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "retention_days": {
+            "type": "integer",
+            "description": "Retention period in days.",
+            "minimum": 30,
+            "maximum": 3650
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.archive"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

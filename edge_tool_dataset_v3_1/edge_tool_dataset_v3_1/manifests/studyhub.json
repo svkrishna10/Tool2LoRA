@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "app_id": "studyhub",
+  "app_family_id": "studyhub",
+  "app_version": "1.0.0",
+  "name": "StudyHub",
+  "description": "Plan study: schedules, spaced repetition, focus and progress tracking.",
+  "domain": "education",
+  "instructions": "Use the available tools to plan study: schedules, spaced repetition, focus and progress tracking.",
+  "tools": [
+    {
+      "tool_id": "plan_study_schedule",
+      "name": "plan_study_schedule",
+      "description": "Plan a study schedule for a subject over a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.plan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "run_spaced_repetition",
+      "name": "run_spaced_repetition",
+      "description": "Run a spaced-repetition review session for a subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          },
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.run"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_study_time",
+      "name": "track_study_time",
+      "description": "Track study time for a subject on a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_subject_progress",
+      "name": "measure_subject_progress",
+      "description": "Measure progress in a subject as a percentage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_study_breaks",
+      "name": "recommend_study_breaks",
+      "description": "Recommend study breaks during a long session.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "study_minutes"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_study_gaps",
+      "name": "detect_study_gaps",
+      "description": "Detect gaps in study coverage for a subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "prioritize_study_topics",
+      "name": "prioritize_study_topics",
+      "description": "Prioritize study topics by exam weight and confidence.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.prioritize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_study_report",
+      "name": "generate_study_report",
+      "description": "Generate a weekly study report showing hours studied, topics covered and progress per subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

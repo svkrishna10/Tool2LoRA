@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "app_id": "librarywise",
+  "app_family_id": "librarywise",
+  "app_version": "1.0.0",
+  "name": "LibraryWise",
+  "description": "Run a library: catalog books, track loans, recommend reads and manage returns.",
+  "domain": "education",
+  "instructions": "Use the available tools to run a library: catalog books, track loans, recommend reads and manage returns.",
+  "tools": [
+    {
+      "tool_id": "catalog_new_book",
+      "name": "catalog_new_book",
+      "description": "Catalog a new book by title, author and reading level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "reading_level": {
+            "type": "string",
+            "description": "Reading level.",
+            "enum": [
+              "elementary",
+              "middle",
+              "high",
+              "college"
+            ]
+          }
+        },
+        "required": [
+          "book_title",
+          "author_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.catalog"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_book_loans",
+      "name": "track_book_loans",
+      "description": "Track book loans and their due dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "book_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_books",
+      "name": "recommend_books",
+      "description": "Recommend books for a reader at a reading level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reading_level": {
+            "type": "string",
+            "description": "Reading level.",
+            "enum": [
+              "elementary",
+              "middle",
+              "high",
+              "college"
+            ]
+          },
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "reading_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_book_by_author",
+      "name": "find_book_by_author",
+      "description": "Find books by an author in the catalog.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "reading_level": {
+            "type": "string",
+            "description": "Reading level.",
+            "enum": [
+              "elementary",
+              "middle",
+              "high",
+              "college"
+            ]
+          }
+        },
+        "required": [
+          "author_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_book_availability",
+      "name": "check_book_availability",
+      "description": "Check whether a book is available to borrow.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          }
+        },
+        "required": [
+          "book_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_late_fine",
+      "name": "calculate_late_fine",
+      "description": "Calculate a late fine for an overdue book.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "book_title",
+          "due_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "reserve_book",
+      "name": "reserve_book",
+      "description": "Reserve a book for a reader.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "book_title": {
+            "type": "string",
+            "description": "Book title."
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "book_title",
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.reserve"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_library_report",
+      "name": "generate_library_report",
+      "description": "Generate a library usage report with loans, popular books and overdue counts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

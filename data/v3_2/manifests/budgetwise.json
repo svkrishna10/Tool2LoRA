@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "app_id": "budgetwise",
+  "app_family_id": "budgetwise",
+  "app_version": "1.0.0",
+  "name": "BudgetWise",
+  "description": "Keep a household budget: set limits, spot overruns, forecast month-end spending and adjust.",
+  "domain": "finance",
+  "instructions": "Use the available tools to keep a household budget: set limits, spot overruns, forecast month-end spending and adjust.",
+  "tools": [
+    {
+      "tool_id": "set_monthly_budget",
+      "name": "set_monthly_budget",
+      "description": "Cap monthly spending for one category at a chosen limit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_category": {
+            "type": "string",
+            "description": "Spending category.",
+            "enum": [
+              "dining",
+              "transport",
+              "shopping",
+              "entertainment"
+            ]
+          },
+          "budget_limit": {
+            "type": "number",
+            "description": "Monthly budget limit in dollars.",
+            "minimum": 100,
+            "maximum": 5000
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          }
+        },
+        "required": [
+          "spending_category",
+          "budget_limit"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_spending_by_category",
+      "name": "analyze_spending_by_category",
+      "description": "Analyze spending by category for a month.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_category": {
+            "type": "string",
+            "description": "Spending category.",
+            "enum": [
+              "dining",
+              "transport",
+              "shopping",
+              "entertainment"
+            ]
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "spending_category",
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_budget_overrun",
+      "name": "detect_budget_overrun",
+      "description": "Detect when spending has overrun a category budget.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_category": {
+            "type": "string",
+            "description": "Spending category.",
+            "enum": [
+              "dining",
+              "transport",
+              "shopping",
+              "entertainment"
+            ]
+          },
+          "budget_limit": {
+            "type": "number",
+            "description": "Monthly budget limit in dollars.",
+            "minimum": 100,
+            "maximum": 5000
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          }
+        },
+        "required": [
+          "spending_category"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_budget_adjustment",
+      "name": "recommend_budget_adjustment",
+      "description": "Recommend a budget adjustment when a category keeps overrunning.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_category": {
+            "type": "string",
+            "description": "Spending category.",
+            "enum": [
+              "dining",
+              "transport",
+              "shopping",
+              "entertainment"
+            ]
+          },
+          "budget_limit": {
+            "type": "number",
+            "description": "Monthly budget limit in dollars.",
+            "minimum": 100,
+            "maximum": 5000
+          },
+          "savings_rate": {
+            "type": "number",
+            "description": "Savings rate percent.",
+            "minimum": 0,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "spending_category"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "forecast_month_end_spending",
+      "name": "forecast_month_end_spending",
+      "description": "Forecast month-end spending for a category from spending so far.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_category": {
+            "type": "string",
+            "description": "Spending category.",
+            "enum": [
+              "dining",
+              "transport",
+              "shopping",
+              "entertainment"
+            ]
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "spending_category",
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.forecast"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_spending_months",
+      "name": "compare_spending_months",
+      "description": "Compare spending between two months for a category.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_category": {
+            "type": "string",
+            "description": "Spending category.",
+            "enum": [
+              "dining",
+              "transport",
+              "shopping",
+              "entertainment"
+            ]
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "spending_category"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "allocate_savings",
+      "name": "allocate_savings",
+      "description": "Allocate money to a savings goal from a monthly budget.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "savings_goal": {
+            "type": "string",
+            "description": "Savings goal name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          }
+        },
+        "required": [
+          "savings_goal",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.allocate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_budget_report",
+      "name": "generate_budget_report",
+      "description": "Generate a monthly budget report comparing spending against limits by category.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "budget_limit": {
+            "type": "number",
+            "description": "Monthly budget limit in dollars.",
+            "minimum": 100,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

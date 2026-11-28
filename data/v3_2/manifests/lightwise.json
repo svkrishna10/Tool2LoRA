@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "app_id": "lightwise",
+  "app_family_id": "lightwise",
+  "app_version": "1.0.0",
+  "name": "LightWise",
+  "description": "Tune lighting: brightness, color, scenes and energy use per room.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to tune lighting: brightness, color, scenes and energy use per room.",
+  "tools": [
+    {
+      "tool_id": "set_brightness",
+      "name": "set_brightness",
+      "description": "Set the brightness of lights in a room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "brightness_percent": {
+            "type": "integer",
+            "description": "Brightness percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name",
+          "brightness_percent"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_light_color",
+      "name": "set_light_color",
+      "description": "Set the color mode of lights in a room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "color_mode": {
+            "type": "string",
+            "description": "Lighting color mode.",
+            "enum": [
+              "warm",
+              "cool",
+              "daylight",
+              "color"
+            ]
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name",
+          "color_mode"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "build_lighting_scene",
+      "name": "build_lighting_scene",
+      "description": "Build a lighting scene for a room with brightness and color.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "brightness_percent": {
+            "type": "integer",
+            "description": "Brightness percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "color_mode": {
+            "type": "string",
+            "description": "Lighting color mode.",
+            "enum": [
+              "warm",
+              "cool",
+              "daylight",
+              "color"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_lights",
+      "name": "schedule_lights",
+      "description": "Schedule lights in a room to turn on and off at times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_lighting_energy",
+      "name": "measure_lighting_energy",
+      "description": "Measure how much energy lighting in a room uses.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "power_watts": {
+            "type": "number",
+            "description": "Power draw in watts.",
+            "minimum": 10,
+            "maximum": 3000
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_faulty_bulbs",
+      "name": "detect_faulty_bulbs",
+      "description": "Detect faulty bulbs in a room from power readings.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "power_watts": {
+            "type": "number",
+            "description": "Power draw in watts.",
+            "minimum": 10,
+            "maximum": 3000
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "dim_lights_for_movie",
+      "name": "dim_lights_for_movie",
+      "description": "Dim the lights in a room for a movie night.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "brightness_percent": {
+            "type": "integer",
+            "description": "Brightness percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.dim"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_lighting_report",
+      "name": "generate_lighting_report",
+      "description": "Generate a lighting usage report for a room with hours on, energy used and scenes run.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

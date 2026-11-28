@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "app_id": "chatbridge",
+  "app_family_id": "chatbridge",
+  "app_version": "1.0.0",
+  "name": "ChatBridge",
+  "description": "Keep team chat useful: summarize channels, find messages, manage threads and mute noise.",
+  "domain": "communication",
+  "instructions": "Use the available tools to keep team chat useful: summarize channels, find messages, manage threads and mute noise.",
+  "tools": [
+    {
+      "tool_id": "summarize_channel",
+      "name": "summarize_channel",
+      "description": "Summarize recent messages in a chat channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_message",
+      "name": "find_message",
+      "description": "Find a message in a channel by keyword.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "sender_name": {
+            "type": "string",
+            "description": "Sender name."
+          }
+        },
+        "required": [
+          "group_name",
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "manage_thread",
+      "name": "manage_thread",
+      "description": "Manage a conversation thread by pinning key messages.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Conversation thread identifier."
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.manage"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_mentions",
+      "name": "track_mentions",
+      "description": "Track mentions of a person across channels.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "mute_noisy_channel",
+      "name": "mute_noisy_channel",
+      "description": "Mute a noisy channel for a chosen duration.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.mute"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "search_chat_history",
+      "name": "search_chat_history",
+      "description": "Search chat history for a keyword over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "draft_channel_announcement",
+      "name": "draft_channel_announcement",
+      "description": "Draft an announcement for a chat channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.draft"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_channel_activity",
+      "name": "measure_channel_activity",
+      "description": "Measure how active a chat channel was in a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

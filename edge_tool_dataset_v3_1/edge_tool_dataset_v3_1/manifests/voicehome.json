@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "app_id": "voicehome",
+  "app_family_id": "voicehome",
+  "app_version": "1.0.0",
+  "name": "VoiceHome",
+  "description": "Control the home by voice: commands, routines, recognition and troubleshooting.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to control the home by voice: commands, routines, recognition and troubleshooting.",
+  "tools": [
+    {
+      "tool_id": "run_voice_routine",
+      "name": "run_voice_routine",
+      "description": "Run a voice routine such as good morning across rooms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.run"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "recognize_household_member",
+      "name": "recognize_household_member",
+      "description": "Recognize which household member is speaking to a speaker.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.recognize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "troubleshoot_voice_command",
+      "name": "troubleshoot_voice_command",
+      "description": "Troubleshoot a voice command that was misunderstood.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.troubleshoot"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_voice_announcement",
+      "name": "schedule_voice_announcement",
+      "description": "Schedule a voice announcement in a room at a time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "room_name",
+          "time_of_day"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_voice_volume",
+      "name": "set_voice_volume",
+      "description": "Set the speaker volume in a room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "volume_percent": {
+            "type": "integer",
+            "description": "Volume percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_unrecognized_speakers",
+      "name": "detect_unrecognized_speakers",
+      "description": "Detect unrecognized speakers heard by a device.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "customize_wake_word",
+      "name": "customize_wake_word",
+      "description": "Customize the wake word for a speaker.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.customize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_voice_usage_report",
+      "name": "generate_voice_usage_report",
+      "description": "Generate a voice usage report showing commands used, recognition failures and busiest rooms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

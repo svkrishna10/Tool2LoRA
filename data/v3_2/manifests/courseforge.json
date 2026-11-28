@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "app_id": "courseforge",
+  "app_family_id": "courseforge",
+  "app_version": "1.0.0",
+  "name": "CourseForge",
+  "description": "Build online courses: structure modules, create content, set pricing and track enrolment.",
+  "domain": "education",
+  "instructions": "Use the available tools to build online courses: structure modules, create content, set pricing and track enrolment.",
+  "tools": [
+    {
+      "tool_id": "structure_course_modules",
+      "name": "structure_course_modules",
+      "description": "Structure a course into modules with lessons.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "grade_level": {
+            "type": "string",
+            "description": "Grade level.",
+            "enum": [
+              "6",
+              "8",
+              "10",
+              "12"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.structure"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "create_lesson_content",
+      "name": "create_lesson_content",
+      "description": "Create lesson content for a course module.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.create"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_course_price",
+      "name": "set_course_price",
+      "description": "Set the price for an online course.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code.",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "INR"
+            ]
+          }
+        },
+        "required": [
+          "course_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_enrolment",
+      "name": "track_enrolment",
+      "description": "Track enrolment numbers for a course over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "course_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_course_feedback",
+      "name": "analyze_course_feedback",
+      "description": "Analyze student feedback for a course.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "satisfaction_score": {
+            "type": "integer",
+            "description": "Satisfaction score out of 5.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "publish_course",
+      "name": "publish_course",
+      "description": "Publish a course for enrolment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.publish"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compare_course_pricing",
+      "name": "compare_course_pricing",
+      "description": "Compare pricing with similar courses in a subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_course_report",
+      "name": "generate_course_report",
+      "description": "Generate a course performance report with enrolment, completion and feedback scores.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_name": {
+            "type": "string",
+            "description": "Course name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "course_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

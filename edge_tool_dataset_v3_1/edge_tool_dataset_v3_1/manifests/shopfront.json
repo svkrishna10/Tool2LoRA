@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "app_id": "shopfront",
+  "app_family_id": "shopfront",
+  "app_version": "1.0.0",
+  "name": "ShopFront",
+  "description": "Sell more: feature products, arrange displays, analyze views, cross-sell and plan promotions.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to sell more: feature products, arrange displays, analyze views, cross-sell and plan promotions.",
+  "tools": [
+    {
+      "tool_id": "feature_product",
+      "name": "feature_product",
+      "description": "Feature a product on the storefront for a promotion period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "promotion_name": {
+            "type": "string",
+            "description": "Promotion name."
+          },
+          "display_location": {
+            "type": "string",
+            "description": "Display location.",
+            "enum": [
+              "homepage",
+              "category_page",
+              "checkout",
+              "sidebar"
+            ]
+          }
+        },
+        "required": [
+          "product_name",
+          "promotion_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.feature"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "arrange_product_display",
+      "name": "arrange_product_display",
+      "description": "Arrange products on a display page by category and price.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          },
+          "display_location": {
+            "type": "string",
+            "description": "Display location.",
+            "enum": [
+              "homepage",
+              "category_page",
+              "checkout",
+              "sidebar"
+            ]
+          },
+          "price_threshold": {
+            "type": "number",
+            "description": "Price threshold in dollars.",
+            "minimum": 10,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.arrange"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_product_views",
+      "name": "analyze_product_views",
+      "description": "Analyze how many views a product received over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "product_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_cross_sell",
+      "name": "recommend_cross_sell",
+      "description": "Recommend cross-sell products to show with a given product.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          },
+          "rating_min": {
+            "type": "number",
+            "description": "Minimum star rating.",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "update_product_description",
+      "name": "update_product_description",
+      "description": "Update a product description with new details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.update"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "audit_product_images",
+      "name": "audit_product_images",
+      "description": "Audit product images for missing or low-quality photos.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          },
+          "quality_score": {
+            "type": "integer",
+            "description": "Quality score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_best_sellers",
+      "name": "track_best_sellers",
+      "description": "Track best-selling products in a category over a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "category",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "plan_promotion",
+      "name": "plan_promotion",
+      "description": "Plan a promotion with a discount and date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "promotion_name": {
+            "type": "string",
+            "description": "Promotion name."
+          },
+          "discount_percent": {
+            "type": "number",
+            "description": "Discount percentage.",
+            "minimum": 5,
+            "maximum": 70
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "promotion_name",
+          "discount_percent"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.plan"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

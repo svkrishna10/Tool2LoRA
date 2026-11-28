@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "app_id": "testforge",
+  "app_family_id": "testforge",
+  "app_version": "1.0.0",
+  "name": "TestForge",
+  "description": "Keep tests useful: find flaky tests, measure coverage, prioritize failures and track test time.",
+  "domain": "developer",
+  "instructions": "Use the available tools to keep tests useful: find flaky tests, measure coverage, prioritize failures and track test time.",
+  "tools": [
+    {
+      "tool_id": "find_flaky_tests",
+      "name": "find_flaky_tests",
+      "description": "Find flaky tests in a suite that pass and fail intermittently.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "failure_rate": {
+            "type": "number",
+            "description": "Failure rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "test_suite"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_test_coverage",
+      "name": "measure_test_coverage",
+      "description": "Measure test coverage for a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "test_coverage_percent": {
+            "type": "integer",
+            "description": "Test coverage percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "prioritize_test_failures",
+      "name": "prioritize_test_failures",
+      "description": "Prioritize test failures by severity and frequency.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "failure_rate": {
+            "type": "number",
+            "description": "Failure rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "test_suite"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.prioritize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_test_run_time",
+      "name": "track_test_run_time",
+      "description": "Track how long a test suite takes to run.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          }
+        },
+        "required": [
+          "test_suite"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "identify_untested_code",
+      "name": "identify_untested_code",
+      "description": "Identify code with no test coverage in a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          },
+          "test_coverage_percent": {
+            "type": "integer",
+            "description": "Test coverage percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_test_runs",
+      "name": "compare_test_runs",
+      "description": "Compare two test runs to see which tests newly failed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "build_id": {
+            "type": "string",
+            "description": "Build identifier."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          }
+        },
+        "required": [
+          "test_suite",
+          "build_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_test_report",
+      "name": "generate_test_report",
+      "description": "Generate a test report for a suite with pass rates, flaky tests and run time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          }
+        },
+        "required": [
+          "test_suite"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "quarantine_flaky_test",
+      "name": "quarantine_flaky_test",
+      "description": "Quarantine a flaky test so it stops blocking builds.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "failure_rate": {
+            "type": "number",
+            "description": "Failure rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "test_suite"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "high",
+        "requires_confirmation": true,
+        "permission_scopes": [
+          "developer.quarantine"
+        ],
+        "timeout_seconds": 45
+      }
+    }
+  ]
+}

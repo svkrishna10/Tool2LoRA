@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "app_id": "plantpal",
+  "app_family_id": "plantpal",
+  "app_version": "1.0.0",
+  "name": "PlantPal",
+  "description": "Care for house plants with smart pots: watering, light and health checks.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to care for house plants with smart pots: watering, light and health checks.",
+  "tools": [
+    {
+      "tool_id": "water_plant",
+      "name": "water_plant",
+      "description": "Water a plant now through its smart pot.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant nickname."
+          },
+          "amount_ml": {
+            "type": "integer",
+            "description": "Water in millilitres.",
+            "minimum": 20,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "pots.water"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_watering_schedule",
+      "name": "set_watering_schedule",
+      "description": "Set a recurring watering schedule for a plant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant nickname."
+          },
+          "every_days": {
+            "type": "integer",
+            "description": "Water every N days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time HH:MM.",
+            "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+          },
+          "amount_ml": {
+            "type": "integer",
+            "description": "Water per session in millilitres.",
+            "minimum": 20,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "plant_name",
+          "every_days"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "pots.schedule"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_soil_moisture",
+      "name": "check_soil_moisture",
+      "description": "Read the current soil moisture of a plant's pot.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant nickname."
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "app.read"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "diagnose_plant_health",
+      "name": "diagnose_plant_health",
+      "description": "Diagnose a plant problem from a described symptom.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant nickname."
+          },
+          "symptom": {
+            "type": "string",
+            "description": "Observed symptom.",
+            "enum": [
+              "yellow_leaves",
+              "brown_tips",
+              "drooping",
+              "spots",
+              "pests",
+              "slow_growth"
+            ]
+          }
+        },
+        "required": [
+          "plant_name",
+          "symptom"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "app.read"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "adjust_grow_light",
+      "name": "adjust_grow_light",
+      "description": "Change a plant's grow-light brightness and daily hours.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant nickname."
+          },
+          "brightness_percent": {
+            "type": "integer",
+            "description": "Brightness 0-100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "hours_per_day": {
+            "type": "integer",
+            "description": "Light hours per day.",
+            "minimum": 0,
+            "maximum": 18
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "lights.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "add_plant",
+      "name": "add_plant",
+      "description": "Register a new plant with its species and room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Nickname for the plant."
+          },
+          "species": {
+            "type": "string",
+            "description": "Species, e.g. 'monstera'."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room.",
+            "enum": [
+              "living room",
+              "bedroom",
+              "kitchen",
+              "office",
+              "balcony",
+              "bathroom"
+            ]
+          }
+        },
+        "required": [
+          "plant_name",
+          "species"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "plants.write"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

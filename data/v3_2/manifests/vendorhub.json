@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "app_id": "vendorhub",
+  "app_family_id": "vendorhub",
+  "app_version": "1.0.0",
+  "name": "VendorHub",
+  "description": "Manage suppliers: evaluate performance, negotiate terms, track deliveries and flag risks.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to manage suppliers: evaluate performance, negotiate terms, track deliveries and flag risks.",
+  "tools": [
+    {
+      "tool_id": "evaluate_vendor_performance",
+      "name": "evaluate_vendor_performance",
+      "description": "Evaluate a vendor's performance with a score for a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "performance_score": {
+            "type": "integer",
+            "description": "Performance score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.evaluate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "negotiate_vendor_terms",
+      "name": "negotiate_vendor_terms",
+      "description": "Negotiate payment terms with a vendor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "quote_amount": {
+            "type": "number",
+            "description": "Quote amount in dollars.",
+            "minimum": 10,
+            "maximum": 50000
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.negotiate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_vendor_deliveries",
+      "name": "track_vendor_deliveries",
+      "description": "Track a vendor's deliveries over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vendor_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "audit_vendor_compliance",
+      "name": "audit_vendor_compliance",
+      "description": "Audit a vendor for compliance with contract terms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "policy_name": {
+            "type": "string",
+            "description": "Policy name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_vendor_quotes",
+      "name": "compare_vendor_quotes",
+      "description": "Compare quotes from vendors for the same product.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "quote_amount": {
+            "type": "number",
+            "description": "Quote amount in dollars.",
+            "minimum": 10,
+            "maximum": 50000
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "onboard_new_vendor",
+      "name": "onboard_new_vendor",
+      "description": "Onboard a new vendor with contact and payment details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "email_address": {
+            "type": "string",
+            "description": "Email address."
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.onboard"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "flag_vendor_risk",
+      "name": "flag_vendor_risk",
+      "description": "Flag a vendor as a risk based on late deliveries or quality issues.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "fraud_score": {
+            "type": "integer",
+            "description": "Fraud risk score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_vendor_scorecard",
+      "name": "generate_vendor_scorecard",
+      "description": "Generate a vendor scorecard with delivery punctuality, quality and compliance scores.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {
+            "type": "string",
+            "description": "Vendor name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "vendor_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

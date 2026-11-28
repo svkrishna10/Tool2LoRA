@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "app_id": "cityride",
+  "app_family_id": "cityride",
+  "app_version": "1.0.0",
+  "name": "CityRide",
+  "description": "Help riders get across town: fare estimates, nearby drivers, ride options and receipts.",
+  "domain": "travel",
+  "instructions": "Use the available tools to help riders get across town: fare estimates, nearby drivers, ride options and receipts.",
+  "tools": [
+    {
+      "tool_id": "estimate_ride_fare",
+      "name": "estimate_ride_fare",
+      "description": "Estimate the fare for a ride between two places, including any surge multiplier.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Departure city."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "ride_type": {
+            "type": "string",
+            "description": "Type of ride.",
+            "enum": [
+              "standard",
+              "shared",
+              "luxury",
+              "xl"
+            ]
+          },
+          "surge_multiplier": {
+            "type": "number",
+            "description": "Surge pricing multiplier.",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_nearby_drivers",
+      "name": "find_nearby_drivers",
+      "description": "Find available drivers near a pickup location right now.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "ride_type": {
+            "type": "string",
+            "description": "Type of ride.",
+            "enum": [
+              "standard",
+              "shared",
+              "luxury",
+              "xl"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "pickup_location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_ride_options",
+      "name": "compare_ride_options",
+      "description": "Compare ride options by price and wait time for a trip.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Departure city."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "ride_type": {
+            "type": "string",
+            "description": "Type of ride.",
+            "enum": [
+              "standard",
+              "shared",
+              "luxury",
+              "xl"
+            ]
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_ride_arrival",
+      "name": "track_ride_arrival",
+      "description": "Track how far away an assigned driver is from the pickup point.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "driver_name": {
+            "type": "string",
+            "description": "Driver name."
+          },
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "driver_name",
+          "pickup_location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "rate_ride_experience",
+      "name": "rate_ride_experience",
+      "description": "Rate a completed ride and leave feedback about the driver.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "driver_name": {
+            "type": "string",
+            "description": "Driver name."
+          },
+          "ride_rating": {
+            "type": "integer",
+            "description": "Ride rating in stars.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ride_distance_km": {
+            "type": "number",
+            "description": "Ride distance in kilometers.",
+            "minimum": 2,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "driver_name",
+          "ride_rating"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.rate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_ride_pickup",
+      "name": "schedule_ride_pickup",
+      "description": "Schedule a ride pickup for a later time at a chosen location.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "ride_type": {
+            "type": "string",
+            "description": "Type of ride.",
+            "enum": [
+              "standard",
+              "shared",
+              "luxury",
+              "xl"
+            ]
+          }
+        },
+        "required": [
+          "pickup_location",
+          "destination",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_surge_pricing",
+      "name": "detect_surge_pricing",
+      "description": "Detect whether surge pricing is active in an area and how high the multiplier is.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "ride_type": {
+            "type": "string",
+            "description": "Type of ride.",
+            "enum": [
+              "standard",
+              "shared",
+              "luxury",
+              "xl"
+            ]
+          }
+        },
+        "required": [
+          "pickup_location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_ride_receipt",
+      "name": "retrieve_ride_receipt",
+      "description": "Retrieve the receipt for a completed ride, including fare breakdown.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "driver_name": {
+            "type": "string",
+            "description": "Driver name."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "ride_distance_km": {
+            "type": "number",
+            "description": "Ride distance in kilometers.",
+            "minimum": 2,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "driver_name",
+          "transaction_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "app_id": "cruiseway",
+  "app_family_id": "cruiseway",
+  "app_version": "1.0.0",
+  "name": "CruiseWay",
+  "description": "Help cruise passengers choose a sailing, cabin and excursions, and understand embarkation requirements.",
+  "domain": "travel",
+  "instructions": "Use the available tools to help cruise passengers choose a sailing, cabin and excursions, and understand embarkation requirements.",
+  "tools": [
+    {
+      "tool_id": "search_cruise_itineraries",
+      "name": "search_cruise_itineraries",
+      "description": "Search cruise itineraries departing from a port on a date, for a number of guests.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "cabin_type": {
+            "type": "string",
+            "description": "Cabin category.",
+            "enum": [
+              "interior",
+              "oceanview",
+              "balcony",
+              "suite"
+            ]
+          }
+        },
+        "required": [
+          "port_name",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_cabin_categories",
+      "name": "compare_cabin_categories",
+      "description": "Compare cabin categories on a cruise by price and space.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cabin_type": {
+            "type": "string",
+            "description": "Cabin category.",
+            "enum": [
+              "interior",
+              "oceanview",
+              "balcony",
+              "suite"
+            ]
+          },
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          }
+        },
+        "required": [
+          "cabin_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_port_schedules",
+      "name": "check_port_schedules",
+      "description": "Check arrival and departure times for a cruise at a port.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "port_name",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "evaluate_onboard_packages",
+      "name": "evaluate_onboard_packages",
+      "description": "Evaluate whether an onboard package such as drinks or wifi is worth its price.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "onboard_package": {
+            "type": "string",
+            "description": "Onboard package.",
+            "enum": [
+              "drinks",
+              "dining",
+              "wifi",
+              "spa"
+            ]
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "onboard_package"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.evaluate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_itinerary_changes",
+      "name": "detect_itinerary_changes",
+      "description": "Detect changes to a cruise itinerary, such as a skipped port.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "disruption_reason": {
+            "type": "string",
+            "description": "Reason for the disruption.",
+            "enum": [
+              "weather",
+              "mechanical",
+              "staffing",
+              "signal_failure"
+            ]
+          }
+        },
+        "required": [
+          "port_name",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_cruise_cost",
+      "name": "estimate_cruise_cost",
+      "description": "Estimate the total cost of a cruise including cabin, taxes and excursions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "cabin_type": {
+            "type": "string",
+            "description": "Cabin category.",
+            "enum": [
+              "interior",
+              "oceanview",
+              "balcony",
+              "suite"
+            ]
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "port_name",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_shore_excursions",
+      "name": "find_shore_excursions",
+      "description": "Find shore excursions at a port matching a type and group size.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "excursion_type": {
+            "type": "string",
+            "description": "Type of shore excursion.",
+            "enum": [
+              "sightseeing",
+              "adventure",
+              "cultural",
+              "food_tour"
+            ]
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests.",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "port_name",
+          "excursion_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_embarkation_requirements",
+      "name": "retrieve_embarkation_requirements",
+      "description": "Retrieve embarkation requirements such as documents and boarding time for a cruise.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "port_name": {
+            "type": "string",
+            "description": "Port name."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "embarkation_time": {
+            "type": "string",
+            "description": "Embarkation time."
+          }
+        },
+        "required": [
+          "port_name",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

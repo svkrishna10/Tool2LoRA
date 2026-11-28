@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "app_id": "stockwise",
+  "app_family_id": "stockwise",
+  "app_version": "1.0.0",
+  "name": "StockWise",
+  "description": "Keep inventory right: forecast needs, detect low stock, reconcile counts, find slow movers.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to keep inventory right: forecast needs, detect low stock, reconcile counts, find slow movers.",
+  "tools": [
+    {
+      "tool_id": "forecast_stock_needs",
+      "name": "forecast_stock_needs",
+      "description": "Forecast stock needs for a product over the next month.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity ordered.",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.forecast"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_low_stock",
+      "name": "detect_low_stock",
+      "description": "Detect products running low in a warehouse.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "stock_count": {
+            "type": "integer",
+            "description": "Units in stock.",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "reorder_point": {
+            "type": "integer",
+            "description": "Reorder point in units.",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "warehouse_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "reconcile_inventory",
+      "name": "reconcile_inventory",
+      "description": "Reconcile system inventory against a physical count in a warehouse.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "stock_count": {
+            "type": "integer",
+            "description": "Units in stock.",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "warehouse_name",
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.reconcile"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "calculate_reorder_point",
+      "name": "calculate_reorder_point",
+      "description": "Calculate the reorder point for a product from sales and lead time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "reorder_point": {
+            "type": "integer",
+            "description": "Reorder point in units.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "delivery_days": {
+            "type": "integer",
+            "description": "Delivery time in days.",
+            "minimum": 1,
+            "maximum": 14
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_stock_turnover",
+      "name": "track_stock_turnover",
+      "description": "Track how fast stock turns over for a product category.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "stock_count": {
+            "type": "integer",
+            "description": "Units in stock.",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "category",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "audit_warehouse_counts",
+      "name": "audit_warehouse_counts",
+      "description": "Audit warehouse counts for a product against the system record.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "stock_count": {
+            "type": "integer",
+            "description": "Units in stock.",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "warehouse_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "flag_slow_movers",
+      "name": "flag_slow_movers",
+      "description": "Flag slow-moving products that have not sold in a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Product category.",
+            "enum": [
+              "electronics",
+              "clothing",
+              "home",
+              "sports",
+              "books"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "stock_count": {
+            "type": "integer",
+            "description": "Units in stock.",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          }
+        },
+        "required": [
+          "category",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_stock_report",
+      "name": "generate_stock_report",
+      "description": "Generate a stock report for a warehouse listing quantities, low-stock items and slow movers.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "warehouse_name": {
+            "type": "string",
+            "description": "Warehouse name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "warehouse_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

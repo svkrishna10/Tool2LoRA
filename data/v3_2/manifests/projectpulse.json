@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "app_id": "projectpulse",
+  "app_family_id": "projectpulse",
+  "app_version": "1.0.0",
+  "name": "ProjectPulse",
+  "description": "Give project managers an early warning system: health, forecasts, blockers, velocity and scope creep.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to give project managers an early warning system: health, forecasts, blockers, velocity and scope creep.",
+  "tools": [
+    {
+      "tool_id": "assess_project_health",
+      "name": "assess_project_health",
+      "description": "Assess the health of a project from milestones, velocity and blockers.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          },
+          "velocity_points": {
+            "type": "integer",
+            "description": "Team velocity in story points.",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.assess"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "forecast_completion_date",
+      "name": "forecast_completion_date",
+      "description": "Forecast the completion date of a project from current velocity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "velocity_points": {
+            "type": "integer",
+            "description": "Team velocity in story points.",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.forecast"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "identify_blocked_work",
+      "name": "identify_blocked_work",
+      "description": "Identify work blocked in a project and the reason it is stuck.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "blocker_reason": {
+            "type": "string",
+            "description": "Reason work is blocked.",
+            "enum": [
+              "waiting_on_review",
+              "missing_data",
+              "dependency",
+              "unclear_requirements"
+            ]
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_team_velocity",
+      "name": "analyze_team_velocity",
+      "description": "Analyze a team's velocity in story points over recent sprints.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "velocity_points": {
+            "type": "integer",
+            "description": "Team velocity in story points.",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_scope_creep",
+      "name": "detect_scope_creep",
+      "description": "Detect scope creep in a project by comparing planned and added work.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_resource_shift",
+      "name": "recommend_resource_shift",
+      "description": "Recommend shifting resources between projects to unblock work.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "capacity_percent": {
+            "type": "integer",
+            "description": "Team capacity percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_milestone_progress",
+      "name": "track_milestone_progress",
+      "description": "Track progress toward a project milestone as a percentage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "milestone_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_status_digest",
+      "name": "generate_status_digest",
+      "description": "Generate a weekly project status digest with milestone progress, blockers and velocity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "update_week": {
+            "type": "string",
+            "description": "Week the update covers.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

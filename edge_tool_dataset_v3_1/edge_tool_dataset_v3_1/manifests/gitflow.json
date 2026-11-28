@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "app_id": "gitflow",
+  "app_family_id": "gitflow",
+  "app_version": "1.0.0",
+  "name": "GitFlow",
+  "description": "Keep branches clean: compare branches, detect conflicts, manage merges and releases.",
+  "domain": "developer",
+  "instructions": "Use the available tools to keep branches clean: compare branches, detect conflicts, manage merges and releases.",
+  "tools": [
+    {
+      "tool_id": "compare_branches",
+      "name": "compare_branches",
+      "description": "Compare two branches to list commits ahead and behind.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "commit_hash": {
+            "type": "string",
+            "description": "Commit hash."
+          }
+        },
+        "required": [
+          "branch_name",
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_merge_conflicts",
+      "name": "detect_merge_conflicts",
+      "description": "Detect merge conflicts between two branches.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          }
+        },
+        "required": [
+          "branch_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "manage_pull_requests",
+      "name": "manage_pull_requests",
+      "description": "Manage open pull requests for a repository by branch.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "reviewer_name": {
+            "type": "string",
+            "description": "Code reviewer."
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.manage"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "tag_release",
+      "name": "tag_release",
+      "description": "Tag a release version on a branch.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          }
+        },
+        "required": [
+          "version_tag",
+          "branch_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.tag"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_stale_branches",
+      "name": "find_stale_branches",
+      "description": "Find stale branches with no commits in a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "merge_branches",
+      "name": "merge_branches",
+      "description": "Merge a feature branch into the main branch.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "reviewer_name": {
+            "type": "string",
+            "description": "Code reviewer."
+          }
+        },
+        "required": [
+          "branch_name",
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.merge"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "track_branch_activity",
+      "name": "track_branch_activity",
+      "description": "Track commit activity on a branch over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "branch_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_branch_report",
+      "name": "generate_branch_report",
+      "description": "Generate a branch report for a repository listing active branches, stale branches and merge status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

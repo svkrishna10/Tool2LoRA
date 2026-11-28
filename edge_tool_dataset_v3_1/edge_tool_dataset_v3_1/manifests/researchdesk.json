@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0",
+  "app_id": "researchdesk",
+  "app_family_id": "researchdesk",
+  "app_version": "1.0.0",
+  "name": "ResearchDesk",
+  "description": "Manage research: find papers, organize citations, summarize findings and track references.",
+  "domain": "education",
+  "instructions": "Use the available tools to manage research: find papers, organize citations, summarize findings and track references.",
+  "tools": [
+    {
+      "tool_id": "find_papers",
+      "name": "find_papers",
+      "description": "Find research papers on a topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "citation_style": {
+            "type": "string",
+            "description": "Citation style.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago",
+              "IEEE"
+            ]
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "research_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "organize_citations",
+      "name": "organize_citations",
+      "description": "Organize citations for a paper in a chosen style.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "citation_style": {
+            "type": "string",
+            "description": "Citation style.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago",
+              "IEEE"
+            ]
+          },
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "citation_style"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.organize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "summarize_research_findings",
+      "name": "summarize_research_findings",
+      "description": "Summarize research findings on a topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "research_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_references",
+      "name": "track_references",
+      "description": "Track references cited in a paper.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "citation_style": {
+            "type": "string",
+            "description": "Citation style.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago",
+              "IEEE"
+            ]
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          }
+        },
+        "required": [
+          "research_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_studies",
+      "name": "compare_studies",
+      "description": "Compare two studies on the same topic by method and findings.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          }
+        },
+        "required": [
+          "research_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_citation_gaps",
+      "name": "detect_citation_gaps",
+      "description": "Detect missing citations in a paper draft.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "citation_style": {
+            "type": "string",
+            "description": "Citation style.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago",
+              "IEEE"
+            ]
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "format_bibliography",
+      "name": "format_bibliography",
+      "description": "Format a bibliography in a chosen citation style.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "citation_style": {
+            "type": "string",
+            "description": "Citation style.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago",
+              "IEEE"
+            ]
+          },
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          }
+        },
+        "required": [
+          "citation_style"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.format"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_literature_review",
+      "name": "generate_literature_review",
+      "description": "Generate a literature review outline for a topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "research_topic": {
+            "type": "string",
+            "description": "Research topic."
+          },
+          "citation_style": {
+            "type": "string",
+            "description": "Citation style.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago",
+              "IEEE"
+            ]
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "research_topic"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

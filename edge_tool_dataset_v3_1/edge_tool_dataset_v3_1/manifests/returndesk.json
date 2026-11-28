@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "app_id": "returndesk",
+  "app_family_id": "returndesk",
+  "app_version": "1.0.0",
+  "name": "ReturnDesk",
+  "description": "Handle returns fairly: eligibility, refunds, pickups, inspections and fraud detection.",
+  "domain": "ecommerce",
+  "instructions": "Use the available tools to handle returns fairly: eligibility, refunds, pickups, inspections and fraud detection.",
+  "tools": [
+    {
+      "tool_id": "assess_return_eligibility",
+      "name": "assess_return_eligibility",
+      "description": "Assess whether an order is eligible for return and why.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "return_reason": {
+            "type": "string",
+            "description": "Reason for the return.",
+            "enum": [
+              "damaged",
+              "wrong_item",
+              "late_delivery",
+              "changed_mind"
+            ]
+          },
+          "return_condition": {
+            "type": "string",
+            "description": "Condition of the returned item.",
+            "enum": [
+              "new",
+              "used",
+              "damaged",
+              "defective"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.assess"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_refund_amount",
+      "name": "calculate_refund_amount",
+      "description": "Calculate the refund amount for a returned order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "refund_amount": {
+            "type": "number",
+            "description": "Refund amount in dollars.",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "return_condition": {
+            "type": "string",
+            "description": "Condition of the returned item.",
+            "enum": [
+              "new",
+              "used",
+              "damaged",
+              "defective"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "schedule_return_pickup",
+      "name": "schedule_return_pickup",
+      "description": "Schedule a pickup for a return at a customer's address.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "return_reason": {
+            "type": "string",
+            "description": "Reason for the return.",
+            "enum": [
+              "damaged",
+              "wrong_item",
+              "late_delivery",
+              "changed_mind"
+            ]
+          }
+        },
+        "required": [
+          "order_id",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "inspect_returned_item",
+      "name": "inspect_returned_item",
+      "description": "Inspect a returned item and record its condition.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "return_condition": {
+            "type": "string",
+            "description": "Condition of the returned item.",
+            "enum": [
+              "new",
+              "used",
+              "damaged",
+              "defective"
+            ]
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          }
+        },
+        "required": [
+          "order_id",
+          "return_condition"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.inspect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_return_fraud",
+      "name": "detect_return_fraud",
+      "description": "Detect likely return fraud from a customer's return history.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "description": "Customer name."
+          },
+          "fraud_score": {
+            "type": "integer",
+            "description": "Fraud risk score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          }
+        },
+        "required": [
+          "customer_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "process_exchange",
+      "name": "process_exchange",
+      "description": "Process an exchange of a returned item for another product.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "return_reason": {
+            "type": "string",
+            "description": "Reason for the return.",
+            "enum": [
+              "damaged",
+              "wrong_item",
+              "late_delivery",
+              "changed_mind"
+            ]
+          }
+        },
+        "required": [
+          "order_id",
+          "product_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.process"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_return_status",
+      "name": "track_return_status",
+      "description": "Follow a return's journey from pickup to refund.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier."
+          },
+          "payment_status": {
+            "type": "string",
+            "description": "Payment status.",
+            "enum": [
+              "pending",
+              "completed",
+              "failed",
+              "refunded"
+            ]
+          },
+          "return_reason": {
+            "type": "string",
+            "description": "Reason for the return.",
+            "enum": [
+              "damaged",
+              "wrong_item",
+              "late_delivery",
+              "changed_mind"
+            ]
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_return_report",
+      "name": "generate_return_report",
+      "description": "Generate a returns report with return reasons, refund totals and fraud flags.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "ecommerce.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

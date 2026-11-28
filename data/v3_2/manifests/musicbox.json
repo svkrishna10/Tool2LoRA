@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "app_id": "musicbox",
+  "app_family_id": "musicbox",
+  "app_version": "1.0.0",
+  "name": "MusicBox",
+  "description": "Enjoy music: playlists, recommendations, artist discovery and listening history.",
+  "domain": "media",
+  "instructions": "Use the available tools to enjoy music: playlists, recommendations, artist discovery and listening history.",
+  "tools": [
+    {
+      "tool_id": "build_playlist",
+      "name": "build_playlist",
+      "description": "Build a playlist of songs by an artist or genre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          },
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "playlist_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "discover_artists",
+      "name": "discover_artists",
+      "description": "Discover new artists in a genre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "stream_quality": {
+            "type": "string",
+            "description": "Streaming quality.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "ultra"
+            ]
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.discover"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "recommend_tracks",
+      "name": "recommend_tracks",
+      "description": "Recommend tracks similar to an artist's work.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          }
+        },
+        "required": [
+          "artist_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_listening_history",
+      "name": "track_listening_history",
+      "description": "Track listening history for an artist over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "artist_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_songs_by_artist",
+      "name": "find_songs_by_artist",
+      "description": "Find songs by an artist in a genre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          }
+        },
+        "required": [
+          "artist_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_playlists",
+      "name": "compare_playlists",
+      "description": "Compare two playlists by genre and length.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "playlist_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "share_playlist",
+      "name": "share_playlist",
+      "description": "Share a playlist with a friend.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "playlist_name",
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.share"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_listening_summary",
+      "name": "generate_listening_summary",
+      "description": "Generate a monthly listening summary with top artists, hours listened and new discoveries.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

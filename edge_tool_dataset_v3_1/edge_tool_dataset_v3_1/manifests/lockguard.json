@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "app_id": "lockguard",
+  "app_family_id": "lockguard",
+  "app_version": "1.0.0",
+  "name": "LockGuard",
+  "description": "Secure the home: lock schedules, access codes, entry logs and alerts.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to secure the home: lock schedules, access codes, entry logs and alerts.",
+  "tools": [
+    {
+      "tool_id": "schedule_lock",
+      "name": "schedule_lock",
+      "description": "Schedule a door lock to engage at a time on chosen days.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "room_name",
+          "time_of_day"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "manage_access_codes",
+      "name": "manage_access_codes",
+      "description": "Manage access codes for a door lock.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.manage"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "review_entry_logs",
+      "name": "review_entry_logs",
+      "description": "Review entry logs for a door over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "room_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.review"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_forced_entry",
+      "name": "detect_forced_entry",
+      "description": "Detect a possible forced entry at a door.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "grant_temporary_access",
+      "name": "grant_temporary_access",
+      "description": "Grant temporary access to a door for a visitor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "room_name",
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.grant"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "revoke_access",
+      "name": "revoke_access",
+      "description": "Revoke access for a person to a door.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name",
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "high",
+        "requires_confirmation": true,
+        "permission_scopes": [
+          "smart_home.revoke"
+        ],
+        "timeout_seconds": 45
+      }
+    },
+    {
+      "tool_id": "check_lock_battery",
+      "name": "check_lock_battery",
+      "description": "Check the battery level of a smart lock.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "power_watts": {
+            "type": "number",
+            "description": "Power draw in watts.",
+            "minimum": 10,
+            "maximum": 3000
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_security_summary",
+      "name": "generate_security_summary",
+      "description": "Generate a home security summary listing lock events, entry logs and alerts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

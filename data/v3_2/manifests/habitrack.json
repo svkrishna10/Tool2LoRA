@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "app_id": "habitrack",
+  "app_family_id": "habitrack",
+  "app_version": "1.0.0",
+  "name": "HabitTrack",
+  "description": "Help people build habits: streaks, consistency analysis, reminders and milestone celebrations.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to help people build habits: streaks, consistency analysis, reminders and milestone celebrations.",
+  "tools": [
+    {
+      "tool_id": "log_habit_streak",
+      "name": "log_habit_streak",
+      "description": "Log a habit for today and update the streak count.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "streak_days": {
+            "type": "integer",
+            "description": "Current streak in days.",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "habit_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.log"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_habit_consistency",
+      "name": "analyze_habit_consistency",
+      "description": "Analyze how consistently a habit was kept over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "habit_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_habit_stack",
+      "name": "recommend_habit_stack",
+      "description": "Recommend a habit to stack onto an existing habit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "recurrence": {
+            "type": "string",
+            "description": "How often it repeats.",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "weekdays"
+            ]
+          },
+          "focus_minutes": {
+            "type": "integer",
+            "description": "Focus session length in minutes.",
+            "minimum": 10,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "habit_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_streak_risk",
+      "name": "detect_streak_risk",
+      "description": "Detect when a habit streak is at risk of breaking.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "streak_days": {
+            "type": "integer",
+            "description": "Current streak in days.",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "habit_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_habit_progress",
+      "name": "compare_habit_progress",
+      "description": "Compare progress on two habits over the same period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          }
+        },
+        "required": [
+          "habit_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_habit_reminder",
+      "name": "set_habit_reminder",
+      "description": "Set a reminder for a habit at a chosen time with a recurrence.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "reminder_time": {
+            "type": "string",
+            "description": "Reminder time."
+          },
+          "recurrence": {
+            "type": "string",
+            "description": "How often it repeats.",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "weekdays"
+            ]
+          }
+        },
+        "required": [
+          "habit_name",
+          "reminder_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "celebrate_milestone",
+      "name": "celebrate_milestone",
+      "description": "Celebrate reaching a habit milestone such as a 30-day streak.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "Milestone name."
+          },
+          "streak_days": {
+            "type": "integer",
+            "description": "Current streak in days.",
+            "minimum": 1,
+            "maximum": 365
+          }
+        },
+        "required": [
+          "habit_name",
+          "milestone_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.celebrate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_habit_report",
+      "name": "generate_habit_report",
+      "description": "Generate a monthly habit report showing streaks kept, consistency and milestones reached.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "habit_name": {
+            "type": "string",
+            "description": "Habit name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "habit_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

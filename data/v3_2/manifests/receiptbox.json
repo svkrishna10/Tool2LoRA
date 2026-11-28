@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "app_id": "receiptbox",
+  "app_family_id": "receiptbox",
+  "app_version": "1.0.0",
+  "name": "ReceiptBox",
+  "description": "Keep receipts organized and trustworthy: scanning, totals, matching to expenses and completeness audits.",
+  "domain": "finance",
+  "instructions": "Use the available tools to keep receipts organized and trustworthy: scanning, totals, matching to expenses and completeness audits.",
+  "tools": [
+    {
+      "tool_id": "scan_receipt",
+      "name": "scan_receipt",
+      "description": "Scan a paper receipt into the archive.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.scan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "extract_receipt_total",
+      "name": "extract_receipt_total",
+      "description": "Extract the total amount from a scanned receipt.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "receipt_total": {
+            "type": "number",
+            "description": "Receipt total in dollars.",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          }
+        },
+        "required": [
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.extract"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "match_receipt_to_expense",
+      "name": "match_receipt_to_expense",
+      "description": "Match a receipt to an expense by amount and merchant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          }
+        },
+        "required": [
+          "receipt_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.match"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_faded_receipts",
+      "name": "detect_faded_receipts",
+      "description": "Detect faded or unreadable receipts in the archive.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          }
+        },
+        "required": [
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "organize_receipts_by_month",
+      "name": "organize_receipts_by_month",
+      "description": "Organize receipts by month for a year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.organize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "flag_missing_receipts",
+      "name": "flag_missing_receipts",
+      "description": "Flag expenses missing a receipt for a month.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "export_receipt_archive",
+      "name": "export_receipt_archive",
+      "description": "Export a receipt archive for a year in a chosen format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          }
+        },
+        "required": [
+          "archive_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.export"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "audit_receipt_completeness",
+      "name": "audit_receipt_completeness",
+      "description": "Audit receipt completeness for a month.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.audit"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

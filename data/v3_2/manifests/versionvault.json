@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "app_id": "versionvault",
+  "app_family_id": "versionvault",
+  "app_version": "1.0.0",
+  "name": "VersionVault",
+  "description": "Keep document versions straight: create versions, compare, restore, tag releases and resolve conflicts.",
+  "domain": "files",
+  "instructions": "Use the available tools to keep document versions straight: create versions, compare, restore, tag releases and resolve conflicts.",
+  "tools": [
+    {
+      "tool_id": "create_document_version",
+      "name": "create_document_version",
+      "description": "Create a new version of a document with a label and change summary.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_label": {
+            "type": "string",
+            "description": "Version label."
+          },
+          "change_summary": {
+            "type": "string",
+            "description": "Summary of the change."
+          }
+        },
+        "required": [
+          "document_title",
+          "version_label"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.create"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compare_document_versions",
+      "name": "compare_document_versions",
+      "description": "Compare two versions of a document side by side to see what changed between releases.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          },
+          "version_label": {
+            "type": "string",
+            "description": "Version label."
+          }
+        },
+        "required": [
+          "document_title",
+          "version_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "restore_previous_version",
+      "name": "restore_previous_version",
+      "description": "Restore a previous version of a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          },
+          "change_summary": {
+            "type": "string",
+            "description": "Summary of the change."
+          }
+        },
+        "required": [
+          "document_title",
+          "version_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.restore"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "tag_release_version",
+      "name": "tag_release_version",
+      "description": "Tag a document version as a release with a label.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_label": {
+            "type": "string",
+            "description": "Version label."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          }
+        },
+        "required": [
+          "document_title",
+          "version_label"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.tag"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_version_conflicts",
+      "name": "detect_version_conflicts",
+      "description": "Detect conflicts between two versions of a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "list_version_history",
+      "name": "list_version_history",
+      "description": "List the version history of a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.list"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "approve_version_change",
+      "name": "approve_version_change",
+      "description": "Approve a proposed version change to a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title",
+          "version_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.approve"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "merge_document_branches",
+      "name": "merge_document_branches",
+      "description": "Merge two branches of a document into one version.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          },
+          "change_summary": {
+            "type": "string",
+            "description": "Summary of the change."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.merge"
+        ],
+        "timeout_seconds": 30
+      }
+    }
+  ]
+}

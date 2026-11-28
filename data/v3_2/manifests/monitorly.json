@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "app_id": "monitorly",
+  "app_family_id": "monitorly",
+  "app_version": "1.0.0",
+  "name": "MonitorLy",
+  "description": "Watch production: alerts, latency, error budgets and incident timelines.",
+  "domain": "developer",
+  "instructions": "Use the available tools to watch production: alerts, latency, error budgets and incident timelines.",
+  "tools": [
+    {
+      "tool_id": "tune_alerts",
+      "name": "tune_alerts",
+      "description": "Tune alert thresholds for a service to reduce noise.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "cpu_threshold": {
+            "type": "number",
+            "description": "CPU usage threshold percent.",
+            "minimum": 50,
+            "maximum": 99
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.tune"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "monitor_service_latency",
+      "name": "monitor_service_latency",
+      "description": "Monitor latency for a production service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "description": "Latency in milliseconds.",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_error_budget",
+      "name": "measure_error_budget",
+      "description": "Measure how much error budget a service has left.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "failure_rate": {
+            "type": "number",
+            "description": "Failure rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "build_incident_timeline",
+      "name": "build_incident_timeline",
+      "description": "Build a timeline for an incident from logs and alerts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident identifier."
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "incident_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_anomalies",
+      "name": "detect_anomalies",
+      "description": "Detect anomalies in a service's metrics over a time window.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Time window.",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "cpu_threshold": {
+            "type": "number",
+            "description": "CPU usage threshold percent.",
+            "minimum": 50,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_reliability_windows",
+      "name": "compare_reliability_windows",
+      "description": "Compare reliability between two time windows for a service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_slo_compliance",
+      "name": "track_slo_compliance",
+      "description": "Track SLO compliance for a service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "uptime_percent": {
+            "type": "number",
+            "description": "Uptime percent.",
+            "minimum": 90,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_reliability_report",
+      "name": "generate_reliability_report",
+      "description": "Generate a reliability report for a service with uptime, error budget and incident counts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

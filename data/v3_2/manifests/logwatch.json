@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "app_id": "logwatch",
+  "app_family_id": "logwatch",
+  "app_version": "1.0.0",
+  "name": "LogWatch",
+  "description": "Make sense of logs: find errors, trace requests, detect spikes and summarize incidents.",
+  "domain": "developer",
+  "instructions": "Use the available tools to make sense of logs: find errors, trace requests, detect spikes and summarize incidents.",
+  "tools": [
+    {
+      "tool_id": "find_errors_in_logs",
+      "name": "find_errors_in_logs",
+      "description": "Find errors in logs for a service at a log level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "log_level": {
+            "type": "string",
+            "description": "Log level.",
+            "enum": [
+              "debug",
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "trace_request",
+      "name": "trace_request",
+      "description": "Trace a request across services using its identifier.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "incident_id": {
+            "type": "string",
+            "description": "Incident identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name",
+          "incident_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.trace"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_error_spikes",
+      "name": "detect_error_spikes",
+      "description": "Detect sudden spikes in error rates for a service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "failure_rate": {
+            "type": "number",
+            "description": "Failure rate percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_incident_logs",
+      "name": "summarize_incident_logs",
+      "description": "Summarize logs for an incident into a timeline.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident identifier."
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "log_level": {
+            "type": "string",
+            "description": "Log level.",
+            "enum": [
+              "debug",
+              "info",
+              "warning",
+              "error"
+            ]
+          }
+        },
+        "required": [
+          "incident_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_log_volume",
+      "name": "measure_log_volume",
+      "description": "Measure log volume for a service over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "filter_logs_by_level",
+      "name": "filter_logs_by_level",
+      "description": "Filter logs for a service by level and time window.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "log_level": {
+            "type": "string",
+            "description": "Log level.",
+            "enum": [
+              "debug",
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Time window.",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          }
+        },
+        "required": [
+          "service_name",
+          "log_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.filter"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "identify_noisy_services",
+      "name": "identify_noisy_services",
+      "description": "Identify the noisiest services by log volume.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "log_level": {
+            "type": "string",
+            "description": "Log level.",
+            "enum": [
+              "debug",
+              "info",
+              "warning",
+              "error"
+            ]
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "export_log_excerpt",
+      "name": "export_log_excerpt",
+      "description": "Export a log excerpt for an incident in a chosen format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident identifier."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          }
+        },
+        "required": [
+          "incident_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.export"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

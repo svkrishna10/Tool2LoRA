@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "app_id": "securityhub",
+  "app_family_id": "securityhub",
+  "app_version": "1.0.0",
+  "name": "SecurityHub",
+  "description": "Monitor home security: cameras, motion, alarms and incident review.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to monitor home security: cameras, motion, alarms and incident review.",
+  "tools": [
+    {
+      "tool_id": "review_motion_events",
+      "name": "review_motion_events",
+      "description": "Review motion events detected by a camera over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "device_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.review"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "arm_alarm",
+      "name": "arm_alarm",
+      "description": "Arm the home alarm system for the night.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.arm"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "disarm_alarm",
+      "name": "disarm_alarm",
+      "description": "Disarm the home alarm system in the morning.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": true,
+        "permission_scopes": [
+          "smart_home.disarm"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "investigate_security_incident",
+      "name": "investigate_security_incident",
+      "description": "Investigate a security incident from camera and sensor data.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "required": [
+          "device_name",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.investigate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "tune_motion_sensitivity",
+      "name": "tune_motion_sensitivity",
+      "description": "Tune motion sensitivity for a camera to reduce false alarms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "sensitivity_level": {
+            "type": "string",
+            "description": "Sensitivity level.",
+            "enum": [
+              "public",
+              "internal",
+              "confidential",
+              "restricted"
+            ]
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.tune"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_unknown_faces",
+      "name": "detect_unknown_faces",
+      "description": "Detect unknown faces seen by a camera.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_camera_clip",
+      "name": "retrieve_camera_clip",
+      "description": "Retrieve a camera clip from a time window.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "device_name",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_security_report",
+      "name": "generate_security_report",
+      "description": "Generate a home security report with motion events, alarm history and incident counts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "app_id": "airportops",
+  "app_family_id": "airportops",
+  "app_version": "1.0.0",
+  "name": "AirportOps",
+  "description": "Coordinate airport ground operations: gates, baggage belts, ground services, runways and turnaround milestones.",
+  "domain": "travel",
+  "instructions": "Use the available tools to coordinate airport ground operations: gates, baggage belts, ground services, runways and turnaround milestones.",
+  "tools": [
+    {
+      "tool_id": "assign_gate",
+      "name": "assign_gate",
+      "description": "Assign a gate to an arriving flight, considering aircraft size and turnaround time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "turnaround_flight": {
+            "type": "string",
+            "description": "Flight being turned around."
+          },
+          "gate_number": {
+            "type": "string",
+            "description": "Gate identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "turnaround_flight",
+          "gate_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.assign"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "track_baggage_belt",
+      "name": "track_baggage_belt",
+      "description": "Track which baggage belt is handling luggage for an arriving flight.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "turnaround_flight": {
+            "type": "string",
+            "description": "Flight being turned around."
+          },
+          "belt_number": {
+            "type": "integer",
+            "description": "Baggage belt number.",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "airport_code": {
+            "type": "string",
+            "description": "Three-letter airport code."
+          }
+        },
+        "required": [
+          "turnaround_flight"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "dispatch_ground_service",
+      "name": "dispatch_ground_service",
+      "description": "Dispatch a ground service crew such as fueling, cleaning or catering to an aircraft.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "turnaround_flight": {
+            "type": "string",
+            "description": "Flight being turned around."
+          },
+          "ground_service": {
+            "type": "string",
+            "description": "Ground service type.",
+            "enum": [
+              "fueling",
+              "cleaning",
+              "catering",
+              "pushback"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "turnaround_flight",
+          "ground_service"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.dispatch"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "inspect_runway_availability",
+      "name": "inspect_runway_availability",
+      "description": "Inspect whether a runway is available for landing or takeoff at a given time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "runway_id": {
+            "type": "string",
+            "description": "Runway identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "airport_code": {
+            "type": "string",
+            "description": "Three-letter airport code."
+          }
+        },
+        "required": [
+          "runway_id",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.inspect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "monitor_turnaround_milestones",
+      "name": "monitor_turnaround_milestones",
+      "description": "Monitor the turnaround milestones of an aircraft between arrival and departure.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "turnaround_flight": {
+            "type": "string",
+            "description": "Flight being turned around."
+          },
+          "turnaround_milestone": {
+            "type": "string",
+            "description": "Turnaround milestone.",
+            "enum": [
+              "arrival",
+              "fueling",
+              "boarding",
+              "pushback"
+            ]
+          },
+          "airport_code": {
+            "type": "string",
+            "description": "Three-letter airport code."
+          }
+        },
+        "required": [
+          "turnaround_flight"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_gate_conflict",
+      "name": "detect_gate_conflict",
+      "description": "Detect when two flights are scheduled for the same gate at overlapping times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "gate_number": {
+            "type": "string",
+            "description": "Gate identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "gate_number",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_boarding_readiness",
+      "name": "estimate_boarding_readiness",
+      "description": "Estimate how ready a flight is for boarding based on milestones completed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "turnaround_flight": {
+            "type": "string",
+            "description": "Flight being turned around."
+          },
+          "gate_number": {
+            "type": "string",
+            "description": "Gate identifier."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "turnaround_flight"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_operational_alerts",
+      "name": "retrieve_operational_alerts",
+      "description": "Retrieve current operational alerts for an airport, such as weather or security notices.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "airport_code": {
+            "type": "string",
+            "description": "Three-letter airport code."
+          },
+          "alert_type": {
+            "type": "string",
+            "description": "Type of operational alert.",
+            "enum": [
+              "weather",
+              "delay",
+              "security",
+              "maintenance"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "airport_code"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

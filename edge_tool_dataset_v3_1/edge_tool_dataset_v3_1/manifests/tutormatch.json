@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0",
+  "app_id": "tutormatch",
+  "app_family_id": "tutormatch",
+  "app_version": "1.0.0",
+  "name": "TutorMatch",
+  "description": "Match students with tutors: find by subject, compare rates, schedule sessions and review progress.",
+  "domain": "education",
+  "instructions": "Use the available tools to match students with tutors: find by subject, compare rates, schedule sessions and review progress.",
+  "tools": [
+    {
+      "tool_id": "find_tutors",
+      "name": "find_tutors",
+      "description": "Find tutors for a subject at a skill level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          }
+        },
+        "required": [
+          "tutor_subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_tutor_rates",
+      "name": "compare_tutor_rates",
+      "description": "Compare tutor rates for a subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          }
+        },
+        "required": [
+          "tutor_subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "schedule_tutoring_session",
+      "name": "schedule_tutoring_session",
+      "description": "Schedule a tutoring session for a student.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "tutor_subject",
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "review_tutor_progress",
+      "name": "review_tutor_progress",
+      "description": "Review a student's progress with a tutor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.review"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_tutor_availability",
+      "name": "check_tutor_availability",
+      "description": "Check a tutor's availability on a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "lesson_date": {
+            "type": "string",
+            "description": "Lesson date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          }
+        },
+        "required": [
+          "tutor_subject",
+          "lesson_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "rate_tutor",
+      "name": "rate_tutor",
+      "description": "Rate a tutor after a session.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "satisfaction_score": {
+            "type": "integer",
+            "description": "Satisfaction score out of 5.",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "tutor_subject",
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.rate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "match_tutor_to_student",
+      "name": "match_tutor_to_student",
+      "description": "Match a tutor to a student by subject and level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tutor_subject": {
+            "type": "string",
+            "description": "Tutoring subject.",
+            "enum": [
+              "math",
+              "physics",
+              "English",
+              "chemistry"
+            ]
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          }
+        },
+        "required": [
+          "tutor_subject",
+          "skill_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.match"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_tutoring_summary",
+      "name": "generate_tutoring_summary",
+      "description": "Generate a monthly tutoring summary with sessions held, topics covered and student progress.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

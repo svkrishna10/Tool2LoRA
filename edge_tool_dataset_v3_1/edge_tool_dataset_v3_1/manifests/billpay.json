@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "app_id": "billpay",
+  "app_family_id": "billpay",
+  "app_version": "1.0.0",
+  "name": "BillPay",
+  "description": "Never miss a bill: schedule payments, spot upcoming bills, compare utility rates and split shared bills.",
+  "domain": "finance",
+  "instructions": "Use the available tools to never miss a bill: schedule payments, spot upcoming bills, compare utility rates and split shared bills.",
+  "tools": [
+    {
+      "tool_id": "schedule_bill_payment",
+      "name": "schedule_bill_payment",
+      "description": "Schedule a payment for a bill on its due day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "due_day": {
+            "type": "integer",
+            "description": "Day of the month the bill is due.",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          }
+        },
+        "required": [
+          "bill_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_upcoming_bills",
+      "name": "detect_upcoming_bills",
+      "description": "Detect bills coming due in the next week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "due_day": {
+            "type": "integer",
+            "description": "Day of the month the bill is due.",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          }
+        },
+        "required": [
+          "bill_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_bill_trends",
+      "name": "analyze_bill_trends",
+      "description": "Analyze bill trends for a utility over several months.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "bill_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_autopay",
+      "name": "set_autopay",
+      "description": "Set up autopay for a bill from an account.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Account identifier."
+          },
+          "due_day": {
+            "type": "integer",
+            "description": "Day of the month the bill is due.",
+            "minimum": 1,
+            "maximum": 28
+          }
+        },
+        "required": [
+          "bill_name",
+          "account_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "flag_late_payment_risk",
+      "name": "flag_late_payment_risk",
+      "description": "Flag a bill at risk of being paid late.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "due_day": {
+            "type": "integer",
+            "description": "Day of the month the bill is due.",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "bill_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_utility_rates",
+      "name": "compare_utility_rates",
+      "description": "Compare utility rates between providers for a household.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "utility_provider": {
+            "type": "string",
+            "description": "Utility provider."
+          },
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "utility_provider"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "split_shared_bill",
+      "name": "split_shared_bill",
+      "description": "Split a shared bill with another person.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "shared_with": {
+            "type": "string",
+            "description": "Person the cost is shared with."
+          }
+        },
+        "required": [
+          "bill_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.split"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "generate_bill_summary",
+      "name": "generate_bill_summary",
+      "description": "Generate a monthly bill summary listing bills paid, amounts and due dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "bill_name": {
+            "type": "string",
+            "description": "Bill name."
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

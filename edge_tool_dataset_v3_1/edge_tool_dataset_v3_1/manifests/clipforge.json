@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "app_id": "clipforge",
+  "app_family_id": "clipforge",
+  "app_version": "1.0.0",
+  "name": "ClipForge",
+  "description": "Make short clips: trim, caption, add music and publish for social platforms.",
+  "domain": "media",
+  "instructions": "Use the available tools to make short clips: trim, caption, add music and publish for social platforms.",
+  "tools": [
+    {
+      "tool_id": "trim_clip",
+      "name": "trim_clip",
+      "description": "Trim a video clip to a duration in seconds.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "clip_duration_seconds": {
+            "type": "integer",
+            "description": "Clip duration in seconds.",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "clip_start": {
+            "type": "string",
+            "description": "Clip start time in MM:SS."
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.trim"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "add_captions",
+      "name": "add_captions",
+      "description": "Add captions to a clip in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "subtitle_language": {
+            "type": "string",
+            "description": "Subtitle language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "clip_duration_seconds": {
+            "type": "integer",
+            "description": "Clip duration in seconds.",
+            "minimum": 5,
+            "maximum": 600
+          }
+        },
+        "required": [
+          "video_title",
+          "subtitle_language"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.add"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "add_background_music",
+      "name": "add_background_music",
+      "description": "Add background music to a clip.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "clip_duration_seconds": {
+            "type": "integer",
+            "description": "Clip duration in seconds.",
+            "minimum": 5,
+            "maximum": 600
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.add"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_clip_post",
+      "name": "schedule_clip_post",
+      "description": "Schedule a clip post on a channel at a time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "video_title",
+          "channel"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_clip_performance",
+      "name": "track_clip_performance",
+      "description": "Track how a clip performed by views and likes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_trending_sounds",
+      "name": "detect_trending_sounds",
+      "description": "Detect trending sounds for clips in a genre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "convert_clip_format",
+      "name": "convert_clip_format",
+      "description": "Convert a clip to a vertical format for social platforms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          },
+          "target_format": {
+            "type": "string",
+            "description": "Target file format.",
+            "enum": [
+              "pdf",
+              "docx",
+              "csv",
+              "png",
+              "mp4"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.convert"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "generate_clip_report",
+      "name": "generate_clip_report",
+      "description": "Generate a clip performance report with views, likes and best posting times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

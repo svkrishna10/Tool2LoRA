@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "app_id": "taskflow",
+  "app_family_id": "taskflow",
+  "app_version": "1.0.0",
+  "name": "TaskFlow",
+  "description": "Help people prioritize, estimate and track tasks, find dependencies and plan each day.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to help people prioritize, estimate and track tasks, find dependencies and plan each day.",
+  "tools": [
+    {
+      "tool_id": "prioritize_task_backlog",
+      "name": "prioritize_task_backlog",
+      "description": "Prioritize a task backlog for a project by urgency and impact.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Task priority.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.prioritize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_task_effort",
+      "name": "estimate_task_effort",
+      "description": "Estimate how many hours a task will take given its title and assignee.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "effort_hours": {
+            "type": "number",
+            "description": "Estimated effort in hours.",
+            "minimum": 0.5,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "task_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_overdue_tasks",
+      "name": "detect_overdue_tasks",
+      "description": "Detect tasks that are overdue for a project or assignee.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          }
+        },
+        "required": [
+          "project_name",
+          "due_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "reassign_task",
+      "name": "reassign_task",
+      "description": "Reassign a task from one person to another with a new due date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "priority": {
+            "type": "string",
+            "description": "Task priority.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          }
+        },
+        "required": [
+          "task_title",
+          "assignee"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.reassign"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "break_down_task",
+      "name": "break_down_task",
+      "description": "Break a large task into smaller subtasks with effort estimates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "effort_hours": {
+            "type": "number",
+            "description": "Estimated effort in hours.",
+            "minimum": 0.5,
+            "maximum": 80
+          },
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          }
+        },
+        "required": [
+          "task_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.break_down"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_task_progress",
+      "name": "track_task_progress",
+      "description": "Track progress on a task as a percentage with the latest status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "progress_percent": {
+            "type": "integer",
+            "description": "Progress percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          }
+        },
+        "required": [
+          "task_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_task_dependencies",
+      "name": "find_task_dependencies",
+      "description": "Find which tasks depend on a given task before it can start.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "blocker_reason": {
+            "type": "string",
+            "description": "Reason work is blocked.",
+            "enum": [
+              "waiting_on_review",
+              "missing_data",
+              "dependency",
+              "unclear_requirements"
+            ]
+          }
+        },
+        "required": [
+          "task_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_daily_plan",
+      "name": "generate_daily_plan",
+      "description": "Generate a daily plan of tasks ordered by priority for a person.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "priority": {
+            "type": "string",
+            "description": "Task priority.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "assignee",
+          "due_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

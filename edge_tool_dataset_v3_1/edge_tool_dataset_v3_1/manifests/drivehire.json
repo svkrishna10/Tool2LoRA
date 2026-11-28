@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "app_id": "drivehire",
+  "app_family_id": "drivehire",
+  "app_version": "1.0.0",
+  "name": "DriveHire",
+  "description": "Help renters compare rental rates, choose insurance and fuel policies, and understand rental terms.",
+  "domain": "travel",
+  "instructions": "Use the available tools to help renters compare rental rates, choose insurance and fuel policies, and understand rental terms.",
+  "tools": [
+    {
+      "tool_id": "compare_rental_rates",
+      "name": "compare_rental_rates",
+      "description": "Compare daily rental rates for a vehicle type across pickup locations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          },
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          }
+        },
+        "required": [
+          "vehicle_type",
+          "pickup_location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_vehicle_availability",
+      "name": "check_vehicle_availability",
+      "description": "Check whether a vehicle type is available at a pickup location on given dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          },
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "check_out_date": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "vehicle_type",
+          "pickup_location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_rental_cost",
+      "name": "estimate_rental_cost",
+      "description": "Estimate the total rental cost including insurance and taxes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "insurance_type": {
+            "type": "string",
+            "description": "Insurance coverage type.",
+            "enum": [
+              "basic",
+              "comprehensive",
+              "collision",
+              "liability"
+            ]
+          },
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          }
+        },
+        "required": [
+          "vehicle_type",
+          "rental_days"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "select_insurance_coverage",
+      "name": "select_insurance_coverage",
+      "description": "Select insurance coverage for a rental by type and rental length.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "insurance_type": {
+            "type": "string",
+            "description": "Insurance coverage type.",
+            "enum": [
+              "basic",
+              "comprehensive",
+              "collision",
+              "liability"
+            ]
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          }
+        },
+        "required": [
+          "insurance_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.select"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_pickup_locations",
+      "name": "find_pickup_locations",
+      "description": "Find rental pickup locations near a city or airport.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city_name": {
+            "type": "string",
+            "description": "City to search in."
+          },
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          },
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          }
+        },
+        "required": [
+          "city_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "evaluate_fuel_policy",
+      "name": "evaluate_fuel_policy",
+      "description": "Evaluate which fuel policy is cheapest for a rental of a given length and distance.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fuel_type": {
+            "type": "string",
+            "description": "Fuel type.",
+            "enum": [
+              "petrol",
+              "diesel",
+              "electric",
+              "hybrid"
+            ]
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "ride_distance_km": {
+            "type": "number",
+            "description": "Ride distance in kilometers.",
+            "minimum": 2,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "fuel_type",
+          "rental_days"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.evaluate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_rental_restrictions",
+      "name": "detect_rental_restrictions",
+      "description": "Detect rental restrictions such as age limits or mileage caps for a vehicle type.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          },
+          "driver_name": {
+            "type": "string",
+            "description": "Driver name."
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "vehicle_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_rental_terms",
+      "name": "retrieve_rental_terms",
+      "description": "Retrieve the rental terms for a vehicle type, including deposit and cancellation rules.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "vehicle_type": {
+            "type": "string",
+            "description": "Type of vehicle.",
+            "enum": [
+              "sedan",
+              "suv",
+              "van",
+              "electric",
+              "compact"
+            ]
+          },
+          "pickup_location": {
+            "type": "string",
+            "description": "Vehicle pickup location."
+          },
+          "rental_days": {
+            "type": "integer",
+            "description": "Number of rental days.",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "vehicle_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

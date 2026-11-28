@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "app_id": "gardenwise",
+  "app_family_id": "gardenwise",
+  "app_version": "1.0.0",
+  "name": "GardenWise",
+  "description": "Keep a garden alive: watering schedules, soil moisture, plant health and harvest timing.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to keep a garden alive: watering schedules, soil moisture, plant health and harvest timing.",
+  "tools": [
+    {
+      "tool_id": "schedule_watering",
+      "name": "schedule_watering",
+      "description": "Schedule watering for a plant based on soil moisture.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "humidity_percent": {
+            "type": "integer",
+            "description": "Humidity percent.",
+            "minimum": 20,
+            "maximum": 90
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "monitor_soil_moisture",
+      "name": "monitor_soil_moisture",
+      "description": "Monitor soil moisture for a plant from a sensor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "sensor_id": {
+            "type": "string",
+            "description": "Sensor identifier."
+          },
+          "humidity_percent": {
+            "type": "integer",
+            "description": "Humidity percent.",
+            "minimum": 20,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_plant_stress",
+      "name": "detect_plant_stress",
+      "description": "Detect stress signs in a plant such as wilting or yellowing.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_feeding_schedule",
+      "name": "recommend_feeding_schedule",
+      "description": "Recommend a feeding schedule for a plant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "humidity_percent": {
+            "type": "integer",
+            "description": "Humidity percent.",
+            "minimum": 20,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "estimate_harvest_time",
+      "name": "estimate_harvest_time",
+      "description": "Estimate when a plant will be ready to harvest.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "Temperature in Celsius.",
+            "minimum": 15,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.estimate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_plant_growth",
+      "name": "track_plant_growth",
+      "description": "Track a plant's growth over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "plant_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "adjust_watering_amount",
+      "name": "adjust_watering_amount",
+      "description": "Adjust how much water a plant gets per watering.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "water_ml": {
+            "type": "integer",
+            "description": "Water in millilitres.",
+            "minimum": 50,
+            "maximum": 2000
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.adjust"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "generate_garden_report",
+      "name": "generate_garden_report",
+      "description": "Generate a garden report with watering history, plant health and harvest estimates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "plant_name": {
+            "type": "string",
+            "description": "Plant name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "plant_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

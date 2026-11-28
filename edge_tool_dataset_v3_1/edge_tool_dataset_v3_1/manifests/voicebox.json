@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "app_id": "voicebox",
+  "app_family_id": "voicebox",
+  "app_version": "1.0.0",
+  "name": "VoiceBox",
+  "description": "Handle voice messages: transcribe, prioritize, summarize and route them.",
+  "domain": "communication",
+  "instructions": "Use the available tools to handle voice messages: transcribe, prioritize, summarize and route them.",
+  "tools": [
+    {
+      "tool_id": "transcribe_voicemail_batch",
+      "name": "transcribe_voicemail_batch",
+      "description": "Transcribe a batch of voicemails into text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "voicemail_length_seconds": {
+            "type": "integer",
+            "description": "Voicemail length in seconds.",
+            "minimum": 5,
+            "maximum": 300
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.transcribe"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "prioritize_voice_messages",
+      "name": "prioritize_voice_messages",
+      "description": "Prioritize voice messages by urgency and caller.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Task priority.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "voicemail_length_seconds": {
+            "type": "integer",
+            "description": "Voicemail length in seconds.",
+            "minimum": 5,
+            "maximum": 300
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.prioritize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_long_voicemail",
+      "name": "summarize_long_voicemail",
+      "description": "Boil a long voicemail down to the caller's request and callback number.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "voicemail_length_seconds": {
+            "type": "integer",
+            "description": "Voicemail length in seconds.",
+            "minimum": 5,
+            "maximum": 300
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "contact_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "route_voicemail",
+      "name": "route_voicemail",
+      "description": "Route a voicemail to the right team member.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "contact_name",
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.route"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "detect_urgent_voicemails",
+      "name": "detect_urgent_voicemails",
+      "description": "Detect urgent voicemails mentioning a keyword.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "voicemail_length_seconds": {
+            "type": "integer",
+            "description": "Voicemail length in seconds.",
+            "minimum": 5,
+            "maximum": 300
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "archive_old_voicemails",
+      "name": "archive_old_voicemails",
+      "description": "Archive old voicemails before a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          },
+          "voicemail_length_seconds": {
+            "type": "integer",
+            "description": "Voicemail length in seconds.",
+            "minimum": 5,
+            "maximum": 300
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.archive"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_voicemail_volume",
+      "name": "measure_voicemail_volume",
+      "description": "Measure voicemail volume for a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_voicemail_digest",
+      "name": "generate_voicemail_digest",
+      "description": "Generate a daily voicemail digest listing callers, durations and urgent messages.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Contact name."
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

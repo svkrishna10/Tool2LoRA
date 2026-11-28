@@ -1,0 +1,19 @@
+{"app_id": "snackrun", "request": "I'm craving a veggie burrito, anything under $15?", "expected": {"name": "search_restaurants", "arguments": {"dish": "veggie burrito", "max_price": 15}}}
+{"app_id": "snackrun", "request": "Find thai food that can get here within 30 minutes.", "expected": {"name": "search_restaurants", "arguments": {"dish": "thai food", "cuisine": "thai", "max_delivery_minutes": 30}}}
+{"app_id": "snackrun", "request": "Show me the desserts at Casa Verde.", "expected": {"name": "view_menu", "arguments": {"restaurant_name": "Casa Verde", "section": "desserts"}}}
+{"app_id": "snackrun", "request": "Put 2 Bean Bowls from Casa Verde in my cart.", "expected": {"name": "add_to_cart", "arguments": {"restaurant_name": "Casa Verde", "item_name": "Bean Bowl", "quantity": 2}}}
+{"app_id": "snackrun", "request": "Okay place the order with a 15% tip.", "expected": {"name": "checkout_order", "arguments": {"tip_percent": 15}}}
+{"app_id": "snackrun", "request": "Where is my order SR-48213?", "expected": {"name": "track_order", "arguments": {"order_id": "SR-48213"}}}
+{"app_id": "snackrun", "request": "Give order SR-48213 five stars, the food was hot.", "expected": {"name": "rate_order", "arguments": {"order_id": "SR-48213", "stars": 5, "comment": "the food was hot"}}}
+{"app_id": "plantpal", "request": "Give Fernando 250 ml of water.", "expected": {"name": "water_plant", "arguments": {"plant_name": "Fernando", "amount_ml": 250}}}
+{"app_id": "plantpal", "request": "Water Basil every 3 days at 08:00.", "expected": {"name": "set_watering_schedule", "arguments": {"plant_name": "Basil", "every_days": 3, "time_of_day": "08:00"}}}
+{"app_id": "plantpal", "request": "Is Monty's soil still wet?", "expected": {"name": "check_soil_moisture", "arguments": {"plant_name": "Monty"}}}
+{"app_id": "plantpal", "request": "Fernando has yellow leaves, what's wrong?", "expected": {"name": "diagnose_plant_health", "arguments": {"plant_name": "Fernando", "symptom": "yellow_leaves"}}}
+{"app_id": "plantpal", "request": "Turn Basil's grow light to 70% for 12 hours a day.", "expected": {"name": "adjust_grow_light", "arguments": {"plant_name": "Basil", "brightness_percent": 70, "hours_per_day": 12}}}
+{"app_id": "plantpal", "request": "I got a new monstera called Monty for the living room.", "expected": {"name": "add_plant", "arguments": {"plant_name": "Monty", "species": "monstera", "room_name": "living room"}}}
+{"app_id": "tunebox", "request": "Play some jazz in the kitchen.", "expected": {"name": "play_music", "arguments": {"search_text": "jazz", "speaker": "kitchen"}}}
+{"app_id": "tunebox", "request": "Make a playlist called Morning Run for workouts.", "expected": {"name": "create_playlist", "arguments": {"playlist_name": "Morning Run", "mood": "workout"}}}
+{"app_id": "tunebox", "request": "Add Blue Skies by Ella Fitzgerald to Sunday Mix.", "expected": {"name": "add_song_to_playlist", "arguments": {"song_title": "Blue Skies", "artist": "Ella Fitzgerald", "playlist_name": "Sunday Mix"}}}
+{"app_id": "tunebox", "request": "Turn the bedroom speaker down to 20%.", "expected": {"name": "set_volume", "arguments": {"level_percent": 20, "speaker": "bedroom"}}}
+{"app_id": "tunebox", "request": "Stop the music in 30 minutes.", "expected": {"name": "set_sleep_timer", "arguments": {"minutes": 30}}}
+{"app_id": "tunebox", "request": "What are the lyrics to Blue Skies?", "expected": {"name": "find_lyrics", "arguments": {"song_title": "Blue Skies"}}}

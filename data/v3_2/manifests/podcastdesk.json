@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "app_id": "podcastdesk",
+  "app_family_id": "podcastdesk",
+  "app_version": "1.0.0",
+  "name": "PodcastDesk",
+  "description": "Produce podcasts: plan episodes, edit audio, publish and track listeners.",
+  "domain": "media",
+  "instructions": "Use the available tools to produce podcasts: plan episodes, edit audio, publish and track listeners.",
+  "tools": [
+    {
+      "tool_id": "plan_episode",
+      "name": "plan_episode",
+      "description": "Plan a podcast episode with a title and number.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.plan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "edit_episode_audio",
+      "name": "edit_episode_audio",
+      "description": "Edit episode audio to remove filler words.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "audio_track": {
+            "type": "string",
+            "description": "Audio track name."
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.edit"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "publish_episode",
+      "name": "publish_episode",
+      "description": "Publish a podcast episode on a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.publish"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_listeners",
+      "name": "track_listeners",
+      "description": "Track listener numbers for an episode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_show_notes",
+      "name": "generate_show_notes",
+      "description": "Generate show notes for an episode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_listener_feedback",
+      "name": "analyze_listener_feedback",
+      "description": "Analyze listener feedback for an episode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "satisfaction_score": {
+            "type": "integer",
+            "description": "Satisfaction score out of 5.",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "schedule_recording",
+      "name": "schedule_recording",
+      "description": "Schedule a recording session for an episode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "podcast_title",
+          "episode_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compare_episode_performance",
+      "name": "compare_episode_performance",
+      "description": "Compare performance between two episodes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "podcast_title": {
+            "type": "string",
+            "description": "Podcast title."
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "subscriber_count": {
+            "type": "integer",
+            "description": "Subscriber count.",
+            "minimum": 10,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "podcast_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

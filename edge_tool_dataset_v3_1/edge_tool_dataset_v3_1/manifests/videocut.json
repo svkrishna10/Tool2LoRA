@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "app_id": "videocut",
+  "app_family_id": "videocut",
+  "app_version": "1.0.0",
+  "name": "VideoCut",
+  "description": "Cut video: chapters, clips, transitions, subtitles and exports.",
+  "domain": "media",
+  "instructions": "Use the available tools to cut video: chapters, clips, transitions, subtitles and exports.",
+  "tools": [
+    {
+      "tool_id": "extract_video_chapters",
+      "name": "extract_video_chapters",
+      "description": "Extract chapters from a video at given timestamps.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "chapter_timestamp": {
+            "type": "string",
+            "description": "Chapter timestamp in MM:SS."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.extract"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "create_video_clip",
+      "name": "create_video_clip",
+      "description": "Create a clip from a video between start and end times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "clip_start": {
+            "type": "string",
+            "description": "Clip start time in MM:SS."
+          },
+          "clip_end": {
+            "type": "string",
+            "description": "Clip end time in MM:SS."
+          },
+          "clip_duration_seconds": {
+            "type": "integer",
+            "description": "Clip duration in seconds.",
+            "minimum": 5,
+            "maximum": 600
+          }
+        },
+        "required": [
+          "video_title",
+          "clip_start",
+          "clip_end"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.create"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_scene_transitions",
+      "name": "detect_scene_transitions",
+      "description": "Detect scene transitions in a video.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "chapter_timestamp": {
+            "type": "string",
+            "description": "Chapter timestamp in MM:SS."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_subtitles",
+      "name": "generate_subtitles",
+      "description": "Generate subtitles for a video in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "subtitle_language": {
+            "type": "string",
+            "description": "Subtitle language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title",
+          "subtitle_language"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "normalize_audio",
+      "name": "normalize_audio",
+      "description": "Normalize audio levels in a video to a target decibel level so dialogue stays audible over background music.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "audio_level_db": {
+            "type": "integer",
+            "description": "Audio level in decibels.",
+            "minimum": -30,
+            "maximum": 0
+          },
+          "audio_track": {
+            "type": "string",
+            "description": "Audio track name."
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.normalize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "export_video",
+      "name": "export_video",
+      "description": "Export a video at a chosen resolution and bitrate.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          },
+          "bitrate_kbps": {
+            "type": "integer",
+            "description": "Bitrate in kbps.",
+            "minimum": 500,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "video_title",
+          "resolution"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.export"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_thumbnail_sheet",
+      "name": "generate_thumbnail_sheet",
+      "description": "Generate a thumbnail sheet from a video to preview its scenes at a glance.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "thumbnail_count": {
+            "type": "integer",
+            "description": "Number of thumbnails.",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_video_quality",
+      "name": "analyze_video_quality",
+      "description": "Analyze the quality of a video and score it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "video_title": {
+            "type": "string",
+            "description": "Video title."
+          },
+          "quality_score": {
+            "type": "integer",
+            "description": "Quality score out of 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "bitrate_kbps": {
+            "type": "integer",
+            "description": "Bitrate in kbps.",
+            "minimum": 500,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "video_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

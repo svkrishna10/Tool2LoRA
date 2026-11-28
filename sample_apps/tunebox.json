@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "app_id": "tunebox",
+  "app_family_id": "tunebox",
+  "app_version": "1.0.0",
+  "name": "TuneBox",
+  "description": "Play music, build playlists and control playback on home speakers.",
+  "domain": "media",
+  "instructions": "Use the available tools to play music, build playlists and control playback on home speakers.",
+  "tools": [
+    {
+      "tool_id": "play_music",
+      "name": "play_music",
+      "description": "Play a song, artist, album or genre on a speaker.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "search_text": {
+            "type": "string",
+            "description": "What to play, e.g. a song or artist."
+          },
+          "speaker": {
+            "type": "string",
+            "description": "Speaker room.",
+            "enum": [
+              "kitchen",
+              "living room",
+              "bedroom",
+              "everywhere"
+            ]
+          },
+          "shuffle": {
+            "type": "boolean",
+            "description": "Shuffle playback."
+          }
+        },
+        "required": [
+          "search_text"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "playback.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "create_playlist",
+      "name": "create_playlist",
+      "description": "Create a new playlist, optionally seeded with a mood.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          },
+          "mood": {
+            "type": "string",
+            "description": "Mood.",
+            "enum": [
+              "chill",
+              "focus",
+              "workout",
+              "party",
+              "sleep"
+            ]
+          }
+        },
+        "required": [
+          "playlist_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "library.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "add_song_to_playlist",
+      "name": "add_song_to_playlist",
+      "description": "Add a specific song to an existing playlist.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "song_title": {
+            "type": "string",
+            "description": "Song title."
+          },
+          "artist": {
+            "type": "string",
+            "description": "Artist."
+          },
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          }
+        },
+        "required": [
+          "song_title",
+          "playlist_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "library.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_volume",
+      "name": "set_volume",
+      "description": "Set the volume of a speaker.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "level_percent": {
+            "type": "integer",
+            "description": "Volume 0-100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "speaker": {
+            "type": "string",
+            "description": "Speaker room.",
+            "enum": [
+              "kitchen",
+              "living room",
+              "bedroom",
+              "everywhere"
+            ]
+          }
+        },
+        "required": [
+          "level_percent"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "playback.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_sleep_timer",
+      "name": "set_sleep_timer",
+      "description": "Stop playback automatically after some minutes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "description": "Minutes until stop.",
+            "minimum": 5,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "playback.write"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_lyrics",
+      "name": "find_lyrics",
+      "description": "Show the lyrics of a song.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "song_title": {
+            "type": "string",
+            "description": "Song title."
+          },
+          "artist": {
+            "type": "string",
+            "description": "Artist."
+          }
+        },
+        "required": [
+          "song_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "app.read"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

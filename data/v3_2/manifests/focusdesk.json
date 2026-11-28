@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0",
+  "app_id": "focusdesk",
+  "app_family_id": "focusdesk",
+  "app_version": "1.0.0",
+  "name": "FocusDesk",
+  "description": "Help people focus: timed sessions, distraction blocking, deep-work measurement and break scheduling.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to help people focus: timed sessions, distraction blocking, deep-work measurement and break scheduling.",
+  "tools": [
+    {
+      "tool_id": "start_focus_session",
+      "name": "start_focus_session",
+      "description": "Start a timed focus session for a task with a chosen length.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "focus_minutes": {
+            "type": "integer",
+            "description": "Focus session length in minutes.",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "distraction_type": {
+            "type": "string",
+            "description": "Type of distraction.",
+            "enum": [
+              "notifications",
+              "meetings",
+              "email",
+              "social_media"
+            ]
+          }
+        },
+        "required": [
+          "task_title",
+          "focus_minutes"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.start"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_focus_patterns",
+      "name": "analyze_focus_patterns",
+      "description": "Analyze focus patterns over a week to find the most productive hours.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Time window.",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "block_distractions",
+      "name": "block_distractions",
+      "description": "Block a type of distraction during focus time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "distraction_type": {
+            "type": "string",
+            "description": "Type of distraction.",
+            "enum": [
+              "notifications",
+              "meetings",
+              "email",
+              "social_media"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "distraction_type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.block"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_deep_work",
+      "name": "measure_deep_work",
+      "description": "Measure how much deep work was done on a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "work_hours": {
+            "type": "number",
+            "description": "Hours worked.",
+            "minimum": 0.5,
+            "maximum": 12
+          },
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          }
+        },
+        "required": [
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "recommend_break_schedule",
+      "name": "recommend_break_schedule",
+      "description": "Recommend a break schedule for a long work block.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          },
+          "focus_minutes": {
+            "type": "integer",
+            "description": "Focus session length in minutes.",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "duration_minutes"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_time_allocation",
+      "name": "track_time_allocation",
+      "description": "Track how work hours were allocated across projects in a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "work_hours": {
+            "type": "number",
+            "description": "Hours worked.",
+            "minimum": 0.5,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "project_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_context_switching",
+      "name": "detect_context_switching",
+      "description": "Detect excessive context switching between tasks in a day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Duration in minutes.",
+            "minimum": 15,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "task_title",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_focus_report",
+      "name": "generate_focus_report",
+      "description": "Generate a weekly focus report with deep-work hours, distractions blocked and best focus times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

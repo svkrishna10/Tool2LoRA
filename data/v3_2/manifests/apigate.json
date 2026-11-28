@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "app_id": "apigate",
+  "app_family_id": "apigate",
+  "app_version": "1.0.0",
+  "name": "ApiGate",
+  "description": "Run an API gateway: rate limits, versioning, breaking changes and latency.",
+  "domain": "developer",
+  "instructions": "Use the available tools to run an api gateway: rate limits, versioning, breaking changes and latency.",
+  "tools": [
+    {
+      "tool_id": "compare_api_versions",
+      "name": "compare_api_versions",
+      "description": "Compare two API versions for breaking changes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "api_version": {
+            "type": "string",
+            "description": "API version.",
+            "enum": [
+              "v1",
+              "v2",
+              "v3"
+            ]
+          },
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          }
+        },
+        "required": [
+          "api_endpoint",
+          "api_version"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_rate_limit",
+      "name": "set_rate_limit",
+      "description": "Set a rate limit for an API endpoint.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "rate_limit": {
+            "type": "integer",
+            "description": "Rate limit per minute.",
+            "minimum": 10,
+            "maximum": 10000
+          },
+          "api_version": {
+            "type": "string",
+            "description": "API version.",
+            "enum": [
+              "v1",
+              "v2",
+              "v3"
+            ]
+          }
+        },
+        "required": [
+          "api_endpoint",
+          "rate_limit"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "monitor_api_latency",
+      "name": "monitor_api_latency",
+      "description": "Monitor latency for an API endpoint.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "description": "Latency in milliseconds.",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "api_endpoint"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_breaking_changes",
+      "name": "detect_breaking_changes",
+      "description": "Detect breaking changes between API versions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "api_version": {
+            "type": "string",
+            "description": "API version.",
+            "enum": [
+              "v1",
+              "v2",
+              "v3"
+            ]
+          },
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          }
+        },
+        "required": [
+          "api_endpoint"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_api_usage",
+      "name": "track_api_usage",
+      "description": "Track usage of an API endpoint over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "api_endpoint",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "validate_api_schema",
+      "name": "validate_api_schema",
+      "description": "Validate an API schema for an endpoint.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "api_version": {
+            "type": "string",
+            "description": "API version.",
+            "enum": [
+              "v1",
+              "v2",
+              "v3"
+            ]
+          },
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          }
+        },
+        "required": [
+          "api_endpoint"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.validate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "identify_slow_endpoints",
+      "name": "identify_slow_endpoints",
+      "description": "Identify the slowest API endpoints by latency.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "description": "Latency in milliseconds.",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "api_endpoint"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_api_changelog",
+      "name": "generate_api_changelog",
+      "description": "List endpoint changes and deprecations between API versions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "description": "API version.",
+            "enum": [
+              "v1",
+              "v2",
+              "v3"
+            ]
+          },
+          "api_endpoint": {
+            "type": "string",
+            "description": "API endpoint path."
+          },
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          }
+        },
+        "required": [
+          "api_version"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

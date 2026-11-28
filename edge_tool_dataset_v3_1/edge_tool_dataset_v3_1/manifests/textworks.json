@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "app_id": "textworks",
+  "app_family_id": "textworks",
+  "app_version": "1.0.0",
+  "name": "TextWorks",
+  "description": "Polish writing: grammar, rewriting, word counts, translation, plagiarism checks and citations.",
+  "domain": "files",
+  "instructions": "Use the available tools to polish writing: grammar, rewriting, word counts, translation, plagiarism checks and citations.",
+  "tools": [
+    {
+      "tool_id": "check_grammar",
+      "name": "check_grammar",
+      "description": "Check a text for grammar errors and suggest corrections.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "rewrite_paragraph",
+      "name": "rewrite_paragraph",
+      "description": "Rewrite a paragraph in a clearer style.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "note_format": {
+            "type": "string",
+            "description": "Note format.",
+            "enum": [
+              "markdown",
+              "plain_text",
+              "checklist"
+            ]
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.rewrite"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "count_words",
+      "name": "count_words",
+      "description": "Count the words in a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.count"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "translate_text",
+      "name": "translate_text",
+      "description": "Render a passage in another language while keeping its tone.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "document_title",
+          "language"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.translate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_text",
+      "name": "summarize_text",
+      "description": "Summarize a text to a target word count.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Word count.",
+            "minimum": 50,
+            "maximum": 10000
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_plagiarism",
+      "name": "detect_plagiarism",
+      "description": "Detect plagiarism in a document above a similarity threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "similarity_threshold": {
+            "type": "number",
+            "description": "Similarity threshold percent.",
+            "minimum": 50,
+            "maximum": 100
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "format_citations",
+      "name": "format_citations",
+      "description": "Format citations in a document in a chosen style.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "citation_format": {
+            "type": "string",
+            "description": "Citation format.",
+            "enum": [
+              "APA",
+              "MLA",
+              "Chicago"
+            ]
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title",
+          "citation_format"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.format"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compare_text_versions",
+      "name": "compare_text_versions",
+      "description": "Compare two versions of a text and list the changes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "version_number": {
+            "type": "string",
+            "description": "Version number."
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Document author."
+          }
+        },
+        "required": [
+          "document_title",
+          "version_number"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

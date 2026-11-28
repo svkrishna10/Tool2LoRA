@@ -1,0 +1,15 @@
+# environments / caches
+.venv/
+modal_run/.venv/
+__pycache__/
+*.pyc
+# large or generated artifacts
+*.pt
+*.safetensors
+*.gguf
+colab_bundle.zip
+colab_bundle/
+modal_run/outputs/
+runs/
+adapters/
+adapters_*/

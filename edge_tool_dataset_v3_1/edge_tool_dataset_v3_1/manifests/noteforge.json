@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "app_id": "noteforge",
+  "app_family_id": "noteforge",
+  "app_version": "1.0.0",
+  "name": "NoteForge",
+  "description": "Turn scattered notes into usable knowledge: summaries, links, action items and organized folders.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to turn scattered notes into usable knowledge: summaries, links, action items and organized folders.",
+  "tools": [
+    {
+      "tool_id": "summarize_note",
+      "name": "summarize_note",
+      "description": "Condense a long note into a short list of takeaways for later review.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "note_format": {
+            "type": "string",
+            "description": "Note format.",
+            "enum": [
+              "markdown",
+              "plain_text",
+              "checklist"
+            ]
+          }
+        },
+        "required": [
+          "note_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "extract_action_items_from_note",
+      "name": "extract_action_items_from_note",
+      "description": "Extract action items from a note with owners and due dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "note_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.extract"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "link_related_notes",
+      "name": "link_related_notes",
+      "description": "Link a note to related notes on the same topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "note_title",
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.link"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "convert_note_to_task",
+      "name": "convert_note_to_task",
+      "description": "Convert a note into a task with a title, assignee and due date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          },
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "note_title",
+          "task_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.convert"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "search_notes_by_keyword",
+      "name": "search_notes_by_keyword",
+      "description": "Search notes by keyword within a folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "organize_note_folders",
+      "name": "organize_note_folders",
+      "description": "Organize notes into folders by topic with tags.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "tag_list": {
+            "type": "array",
+            "description": "Tags to apply.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.organize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "export_note",
+      "name": "export_note",
+      "description": "Export a note in a chosen format for sharing.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          },
+          "note_format": {
+            "type": "string",
+            "description": "Note format.",
+            "enum": [
+              "markdown",
+              "plain_text",
+              "checklist"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          }
+        },
+        "required": [
+          "note_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.export"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_duplicate_notes",
+      "name": "detect_duplicate_notes",
+      "description": "Detect duplicate or near-duplicate notes on the same topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note_title": {
+            "type": "string",
+            "description": "Note title."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "note_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

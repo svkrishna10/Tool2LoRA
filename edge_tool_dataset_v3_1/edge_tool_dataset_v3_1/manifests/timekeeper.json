@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "app_id": "timekeeper",
+  "app_family_id": "timekeeper",
+  "app_version": "1.0.0",
+  "name": "TimeKeeper",
+  "description": "Turn hours into accurate invoices: logging, categorization, unbilled-hour detection and timesheets.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to turn hours into accurate invoices: logging, categorization, unbilled-hour detection and timesheets.",
+  "tools": [
+    {
+      "tool_id": "log_work_hours",
+      "name": "log_work_hours",
+      "description": "Log work hours for a project on a date with a description.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "work_hours": {
+            "type": "number",
+            "description": "Hours worked.",
+            "minimum": 0.5,
+            "maximum": 12
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "task_title": {
+            "type": "string",
+            "description": "Title of the task."
+          }
+        },
+        "required": [
+          "project_name",
+          "work_hours"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.log"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "categorize_time_entries",
+      "name": "categorize_time_entries",
+      "description": "Categorize time entries for a week as billable or non-billable.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "timesheet_week": {
+            "type": "string",
+            "description": "Week the timesheet covers.",
+            "format": "date"
+          },
+          "billable_hours": {
+            "type": "number",
+            "description": "Billable hours.",
+            "minimum": 0,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "project_name",
+          "timesheet_week"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.categorize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_unbilled_hours",
+      "name": "detect_unbilled_hours",
+      "description": "Detect unbilled hours in a timesheet for a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "timesheet_week": {
+            "type": "string",
+            "description": "Week the timesheet covers.",
+            "format": "date"
+          },
+          "billable_hours": {
+            "type": "number",
+            "description": "Billable hours.",
+            "minimum": 0,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "project_name",
+          "timesheet_week"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_timesheet",
+      "name": "generate_timesheet",
+      "description": "Generate a timesheet for a pay period listing hours, projects and billable totals.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "timesheet_week": {
+            "type": "string",
+            "description": "Week the timesheet covers.",
+            "format": "date"
+          },
+          "pay_period": {
+            "type": "string",
+            "description": "Pay period.",
+            "enum": [
+              "weekly",
+              "biweekly",
+              "monthly"
+            ]
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "timesheet_week"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_billable_ratio",
+      "name": "analyze_billable_ratio",
+      "description": "Analyze the ratio of billable to total hours for a project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "billable_hours": {
+            "type": "number",
+            "description": "Billable hours.",
+            "minimum": 0,
+            "maximum": 80
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "project_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "flag_overtime",
+      "name": "flag_overtime",
+      "description": "Flag overtime hours worked in a week above the threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "assignee": {
+            "type": "string",
+            "description": "Person the task is assigned to."
+          },
+          "overtime_hours": {
+            "type": "number",
+            "description": "Overtime hours.",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "timesheet_week": {
+            "type": "string",
+            "description": "Week the timesheet covers.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "assignee",
+          "timesheet_week"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "reconcile_time_entries",
+      "name": "reconcile_time_entries",
+      "description": "Reconcile time entries against calendar events for a week.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Project name."
+          },
+          "timesheet_week": {
+            "type": "string",
+            "description": "Week the timesheet covers.",
+            "format": "date"
+          },
+          "work_hours": {
+            "type": "number",
+            "description": "Hours worked.",
+            "minimum": 0.5,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "project_name",
+          "timesheet_week"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.reconcile"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "export_payroll_summary",
+      "name": "export_payroll_summary",
+      "description": "Export a payroll summary for a pay period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pay_period": {
+            "type": "string",
+            "description": "Pay period.",
+            "enum": [
+              "weekly",
+              "biweekly",
+              "monthly"
+            ]
+          },
+          "timesheet_week": {
+            "type": "string",
+            "description": "Week the timesheet covers.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "pay_period"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "productivity.export"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

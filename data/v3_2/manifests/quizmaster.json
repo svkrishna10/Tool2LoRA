@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0",
+  "app_id": "quizmaster",
+  "app_family_id": "quizmaster",
+  "app_version": "1.0.0",
+  "name": "QuizMaster",
+  "description": "Create and grade quizzes: question banks, difficulty, timing and results analysis.",
+  "domain": "education",
+  "instructions": "Use the available tools to create and grade quizzes: question banks, difficulty, timing and results analysis.",
+  "tools": [
+    {
+      "tool_id": "build_quiz",
+      "name": "build_quiz",
+      "description": "Build a quiz on a subject with a set number of questions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          },
+          "quiz_title": {
+            "type": "string",
+            "description": "Quiz title."
+          }
+        },
+        "required": [
+          "subject",
+          "question_count"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_quiz_difficulty",
+      "name": "set_quiz_difficulty",
+      "description": "Set the difficulty level for a quiz.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quiz_title": {
+            "type": "string",
+            "description": "Quiz title."
+          },
+          "skill_level": {
+            "type": "string",
+            "description": "Skill level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "quiz_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "grade_quiz_results",
+      "name": "grade_quiz_results",
+      "description": "Grade quiz results for a student and report the score.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quiz_title": {
+            "type": "string",
+            "description": "Quiz title."
+          },
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "score_percent": {
+            "type": "number",
+            "description": "Score as a percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "quiz_title",
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.grade"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_quiz_results",
+      "name": "analyze_quiz_results",
+      "description": "Analyze quiz results to find the hardest questions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quiz_title": {
+            "type": "string",
+            "description": "Quiz title."
+          },
+          "score_percent": {
+            "type": "number",
+            "description": "Score as a percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "quiz_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "identify_weak_topics",
+      "name": "identify_weak_topics",
+      "description": "Identify weak topics from quiz results for a student.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "student_name": {
+            "type": "string",
+            "description": "Student name."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "score_percent": {
+            "type": "number",
+            "description": "Score as a percent.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "student_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.identify"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "time_quiz",
+      "name": "time_quiz",
+      "description": "Set a time limit for a quiz in minutes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quiz_title": {
+            "type": "string",
+            "description": "Quiz title."
+          },
+          "study_minutes": {
+            "type": "integer",
+            "description": "Study time in minutes.",
+            "minimum": 15,
+            "maximum": 180
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "quiz_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.time"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_question_bank",
+      "name": "generate_question_bank",
+      "description": "Generate a question bank for a subject and grade level.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject.",
+            "enum": [
+              "math",
+              "science",
+              "history",
+              "language"
+            ]
+          },
+          "grade_level": {
+            "type": "string",
+            "description": "Grade level.",
+            "enum": [
+              "6",
+              "8",
+              "10",
+              "12"
+            ]
+          },
+          "question_count": {
+            "type": "integer",
+            "description": "Number of questions.",
+            "minimum": 5,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "export_quiz_results",
+      "name": "export_quiz_results",
+      "description": "Export quiz results for a class in a chosen format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quiz_title": {
+            "type": "string",
+            "description": "Quiz title."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "grade_level": {
+            "type": "string",
+            "description": "Grade level.",
+            "enum": [
+              "6",
+              "8",
+              "10",
+              "12"
+            ]
+          }
+        },
+        "required": [
+          "quiz_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "education.export"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

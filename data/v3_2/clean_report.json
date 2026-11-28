@@ -1,0 +1,34 @@
+{
+  "train": {
+    "in": 19200,
+    "out": 19131,
+    "fixed_fffd": 0,
+    "fixed_number_word_pct": 8,
+    "dropped_reversed_dates": 69,
+    "lexical_hard": 1458
+  },
+  "validation": {
+    "in": 3200,
+    "out": 3200,
+    "fixed_fffd": 0,
+    "fixed_number_word_pct": 2,
+    "dropped_reversed_dates": 0,
+    "lexical_hard": 185
+  },
+  "test": {
+    "in": 6400,
+    "out": 6396,
+    "fixed_fffd": 0,
+    "fixed_number_word_pct": 2,
+    "dropped_reversed_dates": 4,
+    "lexical_hard": 444
+  },
+  "test_800": {
+    "n": 800,
+    "lexical_hard": 52
+  },
+  "val_160": {
+    "n": 160,
+    "lexical_hard": 14
+  }
+}

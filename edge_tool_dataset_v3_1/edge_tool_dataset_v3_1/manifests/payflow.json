@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.0",
+  "app_id": "payflow",
+  "app_family_id": "payflow",
+  "app_version": "1.0.0",
+  "name": "PayFlow",
+  "description": "Keep payments flowing: recurring payments, status checks, failed-payment detection and reconciliation.",
+  "domain": "finance",
+  "instructions": "Use the available tools to keep payments flowing: recurring payments, status checks, failed-payment detection and reconciliation.",
+  "tools": [
+    {
+      "tool_id": "schedule_recurring_payment",
+      "name": "schedule_recurring_payment",
+      "description": "Schedule a recurring payment to a recipient.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "recurrence": {
+            "type": "string",
+            "description": "How often it repeats.",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "weekdays"
+            ]
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          }
+        },
+        "required": [
+          "recipient_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "verify_payment_status",
+      "name": "verify_payment_status",
+      "description": "Verify the status of a payment by date and amount.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "payment_status": {
+            "type": "string",
+            "description": "Payment status.",
+            "enum": [
+              "pending",
+              "completed",
+              "failed",
+              "refunded"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "transaction_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.verify"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_failed_payments",
+      "name": "detect_failed_payments",
+      "description": "Detect failed payment attempts over a date range and report the decline reasons.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "payment_status": {
+            "type": "string",
+            "description": "Payment status.",
+            "enum": [
+              "pending",
+              "completed",
+              "failed",
+              "refunded"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "reconcile_payments",
+      "name": "reconcile_payments",
+      "description": "Reconcile payments against bank records for a month.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "Account identifier."
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "account_id",
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.reconcile"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_payment_reminder",
+      "name": "set_payment_reminder",
+      "description": "Set a reminder for an upcoming payment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "reminder_time": {
+            "type": "string",
+            "description": "Reminder time."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "recipient_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "analyze_payment_methods",
+      "name": "analyze_payment_methods",
+      "description": "Analyze which payment methods are used most in a month.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "payment_method",
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "flag_duplicate_payments",
+      "name": "flag_duplicate_payments",
+      "description": "Flag duplicate payments for the same amount and recipient.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "recipient_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_payment_report",
+      "name": "generate_payment_report",
+      "description": "Generate a monthly payment report listing payments sent, failed payments and methods used.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method.",
+            "enum": [
+              "card",
+              "bank_transfer",
+              "cash",
+              "wallet"
+            ]
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

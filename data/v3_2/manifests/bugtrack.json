@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "app_id": "bugtrack",
+  "app_family_id": "bugtrack",
+  "app_version": "1.0.0",
+  "name": "BugTrack",
+  "description": "Triage bugs: find duplicates, assess severity, assign owners and track resolution time.",
+  "domain": "developer",
+  "instructions": "Use the available tools to triage bugs: find duplicates, assess severity, assign owners and track resolution time.",
+  "tools": [
+    {
+      "tool_id": "triage_bug_queue",
+      "name": "triage_bug_queue",
+      "description": "Order the bug backlog by severity and how long each bug has waited.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.triage"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_duplicate_bugs",
+      "name": "find_duplicate_bugs",
+      "description": "Find duplicate bug reports for the same issue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Error code."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          }
+        },
+        "required": [
+          "issue_summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "assess_bug_severity",
+      "name": "assess_bug_severity",
+      "description": "Assess the severity of a bug from its error and impact.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "description": "Error code."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          }
+        },
+        "required": [
+          "error_code"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.assess"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "assign_bug_owner",
+      "name": "assign_bug_owner",
+      "description": "Assign a bug to an owner based on the affected file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          },
+          "reviewer_name": {
+            "type": "string",
+            "description": "Code reviewer."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.assign"
+        ],
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "tool_id": "track_bug_resolution_time",
+      "name": "track_bug_resolution_time",
+      "description": "Track how long bugs take to resolve in a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "response_time_hours": {
+            "type": "number",
+            "description": "Response time in hours.",
+            "minimum": 0.5,
+            "maximum": 72
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_regressions",
+      "name": "detect_regressions",
+      "description": "Detect regressions introduced by a recent commit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "commit_hash": {
+            "type": "string",
+            "description": "Commit hash."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "build_id": {
+            "type": "string",
+            "description": "Build identifier."
+          }
+        },
+        "required": [
+          "commit_hash"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "summarize_bug_report",
+      "name": "summarize_bug_report",
+      "description": "Summarize a bug report into steps to reproduce.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_summary": {
+            "type": "string",
+            "description": "Short summary of the issue."
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Error code."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "File path in the repository."
+          }
+        },
+        "required": [
+          "issue_summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.summarize"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "measure_bug_backlog",
+      "name": "measure_bug_backlog",
+      "description": "Measure the size of the bug backlog for a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}

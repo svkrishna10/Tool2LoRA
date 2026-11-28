@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "app_id": "homely",
+  "app_family_id": "homely",
+  "app_version": "1.0.0",
+  "name": "Homely",
+  "description": "Automate the home: rules, scenes, triggers and schedules that tie devices together.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to automate the home: rules, scenes, triggers and schedules that tie devices together.",
+  "tools": [
+    {
+      "tool_id": "configure_automation_rule",
+      "name": "configure_automation_rule",
+      "description": "Configure an automation rule that acts when a trigger fires.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "automation_trigger": {
+            "type": "string",
+            "description": "Automation trigger.",
+            "enum": [
+              "motion_detected",
+              "sunset",
+              "door_opened",
+              "time_reached"
+            ]
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "automation_trigger",
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.configure"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "coordinate_lighting_scenes",
+      "name": "coordinate_lighting_scenes",
+      "description": "Coordinate a lighting scene across rooms with brightness and color.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "brightness_percent": {
+            "type": "integer",
+            "description": "Brightness percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "color_mode": {
+            "type": "string",
+            "description": "Lighting color mode.",
+            "enum": [
+              "warm",
+              "cool",
+              "daylight",
+              "color"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.coordinate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_device_schedule",
+      "name": "schedule_device_schedule",
+      "description": "Schedule a device to run on chosen days at a time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          }
+        },
+        "required": [
+          "device_name",
+          "schedule_days"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "test_automation_rule",
+      "name": "test_automation_rule",
+      "description": "Test an automation rule to see what it would do.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "automation_trigger": {
+            "type": "string",
+            "description": "Automation trigger.",
+            "enum": [
+              "motion_detected",
+              "sunset",
+              "door_opened",
+              "time_reached"
+            ]
+          },
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "automation_trigger"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.test"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_rule_conflicts",
+      "name": "detect_rule_conflicts",
+      "description": "Detect conflicting automation rules for the same room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "automation_trigger": {
+            "type": "string",
+            "description": "Automation trigger.",
+            "enum": [
+              "motion_detected",
+              "sunset",
+              "door_opened",
+              "time_reached"
+            ]
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "optimize_automation_timing",
+      "name": "optimize_automation_timing",
+      "description": "Optimize when automations run to match household routines.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "Time of day."
+          },
+          "schedule_days": {
+            "type": "array",
+            "description": "Days the schedule applies to.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.optimize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "list_active_rules",
+      "name": "list_active_rules",
+      "description": "List the active automation rules for a room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "automation_trigger": {
+            "type": "string",
+            "description": "Automation trigger.",
+            "enum": [
+              "motion_detected",
+              "sunset",
+              "door_opened",
+              "time_reached"
+            ]
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Device name."
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.list"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_automation_summary",
+      "name": "generate_automation_summary",
+      "description": "Generate a home automation summary listing active rules, triggers and scenes run.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_name": {
+            "type": "string",
+            "description": "Room name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "room_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "smart_home.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

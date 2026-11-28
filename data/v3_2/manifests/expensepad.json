@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "app_id": "expensepad",
+  "app_family_id": "expensepad",
+  "app_version": "1.0.0",
+  "name": "ExpensePad",
+  "description": "Log and understand expenses: categorization, receipts, duplicates and unusual spending.",
+  "domain": "finance",
+  "instructions": "Use the available tools to log and understand expenses: categorization, receipts, duplicates and unusual spending.",
+  "tools": [
+    {
+      "tool_id": "log_expense",
+      "name": "log_expense",
+      "description": "Log an expense with amount, category and merchant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "expense_category",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.log"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "categorize_expense",
+      "name": "categorize_expense",
+      "description": "Categorize an uncategorized expense by merchant and amount.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          }
+        },
+        "required": [
+          "merchant_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.categorize"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "attach_receipt",
+      "name": "attach_receipt",
+      "description": "Attach a receipt to an expense.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "description": "Receipt identifier."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          }
+        },
+        "required": [
+          "receipt_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.attach"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_duplicate_expense",
+      "name": "detect_duplicate_expense",
+      "description": "Detect a duplicate expense for the same amount and merchant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "merchant_name": {
+            "type": "string",
+            "description": "Merchant name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "merchant_name",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_expense_trends",
+      "name": "analyze_expense_trends",
+      "description": "Analyze expense trends for a category over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "expense_category",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "flag_unusual_spending",
+      "name": "flag_unusual_spending",
+      "description": "Flag unusual spending in a category compared with the usual amount.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          }
+        },
+        "required": [
+          "expense_category",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.flag"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "export_expense_summary",
+      "name": "export_expense_summary",
+      "description": "Export an expense summary for a month in a chosen format.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spending_month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format."
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          },
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          }
+        },
+        "required": [
+          "spending_month"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.export"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "split_expense",
+      "name": "split_expense",
+      "description": "Split an expense between people, such as a shared dinner.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expense_category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "dining",
+              "travel",
+              "groceries",
+              "utilities",
+              "entertainment"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "shared_with": {
+            "type": "string",
+            "description": "Person the cost is shared with."
+          }
+        },
+        "required": [
+          "expense_category",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "medium",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.split"
+        ],
+        "timeout_seconds": 30
+      }
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "app_id": "serverops",
+  "app_family_id": "serverops",
+  "app_version": "1.0.0",
+  "name": "ServerOps",
+  "description": "Keep servers healthy: CPU and memory thresholds, uptime, incidents and capacity planning.",
+  "domain": "developer",
+  "instructions": "Use the available tools to keep servers healthy: cpu and memory thresholds, uptime, incidents and capacity planning.",
+  "tools": [
+    {
+      "tool_id": "monitor_cpu_usage",
+      "name": "monitor_cpu_usage",
+      "description": "Monitor CPU usage for a service against a threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "cpu_threshold": {
+            "type": "number",
+            "description": "CPU usage threshold percent.",
+            "minimum": 50,
+            "maximum": 99
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "monitor_memory_usage",
+      "name": "monitor_memory_usage",
+      "description": "Monitor memory usage for a service against a threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "memory_threshold_mb": {
+            "type": "integer",
+            "description": "Memory threshold in MB.",
+            "minimum": 256,
+            "maximum": 8192
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "track_uptime",
+      "name": "track_uptime",
+      "description": "Track uptime for a service over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "uptime_percent": {
+            "type": "number",
+            "description": "Uptime percent.",
+            "minimum": 90,
+            "maximum": 100
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "respond_incident",
+      "name": "respond_incident",
+      "description": "Respond to a server incident with its severity and service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident identifier."
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity level.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          }
+        },
+        "required": [
+          "incident_id",
+          "severity"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.respond"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "forecast_capacity_needs",
+      "name": "forecast_capacity_needs",
+      "description": "Forecast capacity needs for a service from growth trends.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "cpu_threshold": {
+            "type": "number",
+            "description": "CPU usage threshold percent.",
+            "minimum": 50,
+            "maximum": 99
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.forecast"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_disk_pressure",
+      "name": "detect_disk_pressure",
+      "description": "Detect disk pressure on a server from storage size.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "storage_size_mb": {
+            "type": "number",
+            "description": "Size in megabytes.",
+            "minimum": 0.5,
+            "maximum": 2048
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_incident_patterns",
+      "name": "analyze_incident_patterns",
+      "description": "Analyze incident patterns for a service over a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_ops_report",
+      "name": "generate_ops_report",
+      "description": "Generate an operations report for a service with CPU, memory, uptime and incidents.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

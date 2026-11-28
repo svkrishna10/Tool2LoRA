@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "app_id": "teampost",
+  "app_family_id": "teampost",
+  "app_version": "1.0.0",
+  "name": "TeamPost",
+  "description": "Run internal communications: draft updates, schedule posts, measure readership and gather feedback.",
+  "domain": "communication",
+  "instructions": "Use the available tools to run internal communications: draft updates, schedule posts, measure readership and gather feedback.",
+  "tools": [
+    {
+      "tool_id": "draft_internal_update",
+      "name": "draft_internal_update",
+      "description": "Draft an internal update for a team about a topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.draft"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "schedule_post",
+      "name": "schedule_post",
+      "description": "Schedule an internal post for a team at a chosen time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "send_time": {
+            "type": "string",
+            "description": "Send date and time.",
+            "format": "date-time"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "group_name",
+          "send_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "measure_readership",
+      "name": "measure_readership",
+      "description": "Measure how many people read an internal post.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "message_count": {
+            "type": "integer",
+            "description": "Number of messages.",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.measure"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "collect_feedback",
+      "name": "collect_feedback",
+      "description": "Collect feedback on an internal announcement.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          },
+          "template_name": {
+            "type": "string",
+            "description": "Template name."
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.collect"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "find_past_announcement",
+      "name": "find_past_announcement",
+      "description": "Find a past internal announcement by keyword.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "translate_announcement",
+      "name": "translate_announcement",
+      "description": "Translate an internal announcement into another language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "language_pref": {
+            "type": "string",
+            "description": "Preferred language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French"
+            ]
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          }
+        },
+        "required": [
+          "group_name",
+          "language_pref"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.translate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "pin_important_post",
+      "name": "pin_important_post",
+      "description": "Pin an important post in a team channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "Meeting title."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Communication channel.",
+            "enum": [
+              "email",
+              "sms",
+              "chat",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.pin"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_comms_digest",
+      "name": "generate_comms_digest",
+      "description": "Generate a weekly communications digest for a team with announcements and readership counts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or team name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "group_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "communication.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

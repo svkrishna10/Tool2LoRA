@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "app_id": "streamhub",
+  "app_family_id": "streamhub",
+  "app_version": "1.0.0",
+  "name": "StreamHub",
+  "description": "Help viewers find and organize streaming content: recommendations, watchlists and quality.",
+  "domain": "media",
+  "instructions": "Use the available tools to help viewers find and organize streaming content: recommendations, watchlists and quality.",
+  "tools": [
+    {
+      "tool_id": "recommend_shows",
+      "name": "recommend_shows",
+      "description": "Recommend shows in a genre for a viewer.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "stream_quality": {
+            "type": "string",
+            "description": "Streaming quality.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "ultra"
+            ]
+          },
+          "artist_name": {
+            "type": "string",
+            "description": "Artist name."
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.recommend"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "build_watchlist",
+      "name": "build_watchlist",
+      "description": "Build a watchlist of shows in a genre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "playlist_name": {
+            "type": "string",
+            "description": "Playlist name."
+          },
+          "stream_quality": {
+            "type": "string",
+            "description": "Streaming quality.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "ultra"
+            ]
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.build"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "track_watched_shows",
+      "name": "track_watched_shows",
+      "description": "Track shows already watched by a viewer.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_show_by_genre",
+      "name": "find_show_by_genre",
+      "description": "Find shows in a genre with a minimum rating.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "rating_min": {
+            "type": "number",
+            "description": "Minimum star rating.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "stream_quality": {
+            "type": "string",
+            "description": "Streaming quality.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "ultra"
+            ]
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_streaming_quality",
+      "name": "compare_streaming_quality",
+      "description": "Compare streaming quality options for a show.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "stream_quality": {
+            "type": "string",
+            "description": "Streaming quality.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "ultra"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Video resolution.",
+            "enum": [
+              "720p",
+              "1080p",
+              "4K"
+            ]
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          }
+        },
+        "required": [
+          "stream_quality"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "schedule_watch_party",
+      "name": "schedule_watch_party",
+      "description": "Schedule a watch party for a show at a time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "recipient_name": {
+            "type": "string",
+            "description": "Recipient name."
+          }
+        },
+        "required": [
+          "genre",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "rate_show",
+      "name": "rate_show",
+      "description": "Rate a show after watching it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Genre.",
+            "enum": [
+              "drama",
+              "comedy",
+              "documentary",
+              "tutorial"
+            ]
+          },
+          "rating_min": {
+            "type": "number",
+            "description": "Minimum star rating.",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "episode_number": {
+            "type": "integer",
+            "description": "Episode number.",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.rate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "generate_watch_summary",
+      "name": "generate_watch_summary",
+      "description": "Generate a monthly watch summary listing shows watched, hours viewed and top genres.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "media.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

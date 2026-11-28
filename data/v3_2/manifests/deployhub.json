@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "app_id": "deployhub",
+  "app_family_id": "deployhub",
+  "app_version": "1.0.0",
+  "name": "DeployHub",
+  "description": "Ship safely: check deployment health, plan rollbacks, compare releases and monitor rollouts.",
+  "domain": "developer",
+  "instructions": "Use the available tools to ship safely: check deployment health, plan rollbacks, compare releases and monitor rollouts.",
+  "tools": [
+    {
+      "tool_id": "inspect_deployment_health",
+      "name": "inspect_deployment_health",
+      "description": "Inspect the health of a deployment in an environment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Deployment identifier."
+          },
+          "environment": {
+            "type": "string",
+            "description": "Deployment environment.",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          }
+        },
+        "required": [
+          "deployment_id",
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.inspect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "plan_rollback",
+      "name": "plan_rollback",
+      "description": "Plan a rollback to a previous version for a deployment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Deployment identifier."
+          },
+          "rollback_version": {
+            "type": "string",
+            "description": "Rollback version."
+          },
+          "environment": {
+            "type": "string",
+            "description": "Deployment environment.",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          }
+        },
+        "required": [
+          "deployment_id",
+          "rollback_version"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.plan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "compare_releases",
+      "name": "compare_releases",
+      "description": "Compare two releases to list what changed between them.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "deployment_id": {
+            "type": "string",
+            "description": "Deployment identifier."
+          }
+        },
+        "required": [
+          "version_tag"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "monitor_rollout",
+      "name": "monitor_rollout",
+      "description": "Monitor a staged rollout for errors in an environment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Deployment identifier."
+          },
+          "environment": {
+            "type": "string",
+            "description": "Deployment environment.",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Error code."
+          }
+        },
+        "required": [
+          "deployment_id",
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.monitor"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_release_changelog",
+      "name": "generate_release_changelog",
+      "description": "Write release notes listing features and fixes in a version.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "version_tag": {
+            "type": "string",
+            "description": "Release version tag."
+          },
+          "repo_name": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch_name": {
+            "type": "string",
+            "description": "Branch name."
+          }
+        },
+        "required": [
+          "version_tag"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "verify_deployment_readiness",
+      "name": "verify_deployment_readiness",
+      "description": "Verify a deployment is ready by checking tests and approvals.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Deployment identifier."
+          },
+          "test_suite": {
+            "type": "string",
+            "description": "Test suite name."
+          },
+          "environment": {
+            "type": "string",
+            "description": "Deployment environment.",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          }
+        },
+        "required": [
+          "deployment_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.verify"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "detect_failed_deployments",
+      "name": "detect_failed_deployments",
+      "description": "Detect failed deployments in an environment over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "description": "Deployment environment.",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "schedule_deployment_window",
+      "name": "schedule_deployment_window",
+      "description": "Schedule a deployment window for a service.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "Service name."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start date and time.",
+            "format": "date-time"
+          },
+          "environment": {
+            "type": "string",
+            "description": "Deployment environment.",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          }
+        },
+        "required": [
+          "service_name",
+          "start_time"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "developer.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

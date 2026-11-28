@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "app_id": "investtrack",
+  "app_family_id": "investtrack",
+  "app_version": "1.0.0",
+  "name": "InvestTrack",
+  "description": "Watch investments: portfolio value, allocation, drift, returns and rebalancing.",
+  "domain": "finance",
+  "instructions": "Use the available tools to watch investments: portfolio value, allocation, drift, returns and rebalancing.",
+  "tools": [
+    {
+      "tool_id": "track_portfolio_value",
+      "name": "track_portfolio_value",
+      "description": "Track the value of an investment portfolio on a date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "investment_symbol": {
+            "type": "string",
+            "description": "Investment ticker symbol."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "transaction_date": {
+            "type": "string",
+            "description": "Transaction date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "investment_symbol"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.track"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "analyze_asset_allocation",
+      "name": "analyze_asset_allocation",
+      "description": "Analyze how a portfolio is allocated across funds.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fund_name": {
+            "type": "string",
+            "description": "Fund name."
+          },
+          "allocation_percent": {
+            "type": "integer",
+            "description": "Allocation percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "investment_symbol": {
+            "type": "string",
+            "description": "Investment ticker symbol."
+          }
+        },
+        "required": [
+          "fund_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.analyze"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_portfolio_drift",
+      "name": "detect_portfolio_drift",
+      "description": "Detect when a portfolio has drifted from its target allocation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fund_name": {
+            "type": "string",
+            "description": "Fund name."
+          },
+          "allocation_percent": {
+            "type": "integer",
+            "description": "Allocation percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "investment_symbol": {
+            "type": "string",
+            "description": "Investment ticker symbol."
+          }
+        },
+        "required": [
+          "fund_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_investment_return",
+      "name": "calculate_investment_return",
+      "description": "Calculate the return on an investment over a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "investment_symbol": {
+            "type": "string",
+            "description": "Investment ticker symbol."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "investment_symbol",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_fund_performance",
+      "name": "compare_fund_performance",
+      "description": "Compare the performance of two funds over a period.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fund_name": {
+            "type": "string",
+            "description": "Fund name."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "comparison_basis": {
+            "type": "string",
+            "description": "What the comparison is based on.",
+            "enum": [
+              "price",
+              "duration",
+              "rating",
+              "features"
+            ]
+          }
+        },
+        "required": [
+          "fund_name",
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "set_rebalance_alert",
+      "name": "set_rebalance_alert",
+      "description": "Set an alert for when a portfolio needs rebalancing.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fund_name": {
+            "type": "string",
+            "description": "Fund name."
+          },
+          "allocation_percent": {
+            "type": "integer",
+            "description": "Allocation percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Whether to send a notification."
+          }
+        },
+        "required": [
+          "fund_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.set"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "forecast_retirement_savings",
+      "name": "forecast_retirement_savings",
+      "description": "Forecast retirement savings from current savings rate and years left.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "savings_rate": {
+            "type": "number",
+            "description": "Savings rate percent.",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "goal_amount": {
+            "type": "number",
+            "description": "Target amount for the goal.",
+            "minimum": 100,
+            "maximum": 10000
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in dollars.",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "savings_rate"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.forecast"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "generate_portfolio_report",
+      "name": "generate_portfolio_report",
+      "description": "Generate a portfolio report with holdings, allocation drift and returns.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "Report format.",
+            "enum": [
+              "pdf",
+              "csv",
+              "json",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "finance.generate"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

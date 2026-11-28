@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "app_id": "scanarchive",
+  "app_family_id": "scanarchive",
+  "app_version": "1.0.0",
+  "name": "ScanArchive",
+  "description": "Digitize paper and keep the archive trustworthy: scanning, OCR, indexing, completeness checks and backups.",
+  "domain": "files",
+  "instructions": "Use the available tools to digitize paper and keep the archive trustworthy: scanning, ocr, indexing, completeness checks and backups.",
+  "tools": [
+    {
+      "tool_id": "scan_document",
+      "name": "scan_document",
+      "description": "Scan a paper document at a chosen resolution into a folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "scan_resolution_dpi": {
+            "type": "integer",
+            "description": "Scan resolution in DPI.",
+            "minimum": 150,
+            "maximum": 1200
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "document_title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.scan"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "enhance_scan_quality",
+      "name": "enhance_scan_quality",
+      "description": "Enhance the quality of a scanned image, such as de-skewing or contrast.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "scan_quality": {
+            "type": "string",
+            "description": "Scan quality.",
+            "enum": [
+              "draft",
+              "standard",
+              "high"
+            ]
+          },
+          "scan_resolution_dpi": {
+            "type": "integer",
+            "description": "Scan resolution in DPI.",
+            "minimum": 150,
+            "maximum": 1200
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.enhance"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "ocr_document",
+      "name": "ocr_document",
+      "description": "Run OCR on a scanned document to extract its text in a language.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "File name including extension."
+          },
+          "language": {
+            "type": "string",
+            "description": "Document language.",
+            "enum": [
+              "English",
+              "Spanish",
+              "French",
+              "German"
+            ]
+          },
+          "scan_quality": {
+            "type": "string",
+            "description": "Scan quality.",
+            "enum": [
+              "draft",
+              "standard",
+              "high"
+            ]
+          }
+        },
+        "required": [
+          "file_name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.ocr"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "index_scanned_archive",
+      "name": "index_scanned_archive",
+      "description": "Index a scanned archive by keyword so documents can be found.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keyword to search for."
+          },
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.index"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "verify_archive_completeness",
+      "name": "verify_archive_completeness",
+      "description": "Verify that an archive is complete for a given year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          }
+        },
+        "required": [
+          "folder_path",
+          "archive_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.verify"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "retrieve_archived_document",
+      "name": "retrieve_archived_document",
+      "description": "Retrieve an archived document by title and year.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "document_title": {
+            "type": "string",
+            "description": "Document title."
+          },
+          "archive_year": {
+            "type": "integer",
+            "description": "Archive year.",
+            "minimum": 2015,
+            "maximum": 2026
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          }
+        },
+        "required": [
+          "document_title",
+          "archive_year"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "schedule_archive_backup",
+      "name": "schedule_archive_backup",
+      "description": "Schedule regular backups of an archive at a chosen frequency.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "backup_frequency": {
+            "type": "string",
+            "description": "Backup frequency.",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "retention_days": {
+            "type": "integer",
+            "description": "Retention period in days.",
+            "minimum": 30,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "folder_path",
+          "backup_frequency"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "files.schedule"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "purge_expired_archives",
+      "name": "purge_expired_archives",
+      "description": "Purge archived documents whose retention period has expired.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Folder path."
+          },
+          "expiry_date": {
+            "type": "string",
+            "description": "Expiry date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "retention_days": {
+            "type": "integer",
+            "description": "Retention period in days.",
+            "minimum": 30,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "folder_path"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "high",
+        "requires_confirmation": true,
+        "permission_scopes": [
+          "files.purge"
+        ],
+        "timeout_seconds": 45
+      }
+    }
+  ]
+}

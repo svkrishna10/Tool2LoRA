@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "app_id": "skyroute",
+  "app_family_id": "skyroute",
+  "app_version": "1.0.0",
+  "name": "SkyRoute",
+  "description": "Help travelers compare flight itineraries, understand fare rules and baggage allowances, and recover from disruptions.",
+  "domain": "travel",
+  "instructions": "Use the available tools to help travelers compare flight itineraries, understand fare rules and baggage allowances, and recover from disruptions.",
+  "tools": [
+    {
+      "tool_id": "search_flight_itineraries",
+      "name": "search_flight_itineraries",
+      "description": "Search flight itineraries between two cities on a date, with passenger count and cabin class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Departure city."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "passengers": {
+            "type": "integer",
+            "description": "Number of passengers.",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "cabin_class": {
+            "type": "string",
+            "description": "Preferred cabin class.",
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ]
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.search"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "calculate_fare_difference",
+      "name": "calculate_fare_difference",
+      "description": "Calculate the price difference between cabin classes on a specific flight.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. AA123."
+          },
+          "cabin_class": {
+            "type": "string",
+            "description": "Preferred cabin class.",
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ]
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "flight_number",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.calculate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "check_baggage_allowance",
+      "name": "check_baggage_allowance",
+      "description": "Check how much checked and carry-on baggage is included for a flight and cabin class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. AA123."
+          },
+          "cabin_class": {
+            "type": "string",
+            "description": "Preferred cabin class.",
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ]
+          },
+          "baggage_weight_kg": {
+            "type": "number",
+            "description": "Checked baggage weight in kilograms.",
+            "minimum": 5,
+            "maximum": 32
+          }
+        },
+        "required": [
+          "flight_number",
+          "cabin_class"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.check"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "detect_flight_disruption",
+      "name": "detect_flight_disruption",
+      "description": "Detect whether a flight is delayed, cancelled or otherwise disrupted and why.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. AA123."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "disruption_reason": {
+            "type": "string",
+            "description": "Reason for the disruption.",
+            "enum": [
+              "weather",
+              "mechanical",
+              "staffing",
+              "signal_failure"
+            ]
+          }
+        },
+        "required": [
+          "flight_number",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.detect"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "find_alternative_connections",
+      "name": "find_alternative_connections",
+      "description": "Find alternative connecting flights when a planned flight is disrupted.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Departure city."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Arrival city."
+          },
+          "departure_date": {
+            "type": "string",
+            "description": "Departure date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "connection_minutes": {
+            "type": "integer",
+            "description": "Minutes available for the connection.",
+            "minimum": 20,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "departure_date"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.find"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "evaluate_connection_risk",
+      "name": "evaluate_connection_risk",
+      "description": "Evaluate whether a connection is risky given the layover time and airport.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "airport_code": {
+            "type": "string",
+            "description": "Three-letter airport code."
+          },
+          "connection_minutes": {
+            "type": "integer",
+            "description": "Minutes available for the connection.",
+            "minimum": 20,
+            "maximum": 240
+          },
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. AA123."
+          }
+        },
+        "required": [
+          "airport_code",
+          "connection_minutes"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.evaluate"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "compare_fare_conditions",
+      "name": "compare_fare_conditions",
+      "description": "Compare the change, refund and baggage conditions of different fare classes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fare_class": {
+            "type": "string",
+            "description": "Fare class code.",
+            "enum": [
+              "basic",
+              "standard",
+              "flexible",
+              "refundable"
+            ]
+          },
+          "airline": {
+            "type": "string",
+            "description": "Airline name."
+          },
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. AA123."
+          }
+        },
+        "required": [
+          "fare_class"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.compare"
+        ],
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "tool_id": "retrieve_airline_restrictions",
+      "name": "retrieve_airline_restrictions",
+      "description": "Retrieve airline-specific restrictions such as pet, sports-equipment and liquid rules.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "airline": {
+            "type": "string",
+            "description": "Airline name."
+          },
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. AA123."
+          },
+          "seat_preference": {
+            "type": "string",
+            "description": "Preferred seat type.",
+            "enum": [
+              "window",
+              "aisle",
+              "middle",
+              "extra_legroom"
+            ]
+          }
+        },
+        "required": [
+          "airline"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "read_only",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "travel.retrieve"
+        ],
+        "timeout_seconds": 15
+      }
+    }
+  ]
+}
