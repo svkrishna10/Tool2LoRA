@@ -21,21 +21,20 @@ def main():
     ap.add_argument("--apps", help="folder with <app>.json manifests and queries.jsonl")
     ap.add_argument("--mode", default="B", choices=["A", "B", "C"])
     ap.add_argument("--model", default=None)
+    ap.add_argument("--grammar", action="store_true", help="schema-constrained decoding from the manifest")
     args = ap.parse_args()
 
-    from .hypernet import ElementEncoder, load_hypernet
-    from .runtime import DEFAULT_MODEL, app_weights, generate, load_base
+    from .runtime import DEFAULT_MODEL, app_weights, generate, load_base, load_for_checkpoint
 
     hn = enc = None
-    model_name = args.model or DEFAULT_MODEL
     if args.run:
-        ck = Path(args.run)
-        hn, extra = load_hypernet(ck / "best.pt" if ck.is_dir() else ck)
-        model_name = args.model or extra.get("model", DEFAULT_MODEL)
-    B = load_base(model_name, rank=hn.rank if hn else 8)
-    if hn:
-        hn.to(B["device"])
-        enc = ElementEncoder(device=B["device"])
+        B, hn, enc, _ = load_for_checkpoint(args.run, args.model)
+    else:
+        B = load_base(args.model or DEFAULT_MODEL)
+    gcache = None
+    if args.grammar:
+        from .grammar import GrammarCache
+        gcache = GrammarCache(B["tok"])
 
     if args.apps:
         folder = Path(args.apps)
@@ -53,7 +52,8 @@ def main():
                 print(f"[{m['app_id']}] adapter generated in {time.time() - t0:.2f}s")
         t0 = time.time()
         prompt = render_prompt(B["tok"], args.mode, m, m["tools"], q)
-        (txt,), (plen,) = generate(B, [prompt], cache[m["app_id"]])
+        g = (gcache, gcache.get(m)) if gcache else None
+        (txt,), (plen,) = generate(B, [prompt], cache[m["app_id"]], grammar=g)
         call = parse_call(txt)
         line = {"app": m["app_id"], "request": q, "call": call, "prompt_tokens": plen,
                 "latency_s": round(time.time() - t0, 2)}

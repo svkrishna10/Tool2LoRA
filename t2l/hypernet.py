@@ -20,7 +20,8 @@ from contextlib import contextmanager
 import torch
 import torch.nn as nn
 
-TARGET_MODULES = ("q_proj", "v_proj")
+TARGET_MODULES = ("q_proj", "v_proj")  # v1 default
+MLP_MODULES = ("gate_proj", "up_proj", "down_proj")
 
 
 # ------------------------------------------------------------------ LoRA injection
@@ -62,14 +63,19 @@ def inject_lora(model, ctx: LoRAContext, targets=TARGET_MODULES):
     specs = []
     layers = model.model.layers
     for li, layer in enumerate(layers):
-        attn = layer.self_attn
         for name in targets:
-            lin = getattr(attn, name)
+            parent = layer.mlp if name in MLP_MODULES else layer.self_attn
+            lin = getattr(parent, name)
             if isinstance(lin, BatchedLoRALinear):
                 lin = lin.base
-            setattr(attn, name, BatchedLoRALinear(lin, ctx, (li, name)))
+            setattr(parent, name, BatchedLoRALinear(lin, ctx, (li, name)))
             specs.append((li, name, lin.in_features, lin.out_features))
     return specs
+
+
+def module_path(name: str) -> str:
+    """Sub-module path inside a decoder layer, as PEFT names it."""
+    return f"mlp.{name}" if name in MLP_MODULES else f"self_attn.{name}"
 
 
 # ------------------------------------------------------------------ hypernetwork
@@ -172,6 +178,11 @@ class ElementEncoder:
             kinds[i, :len(els)] = torch.tensor([k for k, _ in els])
             pad[i, :len(els)] = False
         return emb.to(device), kinds.to(device), pad.to(device)
+
+
+def hn_targets(hn: HyperNet) -> tuple[str, ...]:
+    """Target modules in injection order, recovered from the checkpoint's specs."""
+    return tuple(dict.fromkeys(s[1] for s in hn.specs))
 
 
 def save_hypernet(hn: HyperNet, path, extra: dict | None = None):

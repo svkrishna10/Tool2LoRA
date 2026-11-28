@@ -29,7 +29,7 @@ vol = modal.Volume.from_name("tool2lora", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch", "transformers>=4.51", "peft", "sentence-transformers", "safetensors", "jsonschema",
-                 "accelerate")
+                 "accelerate", "xgrammar")
     .env({"HF_HOME": "/vol/hf_cache", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
           "TOKENIZERS_PARALLELISM": "false"})
     .add_local_dir(PROJ / "t2l", "/root/proj/t2l", ignore=["**/__pycache__"])
@@ -59,6 +59,42 @@ JOBS: dict[str, list[list[str]]] = {
                     "sample_apps/plantpal.json", "sample_apps/tunebox.json", "--out", "adapters", "--verify"],
                    ["t2l.evaluate", "--table"]],
 }
+
+# ---------------------------------------------------------------- mode-C experiments (ROADMAP.md)
+# Each experiment = (optional) training run + mode-C evaluation on val_320 and test_800, each with and
+# without grammar-constrained decoding. Results: /vol/results/<exp>_C_{val,test}[_g].json (+ .preds.jsonl).
+SELECT = ["--val_subset", "val_320", "--eval_n", "320", "--select_modes", "C"]
+ATTN4 = "q_proj,k_proj,v_proj,o_proj"
+EXPERIMENTS: dict[str, dict] = {
+    "E0": {"run": "runs/hyper_BC"},  # v1, already trained
+    "E1": {"train": ["--modes", "C"] + SELECT},
+    "E3": {"train": ["--modes", "B,C", "--hn_d", "1024"] + SELECT},
+    "E4a": {"train": ["--modes", "B,C", "--rank", "16", "--alpha", "32", "--targets", ATTN4] + SELECT},
+    "E4b": {"train": ["--modes", "B,C", "--rank", "16", "--alpha", "32", "--targets",
+                      ATTN4 + ",up_proj,down_proj"] + SELECT},
+}
+
+
+def experiment_commands(name: str, spec: dict) -> list[list[str]]:
+    run = spec.get("run", f"runs/{name}")
+    cmds = []
+    if "train" in spec:
+        cmds.append(["t2l.train", "--out", run, "--steps", "2000"] + spec["train"])
+    for subset, tag in (("val_320", "val"), ("test_800", "test")):
+        for grammar in (False, True):
+            cmds.append(["t2l.evaluate", "--subset", subset, "--mode", "C", "--run", run,
+                         "--name", f"{name}_C_{tag}{'_g' if grammar else ''}"] + (["--grammar"] if grammar else []))
+    return cmds
+
+
+JOBS.update({name: experiment_commands(name, spec) for name, spec in EXPERIMENTS.items()})
+JOBS["exp_smoke"] = [  # 10 steps of the most complex config + tiny grammar eval: catches wiring bugs cheaply
+    ["t2l.train", "--out", "runs/exp_smoke", "--steps", "10", "--log_every", "5", "--eval_every", "10",
+     "--rank", "16", "--alpha", "32", "--targets", ATTN4 + ",up_proj,down_proj", "--hn_d", "1024"] + SELECT[:2]
+    + ["--eval_n", "16", "--select_modes", "C"],
+    ["t2l.evaluate", "--subset", "val_320", "--limit", "32", "--mode", "C", "--run", "runs/exp_smoke",
+     "--name", "exp_smoke_C_g", "--grammar"],
+]
 
 
 @app.function(gpu=GPU, volumes={"/vol": vol}, timeout=TIMEOUT_S)

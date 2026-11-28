@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--modes", default="B,C", help="comma list of prompt modes to train on (A,B,C)")
     ap.add_argument("--generic", action="store_true", help="ablation: one learned adapter for all apps")
     ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--targets", default="q_proj,v_proj",
+                    help="LoRA target modules, e.g. q_proj,k_proj,v_proj,o_proj[,up_proj,down_proj]")
+    ap.add_argument("--hn_d", type=int, default=256, help="width of the app vector / set encoder")
     ap.add_argument("--alpha", type=int, default=16)
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--apps_per_batch", type=int, default=4)
@@ -74,6 +77,8 @@ def main():
     ap.add_argument("--train_apps", type=int, default=0, help="use only N training apps (scaling ablation)")
     ap.add_argument("--eval_every", type=int, default=250)
     ap.add_argument("--eval_n", type=int, default=160, help="validation records used for model selection")
+    ap.add_argument("--val_subset", default="val_160", help="validation file in data/v3_2 used for selection")
+    ap.add_argument("--select_modes", default="", help="modes whose exact match picks best.pt (default: all trained)")
     ap.add_argument("--grad_ckpt", action="store_true", help="force gradient checkpointing")
     ap.add_argument("--no_grad_ckpt", action="store_true",
                     help="disable the automatic gradient checkpointing used on GPUs with < 24 GB")
@@ -89,7 +94,7 @@ def main():
     torch.manual_seed(args.seed)
     modes = args.modes.split(",")
 
-    B = load_base(args.model, rank=args.rank, alpha=args.alpha)
+    B = load_base(args.model, rank=args.rank, alpha=args.alpha, targets=args.targets.split(","))
     dev, tok, model = B["device"], B["tok"], B["model"]
     small_gpu = dev == "cuda" and torch.cuda.get_device_properties(0).total_memory < 24e9
     ckpt = args.grad_ckpt or (small_gpu and not args.no_grad_ckpt)
@@ -107,7 +112,7 @@ def main():
         print(f"small GPU: micro-batching {args.apps_per_batch} apps x {args.q_per_app} queries, "
               f"grad_accum {args.grad_accum}", flush=True)
     enc = ElementEncoder(device=dev)
-    hn = HyperNet(B["specs"], emb_dim=enc.dim, rank=args.rank, generic=args.generic).to(dev)
+    hn = HyperNet(B["specs"], emb_dim=enc.dim, rank=args.rank, d=args.hn_d, generic=args.generic).to(dev)
     n_params = sum(p.numel() for p in hn.parameters())
     print(f"hypernet params: {n_params / 1e6:.1f}M  lora params/app: "
           f"{sum(args.rank * (s[2] + s[3]) for s in B['specs']) / 1e6:.2f}M  device={dev}", flush=True)
@@ -120,7 +125,7 @@ def main():
     apps = sorted(by_app)
     if args.train_apps:
         apps = sorted(random.Random(123).sample(apps, args.train_apps))
-    val = load_jsonl(DATA / "val_160.jsonl")[: args.eval_n]
+    val = load_jsonl(DATA / f"{args.val_subset}.jsonl")[: args.eval_n]
     print(f"train apps: {len(apps)}  train records: {sum(len(by_app[a]) for a in apps)}", flush=True)
 
     opt = torch.optim.AdamW(hn.parameters(), lr=args.lr, weight_decay=0.01)
@@ -184,7 +189,8 @@ def main():
                 model.train()
             if dev == "cuda":
                 torch.cuda.empty_cache()
-            score = sum(v["exact_match"] for v in res.values()) / len(res)
+            sel = args.select_modes.split(",") if args.select_modes else list(res)
+            score = sum(res[m]["exact_match"] for m in sel) / len(sel)
             rec = {"step": step, "val": res, "val_score": score}
             print(json.dumps(rec), flush=True)
             log.write(json.dumps(rec) + "\n")

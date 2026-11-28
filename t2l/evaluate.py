@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--lexical", action="store_true")
     ap.add_argument("--table", action="store_true")
+    ap.add_argument("--grammar", action="store_true", help="schema-constrained decoding from the app manifest")
     args = ap.parse_args()
 
     if args.table:
@@ -71,24 +72,24 @@ def main():
         print(json.dumps(met["overall"], indent=2))
         return
 
-    from .hypernet import ElementEncoder, load_hypernet
-    from .runtime import DEFAULT_MODEL, evaluate, load_base
+    from .errors import bucket_summary
+    from .runtime import DEFAULT_MODEL, evaluate, load_base, load_for_checkpoint
 
     hn = enc = None
-    model_name = args.model or DEFAULT_MODEL
-    if args.run:
-        ck = Path(args.run)
-        ck = ck / "best.pt" if ck.is_dir() else ck
-        hn, extra = load_hypernet(ck)
-        model_name = args.model or extra.get("model", DEFAULT_MODEL)
-    B = load_base(model_name, rank=hn.rank if hn else 8)
-    if hn is not None:
-        hn.to(B["device"])
-        enc = ElementEncoder(device=B["device"])
+    if args.run:  # base model wired exactly as the checkpoint was trained (rank, alpha, targets)
+        B, hn, enc, _ = load_for_checkpoint(args.run, args.model)
+    else:
+        B = load_base(args.model or DEFAULT_MODEL)
+    gcache = None
+    if args.grammar:
+        from .grammar import GrammarCache
+        gcache = GrammarCache(B["tok"])
     t0 = time.time()
-    met, preds = evaluate(B, recs, manifests, args.mode, hn, enc, batch_size=args.batch_size, log_every=80)
-    met.update({"mode": args.mode, "run": args.run, "model": model_name, "subset": args.subset,
-                "n_records": len(recs), "wall_s": round(time.time() - t0, 1)})
+    met, preds = evaluate(B, recs, manifests, args.mode, hn, enc, batch_size=args.batch_size, log_every=80,
+                          gcache=gcache)
+    met["error_buckets"] = bucket_summary(preds, manifests)
+    met.update({"mode": args.mode, "run": args.run, "model": B["model_name"], "subset": args.subset,
+                "grammar": bool(args.grammar), "n_records": len(recs), "wall_s": round(time.time() - t0, 1)})
     name = args.name or f"{Path(args.run).name if args.run else 'base'}_{args.mode}"
     (RESULTS / f"{name}.json").write_text(json.dumps(met, indent=2))
     save_jsonl(preds, RESULTS / f"{name}.preds.jsonl")

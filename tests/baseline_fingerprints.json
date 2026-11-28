@@ -1,0 +1,26 @@
+{
+  "train_losses": [
+    0.5604,
+    0.4847,
+    0.0803
+  ],
+  "adapter_sha256": "63d64081089edbd4219c138634128f9b2c22029cb9e21cab3f19d45d2229fd1d",
+  "generations": {
+    "B": [
+      "<tool_call>\n{\"name\": \"find_books_by_author\", \"arguments\": {\"author_name\": \"John Carter\", \"book_title\": \"Pride and Prejudice\", \"genre\": \"documentary\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"recommend_checkout_improvements\", \"arguments\": {\"abandonment_rate\": 51.77}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"find_book_by_author\", \"arguments\": {\"author_name\": \"Nina Rossi\", \"book_title\": \"Pride and Prejudice\", \"reading_level\": \"elementary\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"analyze_team_velocity\", \"arguments\": {\"project_name\": \"Beacon\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"respond_incident\", \"arguments\": {\"incident_id\": \"INC-1001\", \"severity\": \"high\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"measure_voicemail_volume\", \"arguments\": {\"start_date\": \"2026-06-10\", \"message_count\": 1}}\n</tool_call>"
+    ],
+    "C": [
+      "<tool_call>\n{\"name\": \"find_books_by_author\", \"arguments\": {\"author_name\": \"John Carter\", \"book_title\": \"Pride and Prejudice\", \"genre\": \"documentary\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"recommend_checkout_improvements\", \"arguments\": {\"abandonment_rate\": 51.77}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"find_books_by_author\", \"arguments\": {\"author_name\": \"Nina Rossi\", \"book_title\": \"Pride and Prejudice\", \"language_level\": \"elementary\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"analyze_team_velocity\", \"arguments\": {\"project_name\": \"Beacon\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"respond_to_incident\", \"arguments\": {\"incident_id\": \"INC-1001\", \"severity\": \"high\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"measure_voicemail_volume\", \"arguments\": {\"start_date\": \"2026-06-10\", \"message_count\": 1}}\n</tool_call>"
+    ]
+  }
+}

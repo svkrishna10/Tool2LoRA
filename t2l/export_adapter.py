@@ -17,6 +17,7 @@ from pathlib import Path
 import torch
 
 from .common import load_manifest, manifest_elements, manifest_hash
+from .hypernet import module_path
 
 
 def generate_lora_state(hn, enc, manifest, device="cpu"):
@@ -27,7 +28,7 @@ def generate_lora_state(hn, enc, manifest, device="cpu"):
         W = hn(emb, kinds, pad)
     sd = {}
     for (layer, mod), (A, B) in W.items():
-        pre = f"base_model.model.model.layers.{layer}.self_attn.{mod}"
+        pre = f"base_model.model.model.layers.{layer}.{module_path(mod)}"
         sd[f"{pre}.lora_A.weight"] = A[0].float().cpu().contiguous()
         sd[f"{pre}.lora_B.weight"] = B[0].float().cpu().contiguous()
     return sd, time.time() - t0
@@ -52,13 +53,13 @@ def save_peft_adapter(sd, out_dir, manifest, model_name, rank, alpha, gen_second
     return meta
 
 
-def verify(adapter_dir, model_name, hn, enc, manifest, prompt_text):
+def verify(adapter_dir, model_name, hn, enc, manifest, prompt_text, alpha=16):
     """Check that PEFT loading of the exported adapter reproduces the hook-injected logits."""
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     from .runtime import load_base, app_weights
-    from .hypernet import HyperNet
+    from .hypernet import HyperNet, hn_targets
     tok = AutoTokenizer.from_pretrained(model_name)
     x = tok(prompt_text, return_tensors="pt")
     base = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float32)
@@ -66,7 +67,7 @@ def verify(adapter_dir, model_name, hn, enc, manifest, prompt_text):
     with torch.no_grad():
         l_peft = peft(**x).logits
     del peft, base
-    B = load_base(model_name, device="cpu", rank=hn.rank)
+    B = load_base(model_name, device="cpu", rank=hn.rank, alpha=alpha, targets=hn_targets(hn))
     W = app_weights(hn, enc, manifest, "cpu")
     with torch.no_grad(), B["ctx"].use(HyperNet.expand(W, torch.zeros(1, dtype=torch.long))):
         l_hook = B["model"](**x).logits
@@ -99,7 +100,7 @@ def main():
         meta = save_peft_adapter(sd, d, m, model_name, rank, alpha, secs)
         print(json.dumps(meta))
         if args.verify:
-            print(json.dumps(verify(d, model_name, hn, enc, m, "Hello, find me something to eat.")))
+            print(json.dumps(verify(d, model_name, hn, enc, m, "Hello, find me something to eat.", alpha)))
 
 
 if __name__ == "__main__":
