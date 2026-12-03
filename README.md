@@ -38,3 +38,10 @@ python -m venv .venv && .venv\Scripts\pip install torch --index-url https://down
 .venv\Scripts\pip install "transformers>=4.51" peft sentence-transformers safetensors jsonschema accelerate
 .venv\Scripts\python -m t2l.train --out runs/smoke --steps 3 --apps_per_batch 2 --q_per_app 2 --eval_every 3 --eval_n 4
 ```
+
+## On-device runtime and demo
+
+See [EDGE.md](EDGE.md). In short: `edge/` turns a manifest into a GGUF LoRA + GBNF grammar on the CPU and
+serves requests through `llama-server`; `python -m demo.server` starts the phone demo (CityRide, a training
+app, pre-installed; SnackRun, never seen, installable live). Results: [report/final_report.md](report/final_report.md)
+(`python report/final_report.py`).

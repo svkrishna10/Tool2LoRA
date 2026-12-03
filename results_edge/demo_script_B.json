@@ -1,0 +1,1017 @@
+{
+  "summary": {
+    "mode": "B",
+    "adapter": true,
+    "n": 21,
+    "pass_grammar": 15,
+    "pass_no_grammar": 14
+  },
+  "rows": [
+    {
+      "app_id": "cityride",
+      "request": "How much would a ride from Back Bay to Logan Airport cost?",
+      "expected": {
+        "name": "estimate_ride_fare",
+        "arguments": {
+          "origin": "Back Bay",
+          "destination": "Logan Airport"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "estimate_ride_fare",
+          "arguments": {
+            "origin": "Back Bay",
+            "destination": "Logan Airport"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 1373.0,
+          "gen_ms": 907.4,
+          "gen_tokens": 29,
+          "gen_tok_per_s": 30.9,
+          "wall_ms": 2299.5
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "estimate_ride_fare",
+          "arguments": {
+            "origin": "Back Bay",
+            "destination": "Logan Airport"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 24.6,
+          "gen_ms": 743.5,
+          "gen_tokens": 31,
+          "gen_tok_per_s": 40.4,
+          "wall_ms": 767.2
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Estimate the fare for an XL ride from Cambridge to Logan Airport.",
+      "expected": {
+        "name": "estimate_ride_fare",
+        "arguments": {
+          "origin": "Cambridge",
+          "destination": "Logan Airport",
+          "ride_type": "xl"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "estimate_ride_fare",
+          "arguments": {
+            "origin": "Cambridge",
+            "destination": "Logan Airport",
+            "ride_type": "xl"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 162.9,
+          "gen_ms": 991.3,
+          "gen_tokens": 36,
+          "gen_tok_per_s": 35.3,
+          "wall_ms": 1165.2
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "estimate_ride_fare",
+          "arguments": {
+            "origin": "Cambridge",
+            "destination": "Logan Airport",
+            "ride_type": "XL"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 30.2,
+          "gen_ms": 919.9,
+          "gen_tokens": 38,
+          "gen_tok_per_s": 40.2,
+          "wall_ms": 950.6
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Compare ride options from Cambridge to Logan Airport by price.",
+      "expected": {
+        "name": "compare_ride_options",
+        "arguments": {
+          "origin": "Cambridge",
+          "destination": "Logan Airport",
+          "comparison_basis": "price"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "compare_ride_options",
+          "arguments": {
+            "origin": "Cambridge",
+            "destination": "Logan Airport",
+            "comparison_basis": "price"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 162.4,
+          "gen_ms": 808.1,
+          "gen_tokens": 35,
+          "gen_tok_per_s": 42.1,
+          "wall_ms": 978.0
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "compare_ride_options",
+          "arguments": {
+            "origin": "Cambridge",
+            "destination": "Logan Airport",
+            "comparison_basis": "price"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 23.1,
+          "gen_ms": 937.2,
+          "gen_tokens": 37,
+          "gen_tok_per_s": 38.4,
+          "wall_ms": 978.9
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Are there any drivers near North Station?",
+      "expected": {
+        "name": "find_nearby_drivers",
+        "arguments": {
+          "pickup_location": "North Station"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "find_nearby_drivers",
+          "arguments": {
+            "pickup_location": "North Station"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 234.9,
+          "gen_ms": 550.6,
+          "gen_tokens": 22,
+          "gen_tok_per_s": 38.1,
+          "wall_ms": 788.4
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "find_nearby_drivers",
+          "arguments": {
+            "pickup_location": "North Station"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 25.5,
+          "gen_ms": 586.4,
+          "gen_tokens": 24,
+          "gen_tok_per_s": 39.2,
+          "wall_ms": 618.6
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Is there surge pricing at Fenway Park right now?",
+      "expected": {
+        "name": "detect_surge_pricing",
+        "arguments": {
+          "pickup_location": "Fenway Park"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "detect_surge_pricing",
+          "arguments": {
+            "pickup_location": "Fenway Park"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 301.3,
+          "gen_ms": 627.5,
+          "gen_tokens": 24,
+          "gen_tok_per_s": 36.7,
+          "wall_ms": 930.3
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "detect_surge_pricing",
+          "arguments": {
+            "pickup_location": "Fenway Park"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 22.4,
+          "gen_ms": 633.7,
+          "gen_tokens": 26,
+          "gen_tok_per_s": 39.5,
+          "wall_ms": 651.8
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Schedule an XL pickup at 12 Main Street to Logan Airport on December 5 at 06:00.",
+      "expected": {
+        "name": "schedule_ride_pickup",
+        "arguments": {
+          "pickup_location": "12 Main Street",
+          "destination": "Logan Airport",
+          "start_time": "2026-12-05T06:00:00",
+          "ride_type": "xl"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "schedule_ride_pickup",
+          "arguments": {
+            "pickup_location": "12 Main Street",
+            "destination": "Logan Airport",
+            "start_time": "2026-12-05T06:00:00",
+            "ride_type": "xl"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 218.4,
+          "gen_ms": 1839.3,
+          "gen_tokens": 64,
+          "gen_tok_per_s": 34.3,
+          "wall_ms": 2074.3
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "schedule_ride_pickup",
+          "arguments": {
+            "pickup_location": "12 Main Street",
+            "destination": "Logan Airport",
+            "start_time": "2026-12-05T06:00:00",
+            "ride_type": "XL"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 25.7,
+          "gen_ms": 1587.9,
+          "gen_tokens": 66,
+          "gen_tok_per_s": 40.9,
+          "wall_ms": 1606.6
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Book a luxury ride from Harvard Square to Providence on December 12 at 18:30.",
+      "expected": {
+        "name": "schedule_ride_pickup",
+        "arguments": {
+          "pickup_location": "Harvard Square",
+          "destination": "Providence",
+          "start_time": "2026-12-12T18:30:00",
+          "ride_type": "luxury"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "rate_ride_experience",
+          "arguments": {
+            "driver_name": "Harvard Square",
+            "ride_distance_km": 100,
+            "ride_rating": 5
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 223.9,
+          "gen_ms": 1050.1,
+          "gen_tokens": 39,
+          "gen_tok_per_s": 36.2,
+          "wall_ms": 1282.5
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "book_ride_experience",
+          "arguments": {
+            "driver_name": "Harvard Square",
+            "destination": "Providence",
+            "start_time": "2026-12-12T18:30:00",
+            "ride_type": "luxury"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 24.5,
+          "gen_ms": 1669.8,
+          "gen_tokens": 64,
+          "gen_tok_per_s": 37.7,
+          "wall_ms": 1704.5
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Where is my driver Maria Lopez? She's picking me up at South Station.",
+      "expected": {
+        "name": "track_ride_arrival",
+        "arguments": {
+          "driver_name": "Maria Lopez",
+          "pickup_location": "South Station"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "retrieve_ride_receipt",
+          "arguments": {
+            "driver_name": "Maria Lopez",
+            "transaction_date": "2026-08-01",
+            "ride_distance_km": 15
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 167.5,
+          "gen_ms": 1188.4,
+          "gen_tokens": 46,
+          "gen_tok_per_s": 37.9,
+          "wall_ms": 1360.7
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "retrieve_ride_receipt",
+          "arguments": {
+            "driver_name": "Maria Lopez",
+            "pickup_location": "South Station"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 25.5,
+          "gen_ms": 703.0,
+          "gen_tokens": 31,
+          "gen_tok_per_s": 42.7,
+          "wall_ms": 733.7
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "Give my driver Maria Lopez five stars.",
+      "expected": {
+        "name": "rate_ride_experience",
+        "arguments": {
+          "driver_name": "Maria Lopez",
+          "ride_rating": 5
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "rate_ride_experience",
+          "arguments": {
+            "driver_name": "Maria Lopez",
+            "ride_rating": 5
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 147.2,
+          "gen_ms": 697.4,
+          "gen_tokens": 28,
+          "gen_tok_per_s": 38.7,
+          "wall_ms": 849.0
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "rate_ride_experience",
+          "arguments": {
+            "driver_name": "Maria Lopez",
+            "ride_rating": 5
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 22.7,
+          "gen_ms": 700.6,
+          "gen_tokens": 30,
+          "gen_tok_per_s": 41.4,
+          "wall_ms": 734.2
+        }
+      }
+    },
+    {
+      "app_id": "cityride",
+      "request": "I need the receipt for my ride with Maria Lopez on November 28, 2026.",
+      "expected": {
+        "name": "retrieve_ride_receipt",
+        "arguments": {
+          "driver_name": "Maria Lopez",
+          "transaction_date": "2026-11-28"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "retrieve_ride_receipt",
+          "arguments": {
+            "driver_name": "Maria Lopez",
+            "transaction_date": "2026-11-28"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 205.2,
+          "gen_ms": 916.2,
+          "gen_tokens": 37,
+          "gen_tok_per_s": 39.3,
+          "wall_ms": 1132.4
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "retrieve_ride_receipt",
+          "arguments": {
+            "driver_name": "Maria Lopez",
+            "transaction_date": "2026-11-28"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 25.9,
+          "gen_ms": 986.5,
+          "gen_tokens": 39,
+          "gen_tok_per_s": 38.5,
+          "wall_ms": 1017.3
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "I'm craving a veggie burrito, anything under $15?",
+      "expected": {
+        "name": "search_restaurants",
+        "arguments": {
+          "dish": "veggie burrito",
+          "max_price": 15
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "veggie burrito",
+            "max_price": 15
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 1143.7,
+          "gen_ms": 712.0,
+          "gen_tokens": 30,
+          "gen_tok_per_s": 40.7,
+          "wall_ms": 1857.0
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "veggie burrito",
+            "max_price": 15
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 23.5,
+          "gen_ms": 765.4,
+          "gen_tokens": 32,
+          "gen_tok_per_s": 40.5,
+          "wall_ms": 796.5
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Find me pad thai that can get here within 30 minutes.",
+      "expected": {
+        "name": "search_restaurants",
+        "arguments": {
+          "dish": "pad thai",
+          "max_delivery_minutes": 30
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "pad thai",
+            "max_delivery_minutes": 30
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 167.7,
+          "gen_ms": 717.0,
+          "gen_tokens": 28,
+          "gen_tok_per_s": 37.7,
+          "wall_ms": 885.3
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "pad thai",
+            "delivery_minutes": 30
+          }
+        },
+        "ok": false,
+        "extra_args": [
+          "delivery_minutes"
+        ],
+        "timings": {
+          "prompt_ms": 23.2,
+          "gen_ms": 723.7,
+          "gen_tokens": 29,
+          "gen_tok_per_s": 38.7,
+          "wall_ms": 749.4
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "I want sushi, Japanese food under $25.",
+      "expected": {
+        "name": "search_restaurants",
+        "arguments": {
+          "dish": "sushi",
+          "cuisine": "japanese",
+          "max_price": 25
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "sushi",
+            "cuisine": "japanese",
+            "max_price": 25
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 142.9,
+          "gen_ms": 952.4,
+          "gen_tokens": 35,
+          "gen_tok_per_s": 35.7,
+          "wall_ms": 1118.2
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "sushi",
+            "cuisine": "Japanese",
+            "max_price": 25
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 41.0,
+          "gen_ms": 928.8,
+          "gen_tokens": 36,
+          "gen_tok_per_s": 37.7,
+          "wall_ms": 965.9
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Show me the desserts at Casa Verde.",
+      "expected": {
+        "name": "view_menu",
+        "arguments": {
+          "restaurant_name": "Casa Verde",
+          "section": "desserts"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "view_menu",
+          "arguments": {
+            "restaurant_name": "Casa Verde",
+            "section": "desserts"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 139.8,
+          "gen_ms": 743.8,
+          "gen_tokens": 27,
+          "gen_tok_per_s": 35.0,
+          "wall_ms": 898.6
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "view_menu",
+          "arguments": {
+            "restaurant_name": "Casa Verde",
+            "section": "desserts"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 26.9,
+          "gen_ms": 695.7,
+          "gen_tokens": 29,
+          "gen_tok_per_s": 40.2,
+          "wall_ms": 725.5
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "What drinks does Bangkok Bites have?",
+      "expected": {
+        "name": "view_menu",
+        "arguments": {
+          "restaurant_name": "Bangkok Bites",
+          "section": "drinks"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "Bangkok Bites"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 199.8,
+          "gen_ms": 869.0,
+          "gen_tokens": 21,
+          "gen_tok_per_s": 23.0,
+          "wall_ms": 1074.9
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "search_restaurants",
+          "arguments": {
+            "dish": "Bangkok Bites"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 26.2,
+          "gen_ms": 596.3,
+          "gen_tokens": 23,
+          "gen_tok_per_s": 36.9,
+          "wall_ms": 636.5
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Add two churros from Casa Verde with extra cinnamon.",
+      "expected": {
+        "name": "add_to_cart",
+        "arguments": {
+          "restaurant_name": "Casa Verde",
+          "item_name": "churros",
+          "quantity": 2,
+          "special_instructions": "extra cinnamon"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "add_to_cart",
+          "arguments": {
+            "restaurant_name": "Casa Verde",
+            "item_name": "churros",
+            "special_instructions": "extra cinnamon"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 152.2,
+          "gen_ms": 1000.9,
+          "gen_tokens": 38,
+          "gen_tok_per_s": 37.0,
+          "wall_ms": 1180.1
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "add_to_cart",
+          "arguments": {
+            "restaurant_name": "Casa Verde",
+            "item_name": "churros",
+            "special_instructions": "extra cinnamon"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 29.5,
+          "gen_ms": 1009.9,
+          "gen_tokens": 40,
+          "gen_tok_per_s": 38.6,
+          "wall_ms": 1045.2
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Put 2 Bean Bowls from Casa Verde in my cart.",
+      "expected": {
+        "name": "add_to_cart",
+        "arguments": {
+          "restaurant_name": "Casa Verde",
+          "item_name": "Bean Bowl",
+          "quantity": 2
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "add_to_cart",
+          "arguments": {
+            "restaurant_name": "Casa Verde",
+            "quantity": 2,
+            "item_name": "Bean Bowls"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 158.6,
+          "gen_ms": 992.9,
+          "gen_tokens": 36,
+          "gen_tok_per_s": 35.2,
+          "wall_ms": 1156.6
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "add_to_cart",
+          "arguments": {
+            "restaurant_name": "Casa Verde",
+            "quantity": 2
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 26.6,
+          "gen_ms": 773.5,
+          "gen_tokens": 29,
+          "gen_tok_per_s": 36.2,
+          "wall_ms": 826.9
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Check out with priority delivery and a 15% tip.",
+      "expected": {
+        "name": "checkout_order",
+        "arguments": {
+          "delivery_option": "priority",
+          "tip_percent": 15
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "checkout_order",
+          "arguments": {
+            "tip_percent": 15,
+            "delivery_option": "priority"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 169.1,
+          "gen_ms": 655.4,
+          "gen_tokens": 26,
+          "gen_tok_per_s": 38.1,
+          "wall_ms": 829.9
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "checkout_order",
+          "arguments": {
+            "tip_percent": 15,
+            "delivery_option": "priority"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 24.6,
+          "gen_ms": 759.8,
+          "gen_tokens": 28,
+          "gen_tok_per_s": 35.5,
+          "wall_ms": 789.5
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Place the order for scheduled delivery at 19:30.",
+      "expected": {
+        "name": "checkout_order",
+        "arguments": {
+          "delivery_option": "scheduled",
+          "scheduled_time": "19:30"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "checkout_order",
+          "arguments": {
+            "scheduled_time": "19:30"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 195.3,
+          "gen_ms": 622.6,
+          "gen_tokens": 22,
+          "gen_tok_per_s": 33.7,
+          "wall_ms": 820.2
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "checkout_order",
+          "arguments": {
+            "scheduled_time": "19:30"
+          }
+        },
+        "ok": false,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 27.3,
+          "gen_ms": 669.4,
+          "gen_tokens": 24,
+          "gen_tok_per_s": 34.4,
+          "wall_ms": 702.7
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Where is my order SR-48213?",
+      "expected": {
+        "name": "track_order",
+        "arguments": {
+          "order_id": "SR-48213"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "track_order",
+          "arguments": {
+            "order_id": "SR-48213"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 174.3,
+          "gen_ms": 737.8,
+          "gen_tokens": 24,
+          "gen_tok_per_s": 31.2,
+          "wall_ms": 936.2
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "track_order",
+          "arguments": {
+            "order_id": "SR-48213"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 25.2,
+          "gen_ms": 713.5,
+          "gen_tokens": 26,
+          "gen_tok_per_s": 35.0,
+          "wall_ms": 743.4
+        }
+      }
+    },
+    {
+      "app_id": "snackrun",
+      "request": "Give order SR-48213 five stars, the food was hot.",
+      "expected": {
+        "name": "rate_order",
+        "arguments": {
+          "order_id": "SR-48213",
+          "stars": 5,
+          "comment": "the food was hot"
+        }
+      },
+      "grammar": {
+        "call": {
+          "name": "rate_order",
+          "arguments": {
+            "order_id": "SR-48213",
+            "stars": 5,
+            "comment": "the food was hot"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 209.8,
+          "gen_ms": 1136.3,
+          "gen_tokens": 39,
+          "gen_tok_per_s": 33.4,
+          "wall_ms": 1351.1
+        }
+      },
+      "no_grammar": {
+        "call": {
+          "name": "rate_order",
+          "arguments": {
+            "order_id": "SR-48213",
+            "stars": 5,
+            "comment": "the food was hot"
+          }
+        },
+        "ok": true,
+        "extra_args": [],
+        "timings": {
+          "prompt_ms": 31.0,
+          "gen_ms": 1135.0,
+          "gen_tokens": 41,
+          "gen_tok_per_s": 35.2,
+          "wall_ms": 1169.6
+        }
+      }
+    }
+  ]
+}

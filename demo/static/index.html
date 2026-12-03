@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool-to-LoRA Demo</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="statusbar"><span id="clock">9:41</span><span class="sb-right"><span class="offline-dot"></span>on-device</span></div>
+        <div id="view"></div>
+        <div id="assistant" class="assistant hidden">
+          <div id="bubble" class="bubble hidden"></div>
+          <div id="chips" class="chips"></div>
+          <form id="ask-form" class="ask-row" autocomplete="off">
+            <button type="button" id="home-btn" class="icon-btn" title="Home">&#8962;</button>
+            <input id="ask-input" placeholder="Ask the assistant…" />
+            <button type="submit" class="send-btn" title="Send">&#10148;</button>
+          </form>
+        </div>
+        <div id="overlay" class="overlay hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="hood">
+    <header class="hood-head">
+      <div>
+        <h1>Under the hood</h1>
+        <p class="sub">Qwen3-0.6B + app LoRA from the hypernetwork · llama.cpp on CPU</p>
+      </div>
+      <div class="hood-badges" id="badges"></div>
+    </header>
+
+    <section class="card controls">
+      <div class="ctl">
+        <span class="lbl">Prompt</span>
+        <div class="seg" id="mode-seg">
+          <button data-mode="C" class="on">C · no tool info</button>
+          <button data-mode="B">B · signatures</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lbl">Grammar from manifest</span>
+        <label class="switch"><input type="checkbox" id="grammar" checked><span></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Prompt size for this request</h2>
+      <div id="tokens" class="tokens empty">Ask something in an app.</div>
+    </section>
+
+    <section class="card">
+      <h2>Tool call produced</h2>
+      <pre id="call-json" class="json empty">—</pre>
+    </section>
+
+    <section class="card grid2">
+      <div><h2>Latency</h2><div id="latency" class="kv empty">—</div></div>
+      <div><h2>App adapter</h2><div id="adapter" class="kv empty">—</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Device</h2>
+      <div id="device" class="kv">—</div>
+    </section>
+
+    <section class="card">
+      <h2>Event log</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+  </aside>
+</div>
+<script src="/static/apps.js"></script>
+<script src="/static/main.js"></script>
+</body>
+</html>

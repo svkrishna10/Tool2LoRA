@@ -3,5 +3,115 @@
     "job": "hyper_BC",
     "call_id": "fc-01M85VMRMAAM0DVXBYXBYSWX90",
     "started": "2026-11-23 23:04:53"
+  },
+  {
+    "job": "E0",
+    "call_id": "fc-01M8G3K13S2CQW7KZ9SATAH30E",
+    "started": "2026-11-27 22:36:09"
+  },
+  {
+    "job": "E1",
+    "call_id": "fc-01M8G3K280M662MKAVNNBHYZ3A",
+    "started": "2026-11-27 22:36:11"
+  },
+  {
+    "job": "E3",
+    "call_id": "fc-01M8G3K393ZY8312R6AWFDX8X3",
+    "started": "2026-11-27 22:36:12"
+  },
+  {
+    "job": "E4a",
+    "call_id": "fc-01M8G3K4EB80WX8XTYG566EHS4",
+    "started": "2026-11-27 22:36:13"
+  },
+  {
+    "job": "E4b",
+    "call_id": "fc-01M8G3K5H5R8GEXM4NT4HWZNQB",
+    "started": "2026-11-27 22:36:14"
+  },
+  {
+    "job": "E6",
+    "call_id": "fc-01M8GETAWDV42SJ79E9FK9Y5AZ",
+    "started": "2026-11-28 01:52:23"
+  },
+  {
+    "job": "E7",
+    "call_id": "fc-01M8GETBY6SYQFRTAT0ZCF2HWD",
+    "started": "2026-11-28 01:52:24"
+  },
+  {
+    "job": "E12",
+    "call_id": "fc-01M8GETCZPNW56RQWP10EW7K82",
+    "started": "2026-11-28 01:52:25"
+  },
+  {
+    "job": "regrammar_p1",
+    "call_id": "fc-01M8WSFVB3BP0CG3FSEMTMV8Z1",
+    "started": "2026-12-02 20:49:46"
+  },
+  {
+    "job": "E6q",
+    "call_id": "fc-01M8WSFWV7011JQEV5MJ5BN8D4",
+    "started": "2026-12-02 20:49:48"
+  },
+  {
+    "job": "E6r8",
+    "call_id": "fc-01M8WSFY52HAPSS91H856B2FGG",
+    "started": "2026-12-02 20:49:49"
+  },
+  {
+    "job": "E0r4",
+    "call_id": "fc-01M8WSFZJKFJ37GZY5CKZ2N7TD",
+    "started": "2026-12-02 20:49:51"
+  },
+  {
+    "job": "E6_s1",
+    "call_id": "fc-01M8WSG0XPRNYCR3T7MB1YR5Z1",
+    "started": "2026-12-02 20:49:52"
+  },
+  {
+    "job": "E6_s2",
+    "call_id": "fc-01M8WSG2D0W1ZMNJZ18CQ5TFDC",
+    "started": "2026-12-02 20:49:54"
+  },
+  {
+    "job": "baselines_zeroshot",
+    "call_id": "fc-01M8WSG3TT2T4AQ80X83XJCS11",
+    "started": "2026-12-02 20:49:55"
+  },
+  {
+    "job": "baseline_sft_A",
+    "call_id": "fc-01M8WSG564HXNN0R8JATCD974A",
+    "started": "2026-12-02 20:49:56"
+  },
+  {
+    "job": "baseline_generic",
+    "call_id": "fc-01M8WSG6J17NC38B4W821Y2GG5",
+    "started": "2026-12-02 20:49:58"
+  },
+  {
+    "job": "modeB_E0_E6",
+    "call_id": "fc-01M8WSG7XW4G0WME8FWTJMS7C8",
+    "started": "2026-12-02 20:49:59"
+  },
+  {
+    "job": "regrammar2_a",
+    "call_id": "fc-01M8WWG0DTFN5G8JG989B0JRYQ",
+    "started": "2026-12-02 21:42:17"
+  },
+  {
+    "job": "regrammar2_b",
+    "call_id": "fc-01M8WWG1EE6VAT00CZ2ZV4XJ2Z",
+    "started": "2026-12-02 21:42:18"
+  },
+  {
+    "job": "regrammar2_base",
+    "call_id": "fc-01M8WWG2EWDZ67FFM7PQR3P5HM",
+    "started": "2026-12-02 21:42:19"
+  },
+  {
+    "job": "regrammar2_p3",
+    "call_id": "fc-01M8WYY5DPXYKCY516AT773K0T",
+    "started": "2026-12-02 22:24:58"
   }
 ]

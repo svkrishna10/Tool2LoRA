@@ -1,0 +1,70 @@
+{
+  "model": "qwen3-0.6b-q8_0.gguf",
+  "model_bytes": 804753344,
+  "threads": 4,
+  "n_requests": 20,
+  "install": {
+    "hypernet_ms_median": 263.0,
+    "write_ms_median": 26.5,
+    "adapter_bytes_median": 5742144.0,
+    "adapter_rank_range": [
+      20,
+      20
+    ],
+    "server_start_s_1_adapter": 0.73,
+    "server_start_s_20_adapters": 0.82,
+    "factory_load_s": 6.96
+  },
+  "systems": {
+    "A_base": {
+      "prompt_tokens": 1242.5,
+      "prompt_ms": 11325.3,
+      "gen_ms": 8300.9,
+      "gen_tokens": 160.0,
+      "gen_tok_per_s": 19.1,
+      "wall_ms": 19596.5,
+      "wall_ms_p90": 22642.4
+    },
+    "B_base": {
+      "prompt_tokens": 278.0,
+      "prompt_ms": 2298.9,
+      "gen_ms": 5931.4,
+      "gen_tokens": 160.0,
+      "gen_tok_per_s": 26.8,
+      "wall_ms": 8267.8,
+      "wall_ms_p90": 8766.2
+    },
+    "B_lora_g": {
+      "prompt_tokens": 280.0,
+      "prompt_ms": 1566.2,
+      "gen_ms": 823.9,
+      "gen_tokens": 32.0,
+      "gen_tok_per_s": 37.3,
+      "wall_ms": 2466.0,
+      "wall_ms_p90": 2926.1
+    },
+    "C_lora_g": {
+      "prompt_tokens": 65.5,
+      "prompt_ms": 325.4,
+      "gen_ms": 747.2,
+      "gen_tokens": 32.0,
+      "gen_tok_per_s": 41.9,
+      "wall_ms": 1083.6,
+      "wall_ms_p90": 1526.6
+    },
+    "C_lora": {
+      "prompt_tokens": 63.5,
+      "prompt_ms": 350.7,
+      "gen_ms": 706.1,
+      "gen_tokens": 34.0,
+      "gen_tok_per_s": 45.4,
+      "wall_ms": 1054.3,
+      "wall_ms_p90": 1430.4
+    }
+  },
+  "memory_mb": {
+    "llama_server_rss": 1053,
+    "python_rss_hypernet_minilm": 723,
+    "python_rss_before_install": 732
+  }
+}

@@ -96,7 +96,49 @@ EXPERIMENTS.update({
     "E12": {"train": PHASE2_BASE + ["--encoder", "qwen"] + SELECT},
 })
 
+# Phase 3 (confirm): E6 variants, a control that separates "per-tool slices" from "lower app rank", and
+# extra seeds of E6 so the headline number is a mean over 3 runs.
+E6_ARGS = ["--arch", "slices", "--rank", "4", "--alpha", "8", "--tool_rank", "2"]
+EXPERIMENTS.update({
+    "E6q": {"train": PHASE2_BASE + E6_ARGS + ["--targets", ATTN4] + SELECT},          # E6 on q,k,v,o
+    "E6r8": {"train": PHASE2_BASE + ["--arch", "slices", "--rank", "8", "--alpha", "16", "--tool_rank", "2"]
+             + SELECT},                                                                 # E6, app rank 8
+    "E0r4": {"train": PHASE2_BASE + ["--rank", "4", "--alpha", "8"] + SELECT},         # v1 at rank 4 (control)
+    "E6_s1": {"train": PHASE2_BASE + E6_ARGS + ["--seed", "1"] + SELECT},
+    "E6_s2": {"train": PHASE2_BASE + E6_ARGS + ["--seed", "2"] + SELECT},
+})
+
 JOBS.update({name: experiment_commands(name, spec) for name, spec in EXPERIMENTS.items()})
+
+# Baselines for the final comparison (all on test_800). Names: <system>_<mode>[_g].
+def _ev(mode, name, run=None, grammar=False):
+    return (["t2l.evaluate", "--subset", "test_800", "--mode", mode, "--name", name + ("_g" if grammar else "")]
+            + (["--run", run] if run else []) + (["--grammar"] if grammar else []))
+
+
+JOBS["baselines_zeroshot"] = [["t2l.evaluate", "--subset", "test_800", "--lexical", "--name", "lexical"]] + [
+    _ev(m, f"zeroshot_{m}", grammar=g) for m in ("A", "B", "C") for g in (False, True)]
+JOBS["baseline_sft_A"] = JOBS["sft_A"] + [_ev("A", "sftA_A", "runs/sft_A", g) for g in (False, True)]
+JOBS["baseline_generic"] = JOBS["generic_BC"] + [_ev(m, f"generic_{m}", "runs/generic_BC", g)
+                                                 for m in ("B", "C") for g in (False, True)]
+# Grammar v2 (any key order + trailing newline, t2l/gbnf.py): redo every grammar evaluation.
+_RUNS = {"E0": "runs/hyper_BC", **{e: f"runs/{e}" for e in ("E1", "E3", "E4a", "E4b", "E6", "E7", "E12", "E6q", "E6r8",
+                                                            "E0r4", "E6_s1", "E6_s2")}}
+
+
+def _regrammar(exps):
+    return [["t2l.evaluate", "--subset", s, "--mode", "C", "--run", _RUNS[e], "--name", f"{e}_C_{t}_g", "--grammar"]
+            for e in exps for s, t in (("val_320", "val"), ("test_800", "test"))]
+
+
+JOBS["regrammar2_a"] = _regrammar(["E0", "E1", "E3", "E4a"])
+JOBS["regrammar2_b"] = _regrammar(["E4b", "E6", "E7", "E12"])
+JOBS["regrammar2_base"] = [_ev(m, f"zeroshot_{m}", grammar=True) for m in ("A", "B", "C")] + [
+    _ev("A", "sftA_A", "runs/sft_A", True), _ev("B", "E0_B", "runs/hyper_BC", True), _ev("B", "E6_B", "runs/E6", True)]
+JOBS["regrammar2_p3"] = _regrammar(["E6q", "E6r8", "E0r4", "E6_s1", "E6_s2"]) + [
+    _ev(m, f"generic_{m}", "runs/generic_BC", True) for m in ("B", "C")]
+JOBS["modeB_E0_E6"] =[_ev("B", f"{e}_B", f"runs/{r}", g) for e, r in (("E0", "hyper_BC"), ("E6", "E6"))
+                       for g in (False, True)]
 JOBS["regrammar_p1"] = [  # grammar columns of Phase 1 again, after the date-time/maxLength grammar fix
     ["t2l.evaluate", "--subset", subset, "--mode", "C", "--run", EXPERIMENTS[e].get("run", f"runs/{e}"),
      "--name", f"{e}_C_{tag}_g", "--grammar"]

@@ -66,8 +66,13 @@ class GrammarCache:
     def get(self, manifest):
         key = (manifest["app_id"], tuple(t["name"] for t in manifest["tools"]))
         if key not in self.cache:
-            self.cache[key] = self.compiler.compile_json_schema(json.dumps(app_call_schema(manifest)),
-                                                                any_whitespace=False)
+            # One grammar text for both engines (XGrammar here, llama.cpp GBNF on the device). Versus plain
+            # JSON-schema compilation it (1) accepts the arguments in any order (schema order rejected 3.7% of
+            # gold calls) and (2) allows the trailing newline, so the model's natural closing token `"}}\n`
+            # is not forbidden (forbidding it made the model append extra optional arguments).
+            from .gbnf import schema_to_gbnf
+            g = self.xgr.Grammar.from_ebnf(schema_to_gbnf(app_call_schema(manifest)))
+            self.cache[key] = self.compiler.compile_grammar(g)
         return self.cache[key]
 
 

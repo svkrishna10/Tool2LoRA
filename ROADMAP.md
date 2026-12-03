@@ -8,6 +8,11 @@
 
 **Dropped** (decided 2026-11-27): renaming augmentation, longer training, alternative sentence encoders (bge/gte, Qwen3-Embedding), token-level sentence encoder, context distillation, generated training apps / scaling curve.
 
+**Status 2026-12-02:** Phases 0–3 done, baselines run, grammar v2 (any key order + trailing newline,
+`t2l/gbnf.py`), edge runtime + llama.cpp parity + CPU latency done, demo built (`EDGE.md`). Results:
+`report/final_report.md`. Open: paraphrase training for natural requests (mode C passes 9/21 natural demo
+sentences), moving to the Pi.
+
 ---
 
 ## Phase 0: Measurement infrastructure (code only)

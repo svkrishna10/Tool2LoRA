@@ -13,3 +13,5 @@ modal_run/outputs/
 runs/
 adapters/
 adapters_*/
+third_party/
+edge_assets/
