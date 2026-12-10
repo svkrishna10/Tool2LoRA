@@ -24,7 +24,7 @@ from pathlib import Path
 
 import torch
 
-from .common import DATA, gold_call, load_jsonl, load_manifests, manifest_elements, request_text
+from .common import DATA, data_file, gold_call, load_jsonl, load_manifests, manifest_elements, request_text
 from .hypernet import HyperNet, build_hypernet, make_encoder, save_hypernet
 from .runtime import DEFAULT_MODEL, autocast, collate, encode_example, evaluate, load_base
 
@@ -83,6 +83,8 @@ def main():
     ap.add_argument("--eval_every", type=int, default=250)
     ap.add_argument("--eval_n", type=int, default=160, help="validation records used for model selection")
     ap.add_argument("--val_subset", default="val_160", help="validation file in data/v3_2 used for selection")
+    ap.add_argument("--train_extra", default="",
+                    help="comma list of extra .jsonl files appended to train.jsonl (e.g. natural paraphrases)")
     ap.add_argument("--select_modes", default="", help="modes whose exact match picks best.pt (default: all trained)")
     ap.add_argument("--grad_ckpt", action="store_true", help="force gradient checkpointing")
     ap.add_argument("--no_grad_ckpt", action="store_true",
@@ -126,13 +128,15 @@ def main():
 
     manifests = load_manifests()
     train = load_jsonl(DATA / "train.jsonl")
+    for extra in filter(None, args.train_extra.split(",")):
+        train += load_jsonl(extra)
     by_app = collections.defaultdict(list)
     for r in train:
         by_app[r["app_id"]].append(r)
     apps = sorted(by_app)
     if args.train_apps:
         apps = sorted(random.Random(123).sample(apps, args.train_apps))
-    val = load_jsonl(DATA / f"{args.val_subset}.jsonl")[: args.eval_n]
+    val = load_jsonl(data_file(args.val_subset))[: args.eval_n]
     print(f"train apps: {len(apps)}  train records: {sum(len(by_app[a]) for a in apps)}", flush=True)
 
     opt = torch.optim.AdamW(hn.parameters(), lr=args.lr, weight_decay=0.01)

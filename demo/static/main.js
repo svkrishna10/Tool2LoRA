@@ -1,5 +1,5 @@
 /* Phone shell: home screen, app store install flow, assistant bar, and the "under the hood" panel. */
-const S = { apps: [], current: null, mode: "C", grammar: true, busy: false };
+const S = { apps: [], current: null, mode: "B", grammar: true, busy: false };
 const $ = (id) => document.getElementById(id);
 
 async function api(path, body) {

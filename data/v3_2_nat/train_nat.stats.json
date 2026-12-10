@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "subset": "train",
+  "records": 19131,
+  "samples_per_record": 5,
+  "kept": 32573,
+  "records_with_paraphrase": 17054,
+  "coverage": 0.8914,
+  "tool_phrase_rate": 0.0193,
+  "sample_check": {
+    "ok": 78069,
+    "missing": 16054,
+    "new_number": 1394,
+    "leak": 104,
+    "identical": 34
+  },
+  "gen_s": 1805.2
+}

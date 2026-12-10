@@ -31,8 +31,11 @@ def load_tokenizer(name="Qwen/Qwen3-0.6B"):
 
 class Engine:
     def __init__(self, checkpoint, model, port=8089, threads=4, adapter_dir=None, ctx=4096):
-        self.factory = AdapterFactory(checkpoint, out_dir=adapter_dir or ROOT / "edge_assets" / "adapters",
-                                      threads=threads)
+        # adapters are cached by manifest hash, so each checkpoint gets its own folder (E6 keeps the old one)
+        if adapter_dir is None:
+            name = Path(checkpoint).name if Path(checkpoint).suffix != ".pt" else Path(checkpoint).parent.name
+            adapter_dir = ROOT / "edge_assets" / "adapters" / ("" if name == "E6" else name)
+        self.factory = AdapterFactory(checkpoint, out_dir=adapter_dir, threads=threads)
         self.server = LlamaServer(model, port=port, threads=threads, ctx=ctx)
         self.tok = load_tokenizer()
         self.apps: dict[str, dict] = {}   # app_id -> {"manifest", "meta", "lora_id"}

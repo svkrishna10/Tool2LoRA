@@ -1,6 +1,6 @@
 """Build dataset v3.2 from v3.1: scripted clean-up + fixed evaluation subsets.
 
-Fixes (see PLAN.md §1):
+Fixes (see docs/PLAN.md §1):
   * U+FFFD replacement chars (corrupted em dashes) -> "—"
   * number-word percentages ("ten% brightness") -> digits
   * records whose end date precedes the start date are dropped

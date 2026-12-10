@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "app_id": "todoist",
+  "app_family_id": "todoist",
+  "app_version": "1.0.0",
+  "name": "Todoist",
+  "description": "Manage the user's Todoist tasks and projects.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to manage the user's Todoist tasks and projects.",
+  "tools": [
+    {
+      "tool_id": "create_task",
+      "name": "create_task",
+      "description": "Creates a new task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Task content."
+          },
+          "description": {
+            "type": "string",
+            "description": "A description for the task."
+          },
+          "due_string": {
+            "type": "string",
+            "description": "Human defined task due date, e.g. 'next Monday' or 'every month on the 1st'."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Specific date in YYYY-MM-DD format.",
+            "format": "date"
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Task priority from 1 (normal) to 4 (urgent).",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "labels": {
+            "type": "array",
+            "description": "The task's labels.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Task project ID."
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "get_active_tasks",
+      "name": "get_active_tasks",
+      "description": "Returns active tasks, optionally filtered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "Filter tasks by project ID."
+          },
+          "label": {
+            "type": "string",
+            "description": "Filter tasks by label name."
+          },
+          "filter": {
+            "type": "string",
+            "description": "Filter by any supported filter, e.g. 'today' or 'overdue'."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "update_task",
+      "name": "update_task",
+      "description": "Updates a task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "ID of the task."
+          },
+          "content": {
+            "type": "string",
+            "description": "Task content."
+          },
+          "due_string": {
+            "type": "string",
+            "description": "Human defined task due date."
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Task priority from 1 (normal) to 4 (urgent).",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "close_task",
+      "name": "close_task",
+      "description": "Closes (completes) a task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "ID of the task."
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "reopen_task",
+      "name": "reopen_task",
+      "description": "Reopens a completed task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "ID of the task."
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "delete_task",
+      "name": "delete_task",
+      "description": "Deletes a task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "ID of the task."
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "get_projects",
+      "name": "get_projects",
+      "description": "Returns all of the user's projects.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "create_project",
+      "name": "create_project",
+      "description": "Creates a new project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the project."
+          },
+          "color": {
+            "type": "string",
+            "description": "The color of the project icon.",
+            "enum": [
+              "berry_red",
+              "red",
+              "orange",
+              "yellow",
+              "olive_green",
+              "lime_green",
+              "green",
+              "mint_green",
+              "teal",
+              "sky_blue",
+              "light_blue",
+              "blue",
+              "grape",
+              "violet",
+              "lavender",
+              "magenta",
+              "salmon",
+              "charcoal",
+              "grey",
+              "taupe"
+            ]
+          },
+          "is_favorite": {
+            "type": "boolean",
+            "description": "Whether the project is a favorite."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

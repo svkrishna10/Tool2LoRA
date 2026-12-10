@@ -16,7 +16,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BIN = ROOT / "third_party" / "llama.cpp" / "build-noomp" / "bin"  # GGML_OPENMP=OFF: 2x faster with MinGW
+# Windows/MinGW: GGML_OPENMP=OFF build is 2x faster; Linux (Pi): the default gcc build (see docs/EDGE.md)
+DEFAULT_BIN = ROOT / "third_party" / "llama.cpp" / ("build-noomp" if platform.system() == "Windows" else "build") / "bin"
 
 
 def server_binary(bin_dir=None) -> Path:

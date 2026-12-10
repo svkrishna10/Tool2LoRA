@@ -5,11 +5,11 @@ Test set: `test_800` = 800 requests on **20 apps never seen in training**. Exact
 ## Key findings
 
 1. **No tool info in the prompt (mode C) works on unseen apps**: hypernetwork LoRA + grammar reaches 87–89% exact (E6: 88.0 ± 0.7 over 3 seeds) with ~63 prompt tokens, vs 96.6% for a fine-tuned model that reads ~1,260 tokens of full schemas (20× more prompt).
-2. **The manifest-conditioned adapter matters**: with the same grammar, one generic LoRA reaches 79.8% and the base model 50.5%. The hypernetwork adds +7–9 points (+11–15 on lexically hard requests).
+2. **The grammar does most of the work; the per-app adapter adds little**: with the same grammar v2, one generic LoRA reaches 85.5% and the base model 50.5%. The hypernetwork adds only ~+2 points (87.2, or 88.0 over 3 seeds; equal on lexically hard requests, 84.6 vs 84.6). Under the buggy grammar v1 the gap looked like +7 (79.8 for the generic LoRA).
 3. **Without the grammar, mode C fails on parameter names** (~45% of requests invent a name such as `theme` for `art_theme`). The grammar, built from the same manifest at 0 prompt tokens, removes that class.
 4. **Hypernetwork architecture barely matters on this benchmark**: all variants (v1, per-tool slices, cross-attention, bigger adapters, Qwen encoder) land within ~2 points; differences are close to seed noise.
-5. **Caveat: the benchmark's requests are templated** and mostly contain the tool's own words (a generic LoRA picks the right tool 95% of the time without seeing the manifest). On 21 natural demo sentences mode C passes 9/21, mode B 15/21 (section 6). Paraphrase training is the next step.
-6. **It runs on a CPU**: llama.cpp reproduces the PyTorch calls (99% identical with Q8), ~1 s per request on a laptop with Q4 vs ~20 s when the full schemas are in the prompt (11 s of that is just reading the prompt); an app installs in ~0.2 s (hypernetwork) + <1 s (llama-server reload); ~1.3 GB RAM for llama-server.
+5. **Caveat: the benchmark's requests are templated** and mostly contain the tool's own words (a generic LoRA picks the right tool 95% of the time without seeing the manifest). On a natural rewrite of the test set mode C + grammar drops to 44%. Training on natural paraphrases (section 7) lifts it to 62% and the demo sentences from 9/21 to 13/21, but then **a single generic LoRA does as well (60%, 15/21)**: the hypernetwork's advantage on the templated benchmark does not carry over to natural requests.
+6. **It runs on a Raspberry Pi 5**: mode B ~3.6 s and mode C ~1.7 s per request vs ~52 s with full schemas in the prompt (32 s just to read it); installing an app takes ~0.5 s of hypernetwork + ~2 s llama-server reload; ~2.2 GB RAM in total. On the laptop CPU: llama.cpp reproduces the PyTorch calls (99% identical with Q8), ~1 s per request on a laptop with Q4 vs ~20 s when the full schemas are in the prompt (11 s of that is just reading the prompt); an app installs in ~0.2 s (hypernetwork) + <1 s (llama-server reload); ~1.3 GB RAM for llama-server.
 
 ## 1. All systems (test_800)
 
@@ -75,23 +75,32 @@ v1 compiled the JSON schema directly: keys had to follow schema order (3.7% of g
 | zero-shot A | 28.6 | 50.2 | 58.0 → 35.1 |
 | zero-shot B | 32.4 | 48.2 | 53.8 → 36.9 |
 
-## 5. On-device path (llama.cpp, laptop CPU: Intel i5-1135G7, 4 threads, on battery)
+## 5. On-device path (llama.cpp on CPU, 4 threads)
 
-**Parity, E6 on qwen3-0.6b-q4_k_m.gguf** (100 test requests, 5 per test app):
+Laptop: Intel i5-1135G7, on battery. Raspberry Pi 5: 8 GB, Cortex-A76 @ 2.4 GHz, desk fan (max 70.8 °C, no throttling during the runs; `results_edge/pi/thermal.log`).
+
+**Parity on the laptop, E6 on qwen3-0.6b-q4_k_m.gguf** (100 test requests, 5 per test app):
 
 | decoding | llama.cpp exact | PyTorch exact (same requests) | same call as PyTorch | median latency |
 |---|---|---|---|---|
 | grammar | 89.0 | 88.0 | 93.0 | 875 ms |
 | no_grammar | 44.0 | 54.0 | 69.0 | 864 ms |
 
-**Parity, E6 on qwen3-0.6b-q8_0.gguf** (100 test requests, 5 per test app):
+**Parity on the laptop, E6 on qwen3-0.6b-q8_0.gguf** (100 test requests, 5 per test app):
 
 | decoding | llama.cpp exact | PyTorch exact (same requests) | same call as PyTorch | median latency |
 |---|---|---|---|---|
 | grammar | 89.0 | 88.0 | 99.0 | 1215 ms |
 | no_grammar | 54.0 | 54.0 | 96.0 | 1220 ms |
 
-**Latency, qwen3-0.6b-q4_k_m.gguf** (484 MB, 4 threads, cold prompts, median over 20 requests):
+**Parity on the Raspberry Pi 5, E6p on qwen3-0.6b-q4_k_m.gguf** (100 test requests, 5 per test app):
+
+| decoding | llama.cpp exact | PyTorch exact (same requests) | same call as PyTorch | median latency |
+|---|---|---|---|---|
+| grammar | 72.0 | 74.0 | 87.0 | 1941 ms |
+| no_grammar | 35.0 | 47.0 | 51.0 | 1728 ms |
+
+**Latency on the laptop, qwen3-0.6b-q4_k_m.gguf** (484 MB, 4 threads, cold prompts, median over 20 requests):
 
 | System | prompt tokens | prompt (ms) | generate (ms) | tok/s | total (ms) |
 |---|---|---|---|---|---|
@@ -105,7 +114,7 @@ v1 compiled the JSON schema directly: keys had to follow schema order (3.7% of g
 
 Install an app: hypernetwork 300 ms + GGUF write 36 ms (adapter 5.7 MB, rank 20–20); llama-server start 1.21 s with 1 adapter. Memory: llama-server 1309 MB, hypernetwork + MiniLM process 736 MB.
 
-**Latency, qwen3-0.6b-q8_0.gguf** (805 MB, 4 threads, cold prompts, median over 20 requests):
+**Latency on the laptop, qwen3-0.6b-q8_0.gguf** (805 MB, 4 threads, cold prompts, median over 20 requests):
 
 | System | prompt tokens | prompt (ms) | generate (ms) | tok/s | total (ms) |
 |---|---|---|---|---|---|
@@ -119,6 +128,20 @@ Install an app: hypernetwork 300 ms + GGUF write 36 ms (adapter 5.7 MB, rank 20�
 
 Install an app: hypernetwork 263 ms + GGUF write 26 ms (adapter 5.7 MB, rank 20–20); llama-server start 0.73 s with 1 adapter. Memory: llama-server 1053 MB, hypernetwork + MiniLM process 723 MB.
 
+**Latency on the Raspberry Pi 5, qwen3-0.6b-q4_k_m.gguf** (484 MB, 4 threads, cold prompts, median over 20 requests):
+
+| System | prompt tokens | prompt (ms) | generate (ms) | tok/s | total (ms) |
+|---|---|---|---|---|---|
+| A_base | 1242 | 32434 | 19256 | 8.3 | **51693** |
+| B_base | 278 | 6617 | 11241 | 14.1 | **17767** |
+| B_lora_g | 280 | 2065 | 1514 | 20.5 | **3649** |
+| C_lora_g | 66 | 476 | 1242 | 25.8 | **1688** |
+| C_lora | 64 | 444 | 1247 | 26.7 | **1694** |
+
+*A_base, B_base: the base model usually does not stop after the call and runs to the 160-token limit, so its generate time is an upper bound; its prompt time alone is the fair comparison.*
+
+Install an app: hypernetwork 388 ms + GGUF write 80 ms (adapter 5.7 MB, rank 20–20); llama-server start 1.94 s with 1 adapter. Memory: llama-server 1467 MB, hypernetwork + MiniLM process 782 MB.
+
 ## 6. Natural demo sentences (CityRide = training app, SnackRun = never seen)
 
 21 hand-written, natural requests (`demo/script.jsonl`), run through llama.cpp. Pass = right tool and every expected argument right.
@@ -127,8 +150,33 @@ Install an app: hypernetwork 263 ms + GGUF write 26 ms (adapter 5.7 MB, rank 20�
 |---|---|---|
 | ours E6, C | 9/21 | 2/21 |
 | ours E6, B | 15/21 | 14/21 |
+| ours E6p (+paraphrases), C | 13/21 | 5/21 |
+| ours E6p (+paraphrases), B | 17/21 | 15/21 |
+| generic LoRA (+paraphrases), C | 15/21 | 6/21 |
+| ours E6p, B — on the Raspberry Pi (Q4) | 17/21 | 15/21 |
+| ours E6p, C — on the Raspberry Pi (Q4) | 12/21 | 5/21 |
 | zero-shot A | 3/21 | 1/21 |
 | zero-shot B | 4/21 | 0/21 |
 
 The gap to the test set comes from phrasing: training requests are templated ("Schedule a ride pickup picking up at X to Y starting at ..."), demo requests are not.
+
+## 7. Natural phrasing (paraphrase training)
+
+`test_800_nat`: each test request rewritten the way a person would say it by Qwen3-8B (`modal_run/paraphrase_app.py`, `t2l/paraphrase.py`); a rewrite is kept only if every argument value can still be read from it and no new numbers appear, so the gold call stays valid. 698 of 800 requests kept; only 2.6% still contain the tool name. Training rewrites come from a different model (Qwen2.5-7B): 32,573 rewrites of 17,054 training requests. `+para` runs train on the original requests plus these rewrites and select on original + natural validation requests (1 seed each).
+
+| System | test_800 exact +G | **test_800_nat exact +G** | nat tool acc +G | nat exact, no grammar |
+|---|---|---|---|---|
+| zero-shot A | 50.2 | **39.4** | 97.9 | — |
+| zero-shot B | 48.2 | **38.8** | 97.1 | — |
+| SFT A | 96.6 | **79.1** | 95.8 | — |
+| ours v1, B | 98.1 | **73.2** | 95.6 | — |
+| ours E6, B | 96.1 | **65.9** | 92.4 | — |
+| ours E6p, B | 91.1 | **86.8** | 97.7 | — |
+| generic LoRA (+para), B | 89.0 | **85.8** | 97.6 | — |
+| generic LoRA, C | 85.5 | **46.7** | 73.6 | — |
+| ours E6, C | 87.2 | **44.0** | 73.5 | 4.9 |
+| generic LoRA (+para), C | 80.8 | **60.0** | 76.2 | 11.9 |
+| ours E6p, C | 81.0 | **62.0** | 77.5 | 12.8 |
+
+Paraphrase training fixes most of the phrasing gap in mode B (66 → 87) and part of it in mode C (44 → 62), at a cost of ~6 points on the templated test set. With the same data, a single generic LoRA matches the hypernetwork in mode C (60 vs 62, within seed noise): on natural requests the remaining errors are mostly wrong tools (tool accuracy ~77%), and the grammar, which lists the app's tool names, carries most of the per-app information.
 

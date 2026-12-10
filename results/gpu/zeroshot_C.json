@@ -1,0 +1,106 @@
+{
+  "overall": {
+    "n": 800,
+    "parse_rate": 0.00125,
+    "tool_acc": 0.0,
+    "exact_match": 0.0,
+    "arg_precision": 0.0,
+    "arg_recall": 0.0,
+    "arg_f1": 0.0,
+    "schema_valid": 0.0,
+    "hallucinated_keys_per_call": 0.0
+  },
+  "lexical_hard": {
+    "n": 52,
+    "parse_rate": 0.0,
+    "tool_acc": 0.0,
+    "exact_match": 0.0,
+    "arg_precision": 0.0,
+    "arg_recall": 0.0,
+    "arg_f1": 0.0,
+    "schema_valid": 0.0,
+    "hallucinated_keys_per_call": 0.0
+  },
+  "by_type": {
+    "optional_enum_default": {
+      "n": 136,
+      "parse_rate": 0.0,
+      "tool_acc": 0.0,
+      "exact_match": 0.0,
+      "arg_precision": 0.0,
+      "arg_recall": 0.0,
+      "arg_f1": 0.0,
+      "schema_valid": 0.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "direct": {
+      "n": 205,
+      "parse_rate": 0.0,
+      "tool_acc": 0.0,
+      "exact_match": 0.0,
+      "arg_precision": 0.0,
+      "arg_recall": 0.0,
+      "arg_f1": 0.0,
+      "schema_valid": 0.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "argument_coverage": {
+      "n": 153,
+      "parse_rate": 0.006535947712418301,
+      "tool_acc": 0.0,
+      "exact_match": 0.0,
+      "arg_precision": 0.0,
+      "arg_recall": 0.0,
+      "arg_f1": 0.0,
+      "schema_valid": 0.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "paraphrase": {
+      "n": 203,
+      "parse_rate": 0.0,
+      "tool_acc": 0.0,
+      "exact_match": 0.0,
+      "arg_precision": 0.0,
+      "arg_recall": 0.0,
+      "arg_f1": 0.0,
+      "schema_valid": 0.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "tool_disambiguation": {
+      "n": 103,
+      "parse_rate": 0.0,
+      "tool_acc": 0.0,
+      "exact_match": 0.0,
+      "arg_precision": 0.0,
+      "arg_recall": 0.0,
+      "arg_f1": 0.0,
+      "schema_valid": 0.0,
+      "hallucinated_keys_per_call": 0.0
+    }
+  },
+  "mean_prompt_tokens": 63.42,
+  "error_buckets": {
+    "n": 800,
+    "n_wrong": 800,
+    "primary": {
+      "parse_fail": 799,
+      "invented_tool": 1
+    },
+    "primary_pct_of_all": {
+      "parse_fail": 99.9,
+      "invented_tool": 0.1
+    },
+    "any_label": {
+      "parse_fail": 799,
+      "invented_tool": 1
+    },
+    "wrong_value_kinds": {}
+  },
+  "mode": "C",
+  "run": null,
+  "model": "Qwen/Qwen3-0.6B",
+  "subset": "test_800",
+  "grammar": false,
+  "n_records": 800,
+  "wall_s": 258.3
+}

@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6534.47it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/thanya/t2l/t2l/hypernet.py:174: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+[PASS] cityride  How much would a ride from Back Bay to Logan Airport cost?
+        -> {"name": "estimate_ride_fare", "arguments": {"origin": "Back Bay", "destination": "Logan Airport"}}  (no grammar: ok)
+[PASS] cityride  Estimate the fare for an XL ride from Cambridge to Logan Airport.
+        -> {"name": "estimate_ride_fare", "arguments": {"origin": "Cambridge", "destination": "Logan Airport", "ride_type": "xl"}}  (no grammar: ok)
+[PASS] cityride  Compare ride options from Cambridge to Logan Airport by price.
+        -> {"name": "compare_ride_options", "arguments": {"origin": "Cambridge", "destination": "Logan Airport", "comparison_basis": "price"}}  (no grammar: ok)
+[PASS] cityride  Are there any drivers near North Station?
+        -> {"name": "find_nearby_drivers", "arguments": {"pickup_location": "North Station"}}  (no grammar: ok)
+[PASS] cityride  Is there surge pricing at Fenway Park right now?
+        -> {"name": "detect_surge_pricing", "arguments": {"pickup_location": "Fenway Park"}}  (no grammar: ok)
+[FAIL] cityride  Schedule an XL pickup at 12 Main Street to Logan Airport on December 5 at 06:00.
+        -> {"name": "schedule_ride_pickup", "arguments": {"pickup_location": "Main Street", "destination": "Logan Airport", "start_time": "2026-12-05T06:00:00", "ride_type": "xl"}}  (no grammar: x)
+[PASS] cityride  Book a luxury ride from Harvard Square to Providence on December 12 at 18:30.
+        -> {"name": "schedule_ride_pickup", "arguments": {"pickup_location": "Harvard Square", "destination": "Providence", "start_time": "2026-12-12T18:30:00", "ride_type": "luxury"}}  (no grammar: ok)
+[PASS] cityride  Where is my driver Maria Lopez? She's picking me up at South Station.
+        -> {"name": "track_ride_arrival", "arguments": {"driver_name": "Maria Lopez", "pickup_location": "South Station"}}  (no grammar: ok)
+[PASS] cityride  Give my driver Maria Lopez five stars.
+        -> {"name": "rate_ride_experience", "arguments": {"driver_name": "Maria Lopez", "ride_rating": 5}}  (no grammar: ok)
+[PASS] cityride  I need the receipt for my ride with Maria Lopez on November 28, 2026.
+        -> {"name": "retrieve_ride_receipt", "arguments": {"driver_name": "Maria Lopez", "transaction_date": "2026-11-28"}}  (no grammar: ok)
+[PASS] snackrun  I'm craving a veggie burrito, anything under $15?
+        -> {"name": "search_restaurants", "arguments": {"dish": "veggie burrito", "max_price": 15}}  (no grammar: ok)
+[PASS] snackrun  Find me pad thai that can get here within 30 minutes.
+        -> {"name": "search_restaurants", "arguments": {"dish": "pad thai", "max_delivery_minutes": 30}}  (no grammar: ok)
+[PASS] snackrun  I want sushi, Japanese food under $25.
+        -> {"name": "search_restaurants", "arguments": {"dish": "sushi", "cuisine": "japanese", "max_price": 25}}  (no grammar: ok)
+[PASS] snackrun  Show me the desserts at Casa Verde.
+        -> {"name": "view_menu", "arguments": {"restaurant_name": "Casa Verde", "section": "desserts"}}  (no grammar: ok)
+[FAIL] snackrun  What drinks does Bangkok Bites have?
+        -> {"name": "view_menu", "arguments": {"restaurant_name": "Bangkok Bites"}}  (no grammar: x)
+[FAIL] snackrun  Add two churros from Casa Verde with extra cinnamon.
+        -> {"name": "add_to_cart", "arguments": {"restaurant_name": "Casa Verde", "item_name": "Churro", "quantity": 2, "special_instructions": "cinnamon"}}  (no grammar: x)
+[FAIL] snackrun  Put 2 Bean Bowls from Casa Verde in my cart.
+        -> {"name": "add_to_cart", "arguments": {"restaurant_name": "Casa Verde", "item_name": "Bean Bowls", "quantity": 2}}  (no grammar: x)
+[PASS] snackrun  Check out with priority delivery and a 15% tip.
+        -> {"name": "checkout_order", "arguments": {"tip_percent": 15, "delivery_option": "priority"}}  (no grammar: x)
+[PASS] snackrun  Place the order for scheduled delivery at 19:30.
+        -> {"name": "checkout_order", "arguments": {"delivery_option": "scheduled", "scheduled_time": "19:30"}}  (no grammar: x)
+[PASS] snackrun  Where is my order SR-48213?
+        -> {"name": "track_order", "arguments": {"order_id": "SR-48213"}}  (no grammar: ok)
+[PASS] snackrun  Give order SR-48213 five stars, the food was hot.
+        -> {"name": "rate_order", "arguments": {"order_id": "SR-48213", "stars": 5, "comment": "the food was hot"}}  (no grammar: ok)
+{"mode": "B", "adapter": true, "n": 21, "pass_grammar": 17, "pass_no_grammar": 15}

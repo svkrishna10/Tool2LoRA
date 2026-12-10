@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0",
+  "app_id": "gcalendar",
+  "app_family_id": "gcalendar",
+  "app_version": "1.0.0",
+  "name": "Google Calendar",
+  "description": "Manage the user's Google Calendar events and availability.",
+  "domain": "productivity",
+  "instructions": "Use the available tools to manage the user's Google Calendar events and availability.",
+  "tools": [
+    {
+      "tool_id": "list_events",
+      "name": "list_events",
+      "description": "Returns events on the specified calendar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar identifier. Use 'primary' for the user's main calendar."
+          },
+          "time_min": {
+            "type": "string",
+            "description": "Lower bound (inclusive) for an event's end time.",
+            "format": "date-time"
+          },
+          "time_max": {
+            "type": "string",
+            "description": "Upper bound (exclusive) for an event's start time.",
+            "format": "date-time"
+          },
+          "q": {
+            "type": "string",
+            "description": "Free text search terms to find events."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of events.",
+            "minimum": 1,
+            "maximum": 250
+          }
+        },
+        "required": [
+          "calendar_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "create_event",
+      "name": "create_event",
+      "description": "Creates an event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar identifier. Use 'primary' for the user's main calendar."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Title of the event."
+          },
+          "start": {
+            "type": "string",
+            "description": "Start time.",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "description": "End time.",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location of the event."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the event."
+          },
+          "attendees": {
+            "type": "array",
+            "description": "The attendees of the event.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "description": "The attendee's email address."
+                }
+              },
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "calendar_id",
+          "summary",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "quick_add",
+      "name": "quick_add",
+      "description": "Creates an event based on a simple text string, which may contain relative dates such as 'tomorrow at 5pm'.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar identifier. Use 'primary' for the user's main calendar."
+          },
+          "text": {
+            "type": "string",
+            "description": "The text describing the event."
+          }
+        },
+        "required": [
+          "calendar_id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "update_event",
+      "name": "update_event",
+      "description": "Updates an event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar identifier. Use 'primary' for the user's main calendar."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "Event identifier."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Title of the event."
+          },
+          "start": {
+            "type": "string",
+            "description": "Start time.",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "description": "End time.",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location of the event."
+          }
+        },
+        "required": [
+          "calendar_id",
+          "event_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "delete_event",
+      "name": "delete_event",
+      "description": "Deletes an event.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar identifier. Use 'primary' for the user's main calendar."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "Event identifier."
+          }
+        },
+        "required": [
+          "calendar_id",
+          "event_id"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "write"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "query_freebusy",
+      "name": "query_freebusy",
+      "description": "Returns free/busy information for a set of calendars.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "time_min": {
+            "type": "string",
+            "description": "Start of the interval.",
+            "format": "date-time"
+          },
+          "time_max": {
+            "type": "string",
+            "description": "End of the interval.",
+            "format": "date-time"
+          },
+          "calendar_ids": {
+            "type": "array",
+            "description": "Calendars to query.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "time_min",
+          "time_max"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "list_calendars",
+      "name": "list_calendars",
+      "description": "Returns the calendars on the user's calendar list.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

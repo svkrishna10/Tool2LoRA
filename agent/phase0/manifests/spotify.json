@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "app_id": "spotify",
+  "app_family_id": "spotify",
+  "app_version": "1.0.0",
+  "name": "Spotify",
+  "description": "Control Spotify playback and search the Spotify catalog.",
+  "domain": "media",
+  "instructions": "Use the available tools to control Spotify playback and search the Spotify catalog.",
+  "tools": [
+    {
+      "tool_id": "search",
+      "name": "search",
+      "description": "Get Spotify catalog information about albums, artists, playlists or tracks that match a keyword string.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search query."
+          },
+          "type": {
+            "type": "array",
+            "description": "Item types to search across.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "album",
+                "artist",
+                "playlist",
+                "track",
+                "show",
+                "episode",
+                "audiobook"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results.",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "q",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "start_playback",
+      "name": "start_playback",
+      "description": "Start a new context or resume current playback on the user's active device.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "context_uri": {
+            "type": "string",
+            "description": "Spotify URI of the context to play."
+          },
+          "uris": {
+            "type": "array",
+            "description": "Spotify track URIs to play.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "pause_playback",
+      "name": "pause_playback",
+      "description": "Pause playback on the user's account.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "skip_to_next",
+      "name": "skip_to_next",
+      "description": "Skips to next track in the user's queue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "skip_to_previous",
+      "name": "skip_to_previous",
+      "description": "Skips to previous track in the user's queue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_playback_volume",
+      "name": "set_playback_volume",
+      "description": "Set the volume for the user's current playback device.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "volume_percent": {
+            "type": "integer",
+            "description": "The volume to set.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [
+          "volume_percent"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "toggle_playback_shuffle",
+      "name": "toggle_playback_shuffle",
+      "description": "Toggle shuffle on or off for user's playback.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "boolean",
+            "description": "true: shuffle user's playback; false: do not shuffle."
+          },
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "set_repeat_mode",
+      "name": "set_repeat_mode",
+      "description": "Set the repeat mode for the user's playback.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "track will repeat the current track, context the current context, off turns repeat off.",
+            "enum": [
+              "track",
+              "context",
+              "off"
+            ]
+          },
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "add_item_to_playback_queue",
+      "name": "add_item_to_playback_queue",
+      "description": "Add an item to the end of the user's current playback queue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "The URI of the item to add to the queue."
+          },
+          "device_id": {
+            "type": "string",
+            "description": "The id of the device this command is targeting."
+          }
+        },
+        "required": [
+          "uri"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "get_currently_playing_track",
+      "name": "get_currently_playing_track",
+      "description": "Get the object currently being played on the user's Spotify account.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "An ISO 3166-1 alpha-2 country code."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

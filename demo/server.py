@@ -37,7 +37,7 @@ SEEN_IN_TRAINING = {"cityride"}
 class Ask(BaseModel):
     app_id: str
     text: str
-    mode: str = "C"
+    mode: str = "B"
     grammar: bool = True
 
 
@@ -131,7 +131,7 @@ def create_app(args) -> FastAPI:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default=str(ROOT / "modal_run" / "outputs" / "runs" / "E6"))
+    ap.add_argument("--run", default=str(ROOT / "modal_run" / "outputs" / "runs" / "E6p"))  # E6 + paraphrase training
     ap.add_argument("--model", default=str(ROOT / "edge_assets" / "qwen3-0.6b-q8_0.gguf"))
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--host", default="0.0.0.0")

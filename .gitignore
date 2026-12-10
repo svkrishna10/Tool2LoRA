@@ -15,3 +15,15 @@ adapters/
 adapters_*/
 third_party/
 edge_assets/
+# presentation media and local files
+*.mp4
+*.pptx
+# paraphrased training set (23 MB); regenerate with modal_run/paraphrase_app.py
+data/v3_2_nat/train_nat.jsonl
+# LaTeX build output
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz

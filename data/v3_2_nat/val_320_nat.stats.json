@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "subset": "val_320",
+  "records": 320,
+  "samples_per_record": 5,
+  "kept": 311,
+  "records_with_paraphrase": 311,
+  "coverage": 0.9719,
+  "tool_phrase_rate": 0.0386,
+  "sample_check": {
+    "ok": 1492,
+    "missing": 95,
+    "new_number": 10,
+    "identical": 3
+  },
+  "gen_s": 37.6
+}

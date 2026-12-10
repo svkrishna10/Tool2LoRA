@@ -13,6 +13,11 @@ CURRENT_YEAR_LINE = "The current year is 2026."
 
 
 # ----------------------------------------------------------------------------- IO
+def data_file(name: str) -> Path:
+    """A dataset name in data/v3_2 ("test_800") or a path to a .jsonl file ("para/test_800_nat.jsonl")."""
+    return Path(name) if name.endswith(".jsonl") else DATA / f"{name}.jsonl"
+
+
 def load_jsonl(path) -> list[dict]:
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]

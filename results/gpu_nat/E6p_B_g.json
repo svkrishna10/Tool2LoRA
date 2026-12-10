@@ -1,0 +1,111 @@
+{
+  "overall": {
+    "n": 800,
+    "parse_rate": 1.0,
+    "tool_acc": 1.0,
+    "exact_match": 0.91125,
+    "arg_precision": 0.9547101449275363,
+    "arg_recall": 0.9558645707376058,
+    "arg_f1": 0.9552870090634441,
+    "schema_valid": 0.9975,
+    "hallucinated_keys_per_call": 0.0
+  },
+  "lexical_hard": {
+    "n": 52,
+    "parse_rate": 1.0,
+    "tool_acc": 1.0,
+    "exact_match": 0.9230769230769231,
+    "arg_precision": 0.9523809523809523,
+    "arg_recall": 0.9523809523809523,
+    "arg_f1": 0.9523809523809523,
+    "schema_valid": 1.0,
+    "hallucinated_keys_per_call": 0.0
+  },
+  "by_type": {
+    "optional_enum_default": {
+      "n": 136,
+      "parse_rate": 1.0,
+      "tool_acc": 1.0,
+      "exact_match": 0.9117647058823529,
+      "arg_precision": 0.9575163398692811,
+      "arg_recall": 0.9575163398692811,
+      "arg_f1": 0.9575163398692811,
+      "schema_valid": 0.9852941176470589,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "direct": {
+      "n": 205,
+      "parse_rate": 1.0,
+      "tool_acc": 1.0,
+      "exact_match": 0.8926829268292683,
+      "arg_precision": 0.9253731343283582,
+      "arg_recall": 0.9337349397590361,
+      "arg_f1": 0.9295352323838081,
+      "schema_valid": 1.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "argument_coverage": {
+      "n": 153,
+      "parse_rate": 1.0,
+      "tool_acc": 1.0,
+      "exact_match": 0.8888888888888888,
+      "arg_precision": 0.9617117117117117,
+      "arg_recall": 0.9573991031390134,
+      "arg_f1": 0.9595505617977529,
+      "schema_valid": 1.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "paraphrase": {
+      "n": 203,
+      "parse_rate": 1.0,
+      "tool_acc": 1.0,
+      "exact_match": 0.9211822660098522,
+      "arg_precision": 0.9587628865979382,
+      "arg_recall": 0.9612403100775194,
+      "arg_f1": 0.96,
+      "schema_valid": 1.0,
+      "hallucinated_keys_per_call": 0.0
+    },
+    "tool_disambiguation": {
+      "n": 103,
+      "parse_rate": 1.0,
+      "tool_acc": 1.0,
+      "exact_match": 0.9611650485436893,
+      "arg_precision": 0.9781420765027322,
+      "arg_recall": 0.9781420765027322,
+      "arg_f1": 0.9781420765027322,
+      "schema_valid": 1.0,
+      "hallucinated_keys_per_call": 0.0
+    }
+  },
+  "mean_prompt_tokens": 281.22,
+  "error_buckets": {
+    "n": 800,
+    "n_wrong": 71,
+    "primary": {
+      "wrong_value": 59,
+      "missing_optional": 8,
+      "extra_optional": 4
+    },
+    "primary_pct_of_all": {
+      "wrong_value": 7.4,
+      "missing_optional": 1.0,
+      "extra_optional": 0.5
+    },
+    "any_label": {
+      "wrong_value": 59,
+      "missing_optional": 9,
+      "extra_optional": 11
+    },
+    "wrong_value_kinds": {
+      "string": 64
+    }
+  },
+  "mode": "B",
+  "run": "runs/E6p",
+  "model": "Qwen/Qwen3-0.6B",
+  "subset": "test_800",
+  "grammar": true,
+  "n_records": 800,
+  "wall_s": 624.5
+}

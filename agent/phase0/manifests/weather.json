@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "app_id": "weather",
+  "app_family_id": "weather",
+  "app_version": "1.0.0",
+  "name": "Weather",
+  "description": "Look up current weather, forecasts and air quality for any place (Open-Meteo).",
+  "domain": "weather",
+  "instructions": "Use the available tools to look up current weather, forecasts and air quality for any place (Open-Meteo).",
+  "tools": [
+    {
+      "tool_id": "get_current_weather",
+      "name": "get_current_weather",
+      "description": "Current temperature, precipitation and wind for a place.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Place name, e.g. a city."
+          },
+          "temperature_unit": {
+            "type": "string",
+            "description": "Temperature unit.",
+            "enum": [
+              "celsius",
+              "fahrenheit"
+            ]
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "get_daily_forecast",
+      "name": "get_daily_forecast",
+      "description": "Daily forecast for a place: temperature range, precipitation and wind.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Place name, e.g. a city."
+          },
+          "forecast_days": {
+            "type": "integer",
+            "description": "Number of days to forecast.",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "temperature_unit": {
+            "type": "string",
+            "description": "Temperature unit.",
+            "enum": [
+              "celsius",
+              "fahrenheit"
+            ]
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "get_hourly_forecast",
+      "name": "get_hourly_forecast",
+      "description": "Hour-by-hour forecast for a place.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Place name, e.g. a city."
+          },
+          "forecast_hours": {
+            "type": "integer",
+            "description": "Number of hours to forecast.",
+            "minimum": 1,
+            "maximum": 48
+          },
+          "temperature_unit": {
+            "type": "string",
+            "description": "Temperature unit.",
+            "enum": [
+              "celsius",
+              "fahrenheit"
+            ]
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "get_air_quality",
+      "name": "get_air_quality",
+      "description": "Current air quality index and pollen for a place.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Place name, e.g. a city."
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

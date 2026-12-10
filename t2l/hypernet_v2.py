@@ -1,4 +1,4 @@
-"""Phase-2 hypernetwork variants (ROADMAP.md). All produce a *standard* LoRA, so the Pi path is unchanged.
+"""Phase-2 hypernetwork variants (docs/ROADMAP.md). All produce a *standard* LoRA, so the Pi path is unchanged.
 
 E6  SliceHyperNet       ΔW = B_app A_app (rank r) + Σ_tools B_t A_t (rank r_tool each).
                         Capacity grows with the number of tools; nothing is averaged into one vector.

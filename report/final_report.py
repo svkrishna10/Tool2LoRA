@@ -12,8 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "report"
-RES = ROOT / "modal_run" / "outputs" / "results"
-RES_V1 = ROOT / "modal_run" / "outputs" / "results_grammar_v1"
+RES = ROOT / "results" / "gpu"  # metric files copied from the Modal volume (modal_run/outputs/results)
+RES_V1 = ROOT / "modal_run" / "outputs" / "results_grammar_v1"  # local only; section 4 is skipped without it
+RES_NAT = ROOT / "results" / "gpu_nat"
 EDGE = ROOT / "results_edge"
 BUCKETS = ["parse_fail", "invented_tool", "wrong_tool", "unknown_param", "missing_required", "wrong_value",
            "missing_optional", "extra_optional"]
@@ -75,16 +76,22 @@ def main():
           "1. **No tool info in the prompt (mode C) works on unseen apps**: hypernetwork LoRA + grammar reaches "
           "87–89% exact (E6: 88.0 ± 0.7 over 3 seeds) with ~63 prompt tokens, vs 96.6% for a fine-tuned model "
           "that reads ~1,260 tokens of full schemas (20× more prompt).",
-          "2. **The manifest-conditioned adapter matters**: with the same grammar, one generic LoRA reaches 79.8% and "
-          "the base model 50.5%. The hypernetwork adds +7–9 points (+11–15 on lexically hard requests).",
+          "2. **The grammar does most of the work; the per-app adapter adds little**: with the same grammar v2, one "
+          "generic LoRA reaches 85.5% and the base model 50.5%. The hypernetwork adds only ~+2 points (87.2, or "
+          "88.0 over 3 seeds; equal on lexically hard requests, 84.6 vs 84.6). Under the buggy grammar v1 the gap "
+          "looked like +7 (79.8 for the generic LoRA).",
           "3. **Without the grammar, mode C fails on parameter names** (~45% of requests invent a name such as "
           "`theme` for `art_theme`). The grammar, built from the same manifest at 0 prompt tokens, removes that class.",
           "4. **Hypernetwork architecture barely matters on this benchmark**: all variants (v1, per-tool slices, "
           "cross-attention, bigger adapters, Qwen encoder) land within ~2 points; differences are close to seed noise.",
           "5. **Caveat: the benchmark's requests are templated** and mostly contain the tool's own words (a generic LoRA "
-          "picks the right tool 95% of the time without seeing the manifest). On 21 natural demo sentences mode C "
-          "passes 9/21, mode B 15/21 (section 6). Paraphrase training is the next step.",
-          "6. **It runs on a CPU**: llama.cpp reproduces the PyTorch calls (99% identical with Q8), ~1 s per request "
+          "picks the right tool 95% of the time without seeing the manifest). On a natural rewrite of the test set "
+          "mode C + grammar drops to 44%. Training on natural paraphrases (section 7) lifts it to 62% and the "
+          "demo sentences from 9/21 to 13/21, but then **a single generic LoRA does as well (60%, 15/21)**: the "
+          "hypernetwork's advantage on the templated benchmark does not carry over to natural requests.",
+          "6. **It runs on a Raspberry Pi 5**: mode B ~3.6 s and mode C ~1.7 s per request vs ~52 s with full "
+          "schemas in the prompt (32 s just to read it); installing an app takes ~0.5 s of hypernetwork + ~2 s "
+          "llama-server reload; ~2.2 GB RAM in total. On the laptop CPU: llama.cpp reproduces the PyTorch calls (99% identical with Q8), ~1 s per request "
           "on a laptop with Q4 vs ~20 s when the full schemas are in the prompt (11 s of that is just reading the prompt); an app installs in ~0.2 s "
           "(hypernetwork) + <1 s (llama-server reload); ~1.3 GB RAM for llama-server.", ""]
 
@@ -153,20 +160,22 @@ def main():
     L.append("")
 
     # 5. edge
-    L += ["## 5. On-device path (llama.cpp, laptop CPU: Intel i5-1135G7, 4 threads, on battery)", ""]
-    for f in sorted(EDGE.glob("parity_*.json")):
+    L += ["## 5. On-device path (llama.cpp on CPU, 4 threads)", "",
+          "Laptop: Intel i5-1135G7, on battery. Raspberry Pi 5: 8 GB, Cortex-A76 @ 2.4 GHz, desk fan "
+          "(max 70.8 °C, no throttling during the runs; `results_edge/pi/thermal.log`).", ""]
+    for f, dev in [(f, "laptop") for f in sorted(EDGE.glob("parity_*.json"))] +                   [(f, "Raspberry Pi 5") for f in sorted((EDGE / "pi").glob("parity_*.json"))]:
         d = json.loads(f.read_text())
-        L += [f"**Parity, {d['exp']} on {d['model']}** ({d['n']} test requests, 5 per test app):", "",
+        L += [f"**Parity on the {dev}, {d['exp']} on {d['model']}** ({d['n']} test requests, 5 per test app):", "",
               "| decoding | llama.cpp exact | PyTorch exact (same requests) | same call as PyTorch | median latency |",
               "|---|---|---|---|---|"]
         for k, v in d["modes"].items():
             L.append(f"| {k} | {pct(v['edge_exact'])} | {pct(v['pytorch_exact_same_records'])} | "
                      f"{pct(v['agreement_with_pytorch'])} | {v['latency_ms']['wall_ms']['median']:.0f} ms |")
         L.append("")
-    for f in sorted(EDGE.glob("bench_*.json")):
+    for f, dev in [(f, "laptop") for f in sorted(EDGE.glob("bench_*.json"))] +                   [(f, "Raspberry Pi 5") for f in sorted((EDGE / "pi").glob("bench_*.json"))]:
         d = json.loads(f.read_text())
         ins = d["install"]
-        L += [f"**Latency, {d['model']}** ({d['model_bytes'] / 1e6:.0f} MB, {d['threads']} threads, cold prompts, "
+        L += [f"**Latency on the {dev}, {d['model']}** ({d['model_bytes'] / 1e6:.0f} MB, {d['threads']} threads, cold prompts, "
               f"median over {d['n_requests']} requests):", "",
               "| System | prompt tokens | prompt (ms) | generate (ms) | tok/s | total (ms) |", "|---|---|---|---|---|---|"]
         for k, v in d["systems"].items():
@@ -187,6 +196,11 @@ def main():
     # 6. demo script
     rows = []
     for f, label in [("demo_script_C.json", "ours E6, C"), ("demo_script_B.json", "ours E6, B"),
+                     ("demo_script_C_E6p.json", "ours E6p (+paraphrases), C"),
+                     ("demo_script_B_E6p.json", "ours E6p (+paraphrases), B"),
+                     ("demo_script_C_generic_p.json", "generic LoRA (+paraphrases), C"),
+                     ("pi/demo_script_B_E6p.json", "ours E6p, B — on the Raspberry Pi (Q4)"),
+                     ("pi/demo_script_C_E6p.json", "ours E6p, C — on the Raspberry Pi (Q4)"),
                      ("demo_script_A_base.json", "zero-shot A"), ("demo_script_B_base.json", "zero-shot B")]:
         p = EDGE / f
         if p.exists():
@@ -199,6 +213,37 @@ def main():
               *rows, "",
               "The gap to the test set comes from phrasing: training requests are templated "
               "(\"Schedule a ride pickup picking up at X to Y starting at ...\"), demo requests are not.", ""]
+
+    # 7. natural phrasing
+    nat = [("zero-shot A", None, "zeroshot_A_nat"), ("zero-shot B", None, "zeroshot_B_nat"),
+           ("SFT A", "sftA_A_g", "sftA_A_nat"), ("ours v1, B", "E0_B_g", "E0_B_nat"), ("ours E6, B", "E6_B_g", "E6_B_nat"),
+           ("ours E6p, B", "E6p_B_g", "E6p_B_nat"), ("generic LoRA (+para), B", "generic_p_B_g", "generic_p_B_nat"),
+           ("generic LoRA, C", "generic_C_g", "generic_C_nat"), ("ours E6, C", "E6_C_test_g", "E6_C_nat"),
+           ("generic LoRA (+para), C", "generic_p_C_g", "generic_p_C_nat"), ("ours E6p, C", "E6p_C_g", "E6p_C_nat")]
+    if load("E6p_C_nat_g", RES_NAT):
+        stats = {k: json.loads((ROOT / "data" / "v3_2_nat" / f"{k}.stats.json").read_text())
+                 for k in ("train_nat", "test_800_nat")}
+        L += ["## 7. Natural phrasing (paraphrase training)", "",
+              f"`test_800_nat`: each test request rewritten the way a person would say it by Qwen3-8B "
+              f"(`modal_run/paraphrase_app.py`, `t2l/paraphrase.py`); a rewrite is kept only if every argument value "
+              f"can still be read from it and no new numbers appear, so the gold call stays valid. "
+              f"{stats['test_800_nat']['kept']} of 800 requests kept; only "
+              f"{pct(stats['test_800_nat']['tool_phrase_rate'])}% still contain the tool name. Training rewrites come "
+              f"from a different model (Qwen2.5-7B): {stats['train_nat']['kept']:,} rewrites of "
+              f"{stats['train_nat']['records_with_paraphrase']:,} training requests. `+para` runs train on the "
+              f"original requests plus these rewrites and select on original + natural validation requests "
+              f"(1 seed each).", "",
+              "| System | test_800 exact +G | **test_800_nat exact +G** | nat tool acc +G | nat exact, no grammar |",
+              "|---|---|---|---|---|"]
+        for label, orig, n in nat:
+            rg, r0 = load(n + "_g", RES_NAT), load(n, RES_NAT)
+            o = load(orig) or load(orig, RES_NAT) if orig else load(n.replace("_nat", "") + "_g")
+            L.append(f"| {label} | {pct(m(o))} | **{pct(m(rg))}** | {pct(m(rg, 'tool_acc'))} | {pct(m(r0))} |")
+        L += ["", "Paraphrase training fixes most of the phrasing gap in mode B (66 → 87) and part of it in mode C "
+                  "(44 → 62), at a cost of ~6 points on the templated test set. With the same data, a single generic "
+                  "LoRA matches the hypernetwork in mode C (60 vs 62, within seed noise): on natural requests the "
+                  "remaining errors are mostly wrong tools (tool accuracy ~77%), and the grammar, which lists the "
+                  "app's tool names, carries most of the per-app information.", ""]
 
     (HERE / "final_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))

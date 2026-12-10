@@ -1,0 +1,13 @@
+{
+  "overall": {
+    "n": 698,
+    "parse_rate": 1.0,
+    "tool_acc": 0.8753581661891118,
+    "exact_match": 0.0,
+    "arg_precision": 0.0,
+    "arg_recall": 0.0,
+    "arg_f1": 0.0,
+    "schema_valid": 0.0,
+    "hallucinated_keys_per_call": 0.0
+  }
+}

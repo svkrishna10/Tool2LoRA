@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-INCLUDE = ["t2l", "data/v3_2", "sample_apps", "notebooks", "PLAN.md"]
+INCLUDE = ["t2l", "data/v3_2", "sample_apps", "notebooks", "docs/PLAN.md"]
 
 with zipfile.ZipFile(ROOT / "colab_bundle.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for inc in INCLUDE:

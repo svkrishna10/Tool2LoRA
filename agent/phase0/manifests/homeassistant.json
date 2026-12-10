@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0",
+  "app_id": "homeassistant",
+  "app_family_id": "homeassistant",
+  "app_version": "1.0.0",
+  "name": "Home Assistant",
+  "description": "Control the devices in the home: lights, climate, covers, locks, media, fans and lists.",
+  "domain": "smart_home",
+  "instructions": "Use the available tools to control the devices in the home: lights, climate, covers, locks, media, fans and lists.",
+  "tools": [
+    {
+      "tool_id": "HassTurnOn",
+      "name": "HassTurnOn",
+      "description": "Turns on/opens/presses a device or entity. For locks, this performs a 'lock' action. Use for requests like 'turn on', 'activate', 'enable', or 'lock'.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "domain": {
+            "type": "array",
+            "description": "Device domains to target.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "light",
+                "switch",
+                "fan",
+                "cover",
+                "climate",
+                "lock",
+                "media_player",
+                "vacuum",
+                "scene",
+                "script"
+              ]
+            }
+          },
+          "device_class": {
+            "type": "array",
+            "description": "Device classes to target.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassTurnOff",
+      "name": "HassTurnOff",
+      "description": "Turns off/closes a device or entity. For locks, this performs an 'unlock' action. Use for requests like 'turn off', 'deactivate', 'disable', or 'unlock'.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "domain": {
+            "type": "array",
+            "description": "Device domains to target.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "light",
+                "switch",
+                "fan",
+                "cover",
+                "climate",
+                "lock",
+                "media_player",
+                "vacuum",
+                "scene",
+                "script"
+              ]
+            }
+          },
+          "device_class": {
+            "type": "array",
+            "description": "Device classes to target.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassLightSet",
+      "name": "HassLightSet",
+      "description": "Sets the brightness percentage or color of a light.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "brightness": {
+            "type": "integer",
+            "description": "Brightness percentage.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "color": {
+            "type": "string",
+            "description": "Color name."
+          },
+          "temperature": {
+            "type": "integer",
+            "description": "Color temperature in Kelvin.",
+            "minimum": 1500,
+            "maximum": 7000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassClimateSetTemperature",
+      "name": "HassClimateSetTemperature",
+      "description": "Sets the target temperature of a climate device or entity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "temperature": {
+            "type": "number",
+            "description": "Target temperature."
+          }
+        },
+        "required": [
+          "temperature"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassSetPosition",
+      "name": "HassSetPosition",
+      "description": "Sets the position of a device or entity, such as a cover, blind or garage door.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "position": {
+            "type": "integer",
+            "description": "Position percentage, 0 is closed and 100 is open.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "position"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassFanSetSpeed",
+      "name": "HassFanSetSpeed",
+      "description": "Sets a fan's speed by percentage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "percentage": {
+            "type": "integer",
+            "description": "Fan speed percentage.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "percentage"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassMediaPause",
+      "name": "HassMediaPause",
+      "description": "Pauses a media player.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassMediaUnpause",
+      "name": "HassMediaUnpause",
+      "description": "Resumes a media player.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassMediaNext",
+      "name": "HassMediaNext",
+      "description": "Skips a media player to the next item.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassSetVolume",
+      "name": "HassSetVolume",
+      "description": "Sets the volume percentage of a media player.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          },
+          "volume_level": {
+            "type": "integer",
+            "description": "Volume percentage.",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "volume_level"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassListAddItem",
+      "name": "HassListAddItem",
+      "description": "Add item to a todo list.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "The item to add."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the list."
+          }
+        },
+        "required": [
+          "item",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "HassVacuumStart",
+      "name": "HassVacuumStart",
+      "description": "Starts a vacuum.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a device or entity."
+          },
+          "area": {
+            "type": "string",
+            "description": "Name of an area."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Name of a floor."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "control"
+        ],
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "tool_id": "GetLiveContext",
+      "name": "GetLiveContext",
+      "description": "Provides real-time information about the CURRENT state, value, or mode of devices, sensors, entities, or areas. Use this tool for questions about the current state of the home.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "execution": {
+        "risk_level": "low",
+        "requires_confirmation": false,
+        "permission_scopes": [
+          "read"
+        ],
+        "timeout_seconds": 20
+      }
+    }
+  ]
+}

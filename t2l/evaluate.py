@@ -15,7 +15,7 @@ import json
 import time
 from pathlib import Path
 
-from .common import DATA, ROOT, aggregate, gold_call, lexical_pick, load_jsonl, load_manifests, request_text, save_jsonl
+from .common import DATA, ROOT, data_file, aggregate, gold_call, lexical_pick, load_jsonl, load_manifests, request_text, save_jsonl
 
 RESULTS = ROOT / "results"
 
@@ -45,7 +45,7 @@ def table():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--subset", default="test_800", help="file in data/v3_2 without .jsonl")
+    ap.add_argument("--subset", default="test_800", help="file in data/v3_2 without .jsonl, or a .jsonl path")
     ap.add_argument("--mode", choices=["A", "B", "C"])
     ap.add_argument("--run", help="training run dir (uses best.pt) or a .pt path; omit for the plain base model")
     ap.add_argument("--model", default=None, help="base model; defaults to the one the run was trained on")
@@ -61,7 +61,7 @@ def main():
         return table()
     RESULTS.mkdir(exist_ok=True)
     manifests = load_manifests()
-    recs = load_jsonl(DATA / f"{args.subset}.jsonl")
+    recs = load_jsonl(data_file(args.subset))
     if args.limit:
         recs = recs[: args.limit]
 

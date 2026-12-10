@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "subset": "test_800",
+  "records": 800,
+  "samples_per_record": 5,
+  "kept": 698,
+  "records_with_paraphrase": 698,
+  "coverage": 0.8725,
+  "tool_phrase_rate": 0.0258,
+  "sample_check": {
+    "ok": 3348,
+    "missing": 636,
+    "new_number": 10,
+    "identical": 6
+  },
+  "gen_s": 93.6
+}

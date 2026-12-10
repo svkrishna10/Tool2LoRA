@@ -10,8 +10,11 @@
 
 **Status 2026-12-02:** Phases 0–3 done, baselines run, grammar v2 (any key order + trailing newline,
 `t2l/gbnf.py`), edge runtime + llama.cpp parity + CPU latency done, demo built (`EDGE.md`). Results:
-`report/final_report.md`. Open: paraphrase training for natural requests (mode C passes 9/21 natural demo
-sentences), moving to the Pi.
+`report/final_report.md`.
+
+**Status 2026-12-03:** paraphrase training done (`t2l/paraphrase.py`, `modal_run/paraphrase_app.py`, data in
+`data/v3_2_nat/`). Natural test set: mode C + grammar 44 → 62 (E6p), mode B 66 → 87; demo sentences C 9 → 13/21,
+B 15 → 17/21. A generic LoRA trained on the same data matches E6p in mode C (60, 15/21). Open: moving to the Pi.
 
 ---
 

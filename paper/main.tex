@@ -1,0 +1,309 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\newcommand{\modeA}{\textsc{A}}
+\newcommand{\modeB}{\textsc{B}}
+\newcommand{\modeC}{\textsc{C}}
+
+\begin{document}
+
+\title{Tool-to-LoRA: Moving Tool Descriptions from the Prompt into Generated Adapters for On-Device Tool Calling}
+
+\author{\IEEEauthorblockN{[Author names]}
+\IEEEauthorblockA{Manning College of Information and Computer Sciences\\
+University of Massachusetts Amherst\\
+Amherst, MA, USA}}
+
+\maketitle
+
+\begin{abstract}
+Small language models can call an application's tools only if they are told what the tools are, and the usual way to tell them is to place every tool's JSON schema in the prompt. On an edge device this prompt dominates the cost: for a typical eight-tool app it is about 1,250 tokens, and a Raspberry Pi~5 needs 32 seconds just to read it. We study how much of the tool description has to remain in the prompt when the knowledge is instead supplied through weights. A hypernetwork reads an app's manifest once, at install time, and generates a LoRA adapter for Qwen3-0.6B, with a dedicated low-rank slice per tool. We compare three prompt modes: full schemas (\modeA), one-line signatures (\modeB), and no tool information at all (\modeC). On 20 apps never seen in training, mode \modeB{} with a generated adapter reaches 96.1\% exact match with 4.5$\times$ fewer prompt tokens than a fine-tuned full-schema model (96.6\%), and mode \modeC{} reaches 88.0\% $\pm$ 0.7 with 20$\times$ fewer. On naturally phrased requests, mode \modeB{} is the most accurate system we tested (86.8\% vs.\ 79.1\% for the full-schema model). Deployed with llama.cpp on a Raspberry Pi~5, a request takes 3.6\,s in mode \modeB{} and 1.7\,s in mode \modeC{}, against 51.7\,s with full schemas, and a new app is installed in under 2.5\,s.
+\end{abstract}
+
+\begin{IEEEkeywords}
+tool calling, hypernetworks, LoRA, on-device inference, prompt compression
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+
+Language models that call tools turn requests such as ``how much is a ride to the airport?'' into structured calls like \texttt{estimate\_ride\_fare(origin, destination)} that an application can execute~\cite{schick2023toolformer,patil2024gorilla,qin2024toolllm}. The model learns which tools exist from their descriptions, which are normally serialized as JSON schemas into every prompt. For cloud models this is a minor cost. On an edge device it is the main one. Prompt processing on a CPU scales with prompt length, and a single app's schemas are many times longer than the user's request. In our measurements on a Raspberry Pi~5, reading the schemas of one eight-tool app takes 32\,s, far too long for an interactive assistant.
+
+The tool descriptions do not change between requests, yet they are re-read on every one. We ask whether this fixed knowledge can be moved out of the prompt and into the model's weights, without retraining the model for every new app. Our approach, \emph{Tool-to-LoRA}, uses a hypernetwork~\cite{ha2017hypernetworks} that turns an app manifest into a LoRA adapter~\cite{hu2022lora} for a 0.6B-parameter model. The adapter is generated once when the app is installed, and is then selected for each of that app's requests.
+
+The central variable of our study is how much tool information stays in the prompt. We define three prompt modes, shown in Table~\ref{tab:modes}: \textbf{\modeA{}} keeps the full JSON schemas, \textbf{\modeB{}} keeps a one-line signature per tool, and \textbf{\modeC{}} keeps only the app's name. We train the hypernetwork for modes \modeB{} and \modeC{} jointly and evaluate on apps never seen in training.
+
+Our contributions are:
+\begin{itemize}
+\item A systematic comparison of the three prompt modes on unseen apps. Generated adapters let mode \modeB{} match a fine-tuned full-schema model with 4.5$\times$ fewer prompt tokens, and let mode \modeC{} reach 88\% exact match with 20$\times$ fewer.
+\item A hypernetwork with \emph{per-tool LoRA slices}, whose rank grows with the number of tools (rank $=4+2T$) and which deploys as a standard LoRA file.
+\item An end-to-end deployment on a Raspberry Pi~5 with llama.cpp~\cite{gerganov2023llamacpp}. A request takes 1.7--3.6\,s, against 51.7\,s with full schemas; installing an app takes under 2.5\,s; the whole system uses 2.2\,GB of memory.
+\item An evaluation on naturally phrased requests, which shows that the signature mode is the most robust configuration.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{The three prompt modes. Token counts are means over the test set.}
+\label{tab:modes}
+\small
+\begin{tabular}{@{}l p{4.1cm} r@{}}
+\toprule
+Mode & System prompt contains & Tokens \\
+\midrule
+\modeA{} & every tool's full JSON schema (native tool template) & 1,257 \\
+\modeB{} & one signature per tool, e.g.\ \texttt{fare(origin:\,string, type?:\,economy|xl)} & 281 \\
+\modeC{} & ``You are the assistant for the \emph{X} app.'' & 63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Related Work}
+
+\textbf{Tool use.} Toolformer~\cite{schick2023toolformer} teaches a model to insert API calls through self-supervision. Gorilla~\cite{patil2024gorilla} and ToolLLM~\cite{qin2024toolllm} fine-tune models on large collections of API documentation and retrieve that documentation into the prompt at inference time. All of these keep the tool descriptions in the context window. Our fine-tuned shared-LoRA baselines follow this recipe.
+
+\textbf{Tool calling on the edge.} Octopus~v2~\cite{chen2024octopus} fine-tunes a 2B model so that each function becomes a dedicated token, which removes descriptions from the prompt but fixes the set of functions at training time. TinyAgent~\cite{erdogan2024tinyagent} shortens prompts by retrieving only the relevant tools. Our method also removes descriptions from the prompt, but works for apps that did not exist when the model was trained.
+
+\textbf{Hypernetworks for adapters.} HyperNetworks~\cite{ha2017hypernetworks} generate the weights of one network with another. HyperTuning~\cite{phang2023hypertuning} generates parameter-efficient modules from few-shot examples. Text-to-LoRA~\cite{charakorn2025t2l} generates LoRA adapters from a natural-language task description. Our first hypernetwork (E0) follows the Text-to-LoRA design. Our final design differs in two ways: the input is a structured manifest encoded as a set, and the output has one LoRA slice per tool.
+
+\textbf{Prompt compression.} Gist tokens~\cite{mu2023gisting} and LLMLingua~\cite{jiang2023llmlingua} shorten prompts by learning compressed tokens or dropping low-information tokens. Context distillation~\cite{snell2022context} trains a prompt's effect into weights, one prompt at a time. We distill a whole family of prompts, one per possible app, through a single network that generalizes to new apps.
+
+\textbf{Serving and decoding.} S-LoRA~\cite{sheng2024slora} serves many adapters on top of one base model; we use the same idea on a single CPU device. Grammar-constrained decoding~\cite{willard2023outlines,dong2025xgrammar} restricts generation to valid outputs; we compile each manifest into such a grammar.
+
+%=====================================================================
+\section{Method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=1pt, align=center, font=\scriptsize, minimum height=0.62cm, inner sep=2.5pt},
+  dark/.style={box, fill=black!80, text=white},
+  arr/.style={-{Stealth[length=1.6mm]}, thick},
+  node distance=0.28cm and 0.3cm]
+\node[box] (man) {App manifest\\(tools, schemas)};
+\node[box, right=of man] (enc) {MiniLM\\(frozen)};
+\node[box, right=of enc] (set) {Set encoder\\2 layers};
+\node[box, above right=0.05cm and 0.3cm of set] (app) {App LoRA\\rank 4};
+\node[box, below right=0.05cm and 0.3cm of set] (tool) {Tool slices\\rank 2 each};
+\node[dark, right=1.85cm of set] (lora) {LoRA\\rank $4{+}2T$};
+\draw[arr] (man) -- (enc);
+\draw[arr] (enc) -- (set);
+\draw[arr] (set) -- (app);
+\draw[arr] (set) -- (tool);
+\draw[arr] (app) -- (lora);
+\draw[arr] (tool) -- (lora);
+\node[box, below=0.95cm of man] (req) {User request};
+\node[box, right=of req] (prm) {Prompt in\\mode A, B or C};
+\node[dark, right=0.45cm of prm, minimum width=2.1cm] (llm) {Qwen3-0.6B\\+ app LoRA};
+\node[box, right=of llm] (call) {Tool call\\\{name, args\}};
+\draw[arr] (req) -- (prm);
+\draw[arr] (prm) -- (llm);
+\draw[arr] (llm) -- (call);
+\draw[arr] (lora.south) |- ([yshift=0.12cm]llm.east);
+\node[font=\scriptsize\itshape, anchor=west] at ([yshift=0.38cm]man.north west) {Install time (once per app)};
+\node[font=\scriptsize\itshape, anchor=west] at ([yshift=0.38cm]req.north west) {Request time};
+\end{tikzpicture}
+\caption{Tool-to-LoRA. At install time a hypernetwork turns the app manifest into a LoRA adapter with one slice per tool; at request time the adapter is applied to the base model, whose prompt contains full schemas (\modeA), signatures (\modeB) or no tool information (\modeC).}
+\label{fig:method}
+\end{figure}
+
+\subsection{Problem setting}
+An app is described by a manifest: a name, a description, and $T$ tools, each with a name, a description and a JSON schema of its parameters. Given a request $x$ for an app, the model must produce a call $y = (\text{tool}, \text{arguments})$. We evaluate on apps whose manifests were never seen during training, so a method must generalize from the manifest alone.
+
+\subsection{Prompt modes}
+The three modes of Table~\ref{tab:modes} differ only in the system prompt. Mode \modeA{} uses Qwen3's native tool template with the full schemas~\cite{yang2025qwen3}. Mode \modeB{} lists each tool as a compact signature with names, types and allowed values, and marks optional parameters with~\texttt{?}. Mode \modeC{} names the app and asks for one tool call. In modes \modeB{} and \modeC{}, the information removed from the prompt (descriptions, the meaning of each parameter, and in mode \modeC{} the tool and parameter names themselves) has to come from the generated adapter.
+
+\subsection{Hypernetwork with per-tool slices}
+\textbf{Manifest encoding.} The manifest is split into a set of short texts: one for the app, one per tool, and one per parameter, covering its type, whether it is required, its description and its allowed values. Each text is embedded by a frozen MiniLM sentence encoder~\cite{wang2020minilm,reimers2019sbert}, projected to 256 dimensions, and tagged with a learned embedding for its kind. A 2-layer transformer without positional encodings contextualizes the set, so the result does not depend on the order of tools or parameters. Mean pooling gives an app vector $z$, and each tool keeps its contextualized vector $t_i$.
+
+\textbf{Adapter generation.} For each target matrix $W$ ($q$ and $v$ projections in all 28 layers), a learned slot embedding $s_W$ is added to $z$. An MLP with output heads then produces an app-level LoRA $(A_\text{app}, B_\text{app})$ of rank~4. A second MLP, applied to $t_i + s_W$, produces a rank-2 slice $(A_i, B_i)$ for every tool. The slices are concatenated along the rank axis:
+\begin{equation}
+\Delta W = B_\text{app} A_\text{app} + \sum_{i=1}^{T} B_i A_i ,\qquad \text{rank} = 4 + 2T .
+\end{equation}
+Each tool therefore owns a dedicated subspace of the update, and the adapter's capacity grows with the size of the app. The output is an ordinary LoRA: once generated, it is stored and served like any other adapter, and the hypernetwork is not needed at inference time. With $\alpha = 8$, an eight-tool app receives a rank-20 adapter (5.7\,MB). The hypernetwork has 18.2M trainable parameters; Qwen3-0.6B and MiniLM stay frozen.
+
+\subsection{Training}
+At every step we sample \emph{virtual apps}: random subsets of at least three tools from a training app, or the full manifest with probability 0.3. This exposes the hypernetwork to many app shapes and prevents it from memorizing the training apps. Each batch holds 4 virtual apps with 4 requests each, rendered in mode \modeB{} or \modeC{}. The loss is the cross-entropy of the target call given the prompt, with the generated LoRA injected per example. We train for 2,000 steps with AdamW (learning rate $10^{-4}$, 100 warm-up steps) on one NVIDIA L4 GPU, which takes about 1.5\,h, and select the checkpoint on mode-\modeC{} validation accuracy.
+
+\subsection{Constrained decoding}
+At install time the manifest is also compiled into a grammar of valid calls, covering tool names, parameter names, types, enums and required fields, with arguments allowed in any order. Decoding is constrained by this grammar. The same grammar text is used by XGrammar~\cite{dong2025xgrammar} in the GPU evaluation and by llama.cpp on the device. It adds no prompt tokens, and we apply it to every system in our comparisons, baselines included.
+
+%=====================================================================
+\section{Experimental Setup}
+
+\textbf{Data.} The dataset is synthetic: 90 apps in 10 domains (travel, finance, smart home, media, productivity, communication, e-commerce, education, files and developer tools), each with 8 tools. Requests are of five types: direct requests, paraphrased requests, requests that cover many arguments, requests that rely on optional or enum defaults, and requests that must be disambiguated between similar tools. Apps are split into 60 for training, 10 for validation and 20 for testing; no test app or tool appears in training. There are 19,131 training requests. The test set \texttt{test\_800} holds 800 requests, 40 per test app.
+
+\textbf{Natural phrasing.} The benchmark's requests are templated and often repeat a tool's own words. To test realistic wording, each test request was rewritten by Qwen3-8B as a person would say it. A rewrite is kept only if every argument value can still be read from it and it introduces no new numbers, so the gold call stays valid. This gives \texttt{test\_800\_nat} with 698 requests. For training, a different model (Qwen2.5-7B) produced 32,573 rewrites of 17,054 training requests. Models marked ``+para'' are trained on the original requests plus these rewrites.
+
+\textbf{Baselines.} The \emph{base model} is Qwen3-0.6B prompted zero-shot in each mode. The \emph{shared LoRA} is one LoRA fine-tuned on all training apps in the given mode; it is the standard recipe for teaching a small model to call tools~\cite{patil2024gorilla,qin2024toolllm}. In mode \modeA{} it is the strongest practical baseline, because it reads the full schemas. In mode \modeC{} it tests whether a per-app adapter is needed at all. All baselines are trained on the same data and decoded with the same grammar as our method.
+
+\textbf{Metrics.} \emph{Exact match} is our main metric: the right tool with exactly the right arguments, no missing and no extra ones. We also report tool accuracy and argument F1.
+
+\textbf{Deployment.} The model is converted to GGUF (Q4\_K\_M, 484\,MB, and Q8\_0, 805\,MB). Adapters are written directly to GGUF, and the result is bit-identical to llama.cpp's own converter. Requests are served by \texttt{llama-server} with all installed adapters loaded and one selected per request. We measure on a Raspberry Pi~5 (8\,GB, Cortex-A76 at 2.4\,GHz, 4 threads, active cooling) and on a laptop CPU (Intel i5-1135G7).
+
+%=====================================================================
+\section{Results}
+
+\subsection{Prompt modes on unseen apps}
+
+\begin{table}[t]
+\centering
+\caption{Accuracy on 20 unseen apps (\texttt{test\_800}). All systems use constrained decoding. Tok.: mean prompt tokens.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+System & Mode & Tok. & Exact & Tool & Arg F1 \\
+\midrule
+Base model & \modeA & 1,257 & 50.2 & 99.5 & 80.9 \\
+Base model & \modeB & 281 & 48.2 & 99.9 & 81.5 \\
+Base model & \modeC & 63 & 50.5 & 94.0 & 74.3 \\
+\midrule
+Shared LoRA & \modeA & 1,257 & 96.6 & 99.8 & 98.2 \\
+Shared LoRA & \modeB & 281 & 96.4 & 100.0 & 98.1 \\
+Shared LoRA & \modeC & 63 & 85.5 & 98.8 & 92.1 \\
+\midrule
+\textbf{Ours (E6)} & \modeB & 281 & \textbf{96.1} & 100.0 & 98.0 \\
+\textbf{Ours (E6)} & \modeC & 63 & \textbf{87.2} & 99.0 & 93.3 \\
+\quad 3 seeds & \modeC & 63 & 88.0$\pm$0.7 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/acc_vs_tokens.pdf}
+\caption{Exact match against prompt length. Generated adapters keep accuracy close to the full-schema model while removing most of the prompt.}
+\label{fig:acc}
+\end{figure}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:acc} compare the modes. The base model cannot use tools reliably in any mode (48--51\%): even with full schemas it adds unrequested optional arguments and mis-formats values. Fine-tuning a shared LoRA on full schemas raises mode \modeA{} to 96.6\%, the reference point for a model that reads everything.
+
+\textbf{Mode B.} With a generated adapter, mode \modeB{} reaches 96.1\% exact match and 100\% tool accuracy from 281 prompt tokens. The signatures carry tool and parameter names and types, and the adapter carries how to use them. This is within 0.5 points of the full-schema model at 4.5$\times$ fewer tokens.
+
+\textbf{Mode C.} With no tool information in the prompt, our adapter reaches 87.2\% (88.0\% $\pm$ 0.7 over three seeds) from 63 tokens. The model picks the right tool 99.0\% of the time from the adapter alone. The base model in the same mode reaches 50.5\%, and a shared LoRA trained on the same data 85.5\%, so the knowledge of the specific app comes from the generated adapter. The remaining mode-\modeC{} errors are mostly wrong argument values (5.2\% of requests) and unrequested optional arguments (5.9\%), both details that the full schemas would have spelled out.
+
+\subsection{Natural phrasing}
+
+\begin{table}[t]
+\centering
+\caption{Exact match on templated (\texttt{test\_800}) and naturally phrased (\texttt{test\_800\_nat}) requests. ``+para'': trained with paraphrases. Rows marked $^\dagger$ are references from Table~\ref{tab:main}.}
+\label{tab:nat}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+System & Mode & Templated & Natural & Tool (nat) \\
+\midrule
+Base model$^\dagger$ & \modeA & 50.2 & 39.4 & 97.9 \\
+Shared LoRA$^\dagger$ & \modeA & 96.6 & 79.1 & 95.8 \\
+\midrule
+Shared LoRA +para & \modeB & 89.0 & 85.8 & 97.6 \\
+\textbf{Ours E6 +para} & \modeB & 91.1 & \textbf{86.8} & 97.7 \\
+\midrule
+Shared LoRA +para & \modeC & 80.8 & 60.0 & 76.2 \\
+\textbf{Ours E6 +para} & \modeC & 81.0 & \textbf{62.0} & 77.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:nat} shows that natural wording is harder for every system. The full-schema model drops from 96.6\% to 79.1\%. With paraphrase training, mode \modeB{} reaches 86.8\%, the highest accuracy of any system on natural requests, using 4.5$\times$ fewer tokens than the full-schema model. Mode \modeC{} reaches 62.0\%. Its tool accuracy falls to 77.5\%: when a request does not use the tool's own words and the prompt contains no tool list, choosing the tool is the hard part. Signatures resolve this at a cost of about 220 tokens, which makes mode \modeB{} the robust default. Mode \modeC{} remains attractive when requests name the action plainly, or when latency matters most. On 21 hand-written demo requests, our deployed model gets 17 right in mode \modeB{} and 13 in mode \modeC{}, against 3 for the base model with full schemas.
+
+\subsection{Ablations}
+
+\begin{table}[t]
+\centering
+\caption{Ablations, mode \modeC{} exact match on \texttt{test\_800}.}
+\label{tab:abl}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r@{}}
+\toprule
+& Variant & Exact \\
+\midrule
+E0 & Text-to-LoRA-style, one LoRA per app (rank 8) & 87.2 \\
+E0r4 & E0 at rank 4 & 87.0 \\
+E1 & trained on mode \modeC{} only (not \modeB+\modeC) & 87.9 \\
+E3 & app vector 1024-d (not 256-d) & 87.1 \\
+E4a & rank 16 on $q,k,v,o$ & 87.2 \\
+E4b & rank 16 on $q,k,v,o$ + MLP & 86.4 \\
+E7 & per-layer cross-attention over elements & 86.4 \\
+E12 & Qwen hidden states instead of MiniLM & 83.9 \\
+\midrule
+\textbf{E6} & \textbf{per-tool slices, rank $4{+}2T$} & \textbf{87.2} \\
+E6q & E6 on $q,k,v,o$ & 87.2 \\
+E6r8 & E6 with app rank 8 & 88.8 \\
+E6p & E6 + paraphrase training & 81.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:abl} varies the hypernetwork under the same training budget. \emph{Capacity:} larger adapters (E4a/b, E6r8) and a wider app vector (E3) change accuracy by at most 1.6 points, so the adapter's rank is not the bottleneck. \emph{Encoder:} encoding the manifest with the base model's own hidden states (E12) is 3.3 points worse than MiniLM sentence embeddings. \emph{Training modes:} training on mode \modeC{} alone (E1) is marginally better for mode \modeC{}, but the joint model serves both modes from one checkpoint. \emph{Architecture:} per-tool slices (E6) match the best single-LoRA designs on this benchmark. We keep E6 because its capacity grows with the app, it gives every tool a dedicated subspace, and it adds nothing at deployment time. \emph{Paraphrases:} paraphrase training costs 6 points on templated requests in exchange for the natural-phrasing accuracy of Table~\ref{tab:nat}, so the deployed model uses it. Most variants lie within two points of each other, close to the seed spread of $\pm$0.7.
+
+\subsection{On-device performance}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pi_latency.pdf}
+\caption{Latency per request on a Raspberry Pi~5 (Q4\_K\_M, 4 threads, median of 20 requests), split into prompt processing and generation.}
+\label{fig:lat}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Deployment on the Raspberry Pi 5 and accuracy after deployment (100 test requests, mode \modeC).}
+\label{tab:device}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{\emph{Resources}} \\
+llama-server resident memory & 1,467 MB \\
+Hypernetwork + MiniLM process & 782 MB \\
+Model file Q4\_K\_M / Q8\_0 & 484 / 805 MB \\
+Adapter per app (8 tools) & 5.7 MB \\
+Install: generate + write + reload & 0.39 + 0.08 + 1.94 s \\
+Peak temperature (active cooling) & 70.8 $^\circ$C \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Exact match, GPU $\rightarrow$ device (same call)}} \\
+Laptop, Q8\_0 & 88 $\rightarrow$ 89 (99\%) \\
+Laptop, Q4\_K\_M & 88 $\rightarrow$ 89 (93\%) \\
+Raspberry Pi 5, Q4\_K\_M, E6+para & 74 $\rightarrow$ 72 (87\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Latency.} Fig.~\ref{fig:lat} shows the effect of the prompt modes on the Pi. With full schemas, the base model spends 32.4\,s on the prompt alone and 51.7\,s per request. Mode \modeB{} with our adapter takes 3.6\,s, and mode \modeC{} 1.7\,s: 14$\times$ and 30$\times$ faster. Two effects compound. Prompt processing shrinks with the prompt (1,242 to 66 tokens, 32.4\,s to 0.5\,s), and the adapted model emits only the call, about 33 tokens, while the base model keeps generating until the 160-token limit. Generation also runs faster with a shorter context (8.3 to 25.8 tokens/s). On the laptop CPU the same configurations take 20.8\,s, 2.1\,s and 1.0\,s.
+
+\textbf{Resources and installation.} The full system uses about 2.2\,GB of the Pi's 8\,GB (Table~\ref{tab:device}). Two optimizations were needed. Disabling llama-server's host prompt cache reduced its memory from 6.4\,GB to 1.3\,GB. Loading all adapters at start-up and selecting one per request removes any reload when switching apps. Installing a new app takes 0.39\,s to generate the adapter, 0.08\,s to write it and 1.94\,s to restart the server. Without active cooling the Pi reached 85\,$^\circ$C and throttled within minutes; with a fan it stayed at or below 70.8\,$^\circ$C. We did not measure energy.
+
+\textbf{Accuracy after deployment.} Running the same requests through PyTorch on a GPU and through llama.cpp on the CPU gives matching accuracy: 88\% vs.\ 89\% with Q8\_0, where 99\% of calls are identical. Q4\_K\_M changes 7\% of individual calls on the laptop and 13\% on the Pi, without lowering overall accuracy beyond two points.
+
+%=====================================================================
+\section{Discussion}
+
+\textbf{Choosing a mode.} The modes trade prompt length against robustness. Mode \modeA{} is accurate but too slow for a CPU-only device. Mode \modeB{} keeps the accuracy of full schemas, stays the most accurate on natural phrasing, and answers in 3.6\,s on a Pi. Mode \modeC{} halves that latency and remains accurate when requests are close to the tool's own terms. For a deployed assistant we recommend mode \modeB{}, and mode \modeC{} for apps with distinctive, plainly named actions.
+
+\textbf{Generated versus shared adapters.} A shared LoRA trained on all apps is a strong baseline in mode \modeC{}, 1.7 points below ours on templated and 2.0 below on natural requests. A generated adapter costs half a second and 5.7\,MB per app. In return the model is specialized to each app without retraining, and apps can be added, removed or updated by regenerating their adapters.
+
+\textbf{Limitations.} Our benchmark is synthetic and its requests are templated. The natural-phrasing set reduces this gap but is itself machine-written. Every request maps to a single call, and multi-step use is left to future work. Training apps have 3--8 tools. In a preliminary test on manifests modeled on five real services (Home Assistant, Google Calendar, Todoist, Spotify and a weather API, with up to 13 tools), mode \modeB{} answered 28 of 51 hand-written requests correctly and mode \modeC{} 13. Larger apps and real-service conventions, such as identifiers obtained from earlier calls, therefore need training data of their own. The natural-phrasing results use one seed each, and we did not measure energy.
+
+%=====================================================================
+\section{Conclusion}
+
+We showed that the tool descriptions a small model needs can largely be moved from the prompt into a LoRA adapter generated at install time. Across three prompt modes, generated adapters let a 0.6B model keep full-schema accuracy with one-line signatures (96.1\% vs.\ 96.6\%), reach 88\% with no tool text at all, and lead on naturally phrased requests in the signature mode. On a Raspberry Pi~5 this turns a 52-second request into a 1.7--3.6-second one, within 2.2\,GB of memory. Code, data and results are available in the project repository.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,312 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2922.48it/s]
+D:\UMASS-3rd sem\690D-OnDevice\project-trail2-claude\t2l\hypernet.py:174: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+installed: [('gcalendar', 18), ('homeassistant', 30), ('spotify', 24), ('todoist', 20), ('weather', 12)] 2.992s
+[B] [tool] homeassistant Turn on the kitchen lights
+             -> {"name": "HassTurnOn", "arguments": {"name": "kitchen light"}}
+[B] [tool] homeassistant Switch off everything in the bedroom
+             -> {"name": "HassTurnOff", "arguments": {"device_class": ["room", "bedroom"]}}
+[B] [tool] homeassistant Dim the living room lights to 30 percent
+             -> {"name": "HassLightSet", "arguments": {"name": "Dim light", "brightness": 30, "color": "white", "temperature": 30}}
+[B] [FAIL] homeassistant Make the desk lamp blue
+             -> {"name": "HassMediaNext", "arguments": {"name": "Desk lamp"}}
+[B] [tool] homeassistant Set the hallway thermostat to 21 degrees
+             -> {"name": "HassClimateSetTemperature", "arguments": {"temperature": 21, "floor": "hallway"}}
+[B] [PASS] homeassistant Lock the front door
+             -> {"name": "HassTurnOn", "arguments": {"name": "front door", "domain": ["lock"], "floor": "front"}}
+[B] [FAIL] homeassistant Open the garage door halfway
+             -> {"name": "HassTurnOn", "arguments": {"name": "garage door"}}
+[B] [tool] homeassistant Pause the music in the office
+             -> {"name": "HassMediaPause", "arguments": {"name": "office"}}
+[B] [PASS] homeassistant Turn the TV volume down to 15
+             -> {"name": "HassSetVolume", "arguments": {"volume_level": 15, "name": "TV"}}
+[B] [PASS] homeassistant Add oat milk to my shopping list
+             -> {"name": "HassListAddItem", "arguments": {"item": "oat milk", "name": "shopping list"}}
+[B] [PASS] homeassistant Start vacuuming the kitchen
+             -> {"name": "HassVacuumStart", "arguments": {"name": "vacuum", "area": "kitchen"}}
+[B] [PASS] homeassistant Set the bedroom fan to 40 percent
+             -> {"name": "HassFanSetSpeed", "arguments": {"name": "Fan", "area": "bedroom", "percentage": 40}}
+[B] [FAIL] homeassistant Is the garage door open right now?
+             -> {"name": "HassTurnOff", "arguments": {"device_class": ["door"], "area": "garage"}}
+[B] [PASS] weather       What's the weather like in Amherst right now?
+             -> {"name": "get_current_weather", "arguments": {"location": "Amherst"}}
+[B] [PASS] weather       How hot is it in Boston in Fahrenheit?
+             -> {"name": "get_current_weather", "arguments": {"location": "Boston", "temperature_unit": "fahrenheit"}}
+[B] [FAIL] weather       Will it rain in Northampton this week?
+             -> {"name": "get_current_weather", "arguments": {"location": "Northampton"}}
+[B] [PASS] weather       Give me the 3-day forecast for New York
+             -> {"name": "get_daily_forecast", "arguments": {"location": "New York", "forecast_days": 3}}
+[B] [PASS] weather       What will the weather be in Amherst over the next 6 hours?
+             -> {"name": "get_hourly_forecast", "arguments": {"location": "Amherst", "forecast_hours": 6}}
+[B] [PASS] weather       Is the air quality bad in Springfield today?
+             -> {"name": "get_air_quality", "arguments": {"location": "Springfield"}}
+[B] [PASS] weather       What's the 10-day forecast for Seattle in Celsius?
+             -> {"name": "get_daily_forecast", "arguments": {"location": "Seattle", "forecast_days": 10, "temperature_unit": "celsius"}}
+[B] [PASS] weather       Is it windy in Worcester at the moment?
+             -> {"name": "get_current_weather", "arguments": {"location": "Worcester"}}
+[B] [PASS] gcalendar     Add Team standup to my calendar on December 14 from 9 to 9:30 am
+             -> {"name": "create_event", "arguments": {"calendar_id": "team_standup", "start": "2026-12-14T09:00:00", "end": "2026-12-14T09:30:00", "location": "Team standup", "description": "Team standup on December 14 from 9 to 9:30 am", "attendees": [], "summary": "Team standup"}}
+[B] [FAIL] gcalendar     What's on my calendar on December 15?
+             -> {"name": "query_freebusy", "arguments": {"time_min": "2026-12-15T00:00:00", "time_max": "2026-12-15T00:00:00"}}
+[B] [tool] gcalendar     Schedule lunch with Priya at Antonio's on December 16 from 12 to 1 pm
+             -> {"name": "create_event", "arguments": {"calendar_id": "lunch", "start": "2026-12-16T12:00:00", "location": "Antonio's", "attendees": [{"email": "Priya"}], "summary": "Lunch with Priya", "end": "2026-12-16T12:00:00"}}
+[B] [FAIL] gcalendar     Invite alex@umass.edu to a project review on December 17 from 2 to 3 pm
+             -> {"name": "update_event", "arguments": {"calendar_id": "umass", "event_id": "project_review", "start": "2026-12-17T15:00:00", "end": "2026-12-17T15:00:00", "location": "project review"}}
+[B] [tool] gcalendar     Am I free on December 18 between 10 am and noon?
+             -> {"name": "query_freebusy", "arguments": {"time_min": "2026-12-18T12:00:00", "time_max": "2026-12-18T12:00:00"}}
+[B] [FAIL] gcalendar     Find my meetings about the budget
+             -> {"name": "query_freebusy", "arguments": {"time_min": "2026-09-09T09:00:00", "time_max": "2026-09-09T09:00:00", "calendar_ids": ["budget"]}}
+[B] [FAIL] gcalendar     Add dinner with mom next Friday at 7pm
+             -> {"name": "create_event", "arguments": {"calendar_id": "freebusy", "start": "2026-05-05T19:00:00", "summary": "Dinner with mom", "location": "Mom's room", "attendees": [{"email": "mom@example.com"}], "end": "2026-05-05T19:00:00"}}
+[B] [PASS] gcalendar     Show me all my calendars
+             -> {"name": "list_calendars", "arguments": {}}
+[B] [tool] gcalendar     Put Dentist on my calendar for December 21 at 3 pm for an hour, at Amherst Dental
+             -> {"name": "create_event", "arguments": {"calendar_id": "amherst_dentist", "start": "2026-12-21T15:00:00", "end": "2026-12-21T15:00:00", "location": "Amherst Dental", "summary": "Event for Dentist"}}
+[B] [PASS] gcalendar     List my next 5 events after December 20
+             -> {"name": "list_events", "arguments": {"calendar_id": "my_calendar", "time_min": "2026-12-20T00:00:00", "max_results": 5}}
+[B] [FAIL] todoist       Remind me to call the landlord tomorrow
+             -> {"name": "reopen_task", "arguments": {"task_id": "reopen_task"}}
+[B] [tool] todoist       Add 'submit 690D report' due December 15 with urgent priority
+             -> {"name": "create_task", "arguments": {"content": "submit 690D report", "due_date": "2026-12-15", "priority": 1}}
+[B] [tool] todoist       What's on my to-do list for today?
+             -> {"name": "get_active_tasks", "arguments": {}}
+[B] [PASS] todoist       Show me tasks labeled errands
+             -> {"name": "get_active_tasks", "arguments": {"label": "errands"}}
+[B] [PASS] todoist       Create a new project called Thesis
+             -> {"name": "create_project", "arguments": {"name": "Thesis"}}
+[B] [PASS] todoist       Make a project named Groceries in green and mark it as a favorite
+             -> {"name": "create_project", "arguments": {"name": "Groceries", "color": "green", "is_favorite": true}}
+[B] [PASS] todoist       Add buy oat milk to my to-do list with the label shopping
+             -> {"name": "create_task", "arguments": {"content": "buy oat milk", "labels": ["shopping"]}}
+[B] [PASS] todoist       Which projects do I have?
+             -> {"name": "get_projects", "arguments": {}}
+[B] [~ok ] todoist       Add pay rent every month on the 1st
+             -> {"name": "create_task", "arguments": {"content": "Pay rent", "due_string": "1st"}}
+[B] [tool] todoist       List my overdue tasks
+             -> {"name": "get_active_tasks", "arguments": {"label": "overdue"}}
+[B] [PASS] spotify       Pause the music
+             -> {"name": "pause_playback", "arguments": {}}
+[B] [FAIL] spotify       Skip this song
+             -> {"name": "skip_to_previous", "arguments": {"device_id": "some_id"}}
+[B] [PASS] spotify       Go back to the previous track
+             -> {"name": "skip_to_previous", "arguments": {"device_id": "some_id"}}
+[B] [PASS] spotify       Turn the volume up to 70
+             -> {"name": "set_playback_volume", "arguments": {"volume_percent": 70}}
+[B] [PASS] spotify       Shuffle my music
+             -> {"name": "toggle_playback_shuffle", "arguments": {"state": true}}
+[B] [PASS] spotify       Put this song on repeat
+             -> {"name": "set_repeat_mode", "arguments": {"state": "track"}}
+[B] [PASS] spotify       Turn off repeat
+             -> {"name": "set_repeat_mode", "arguments": {"state": "off"}}
+[B] [PASS] spotify       What song is playing right now?
+             -> {"name": "get_currently_playing_track", "arguments": {}}
+[B] [tool] spotify       Find songs by Taylor Swift
+             -> {"name": "search", "arguments": {"q": "Taylor Swift", "type": ["artist"]}}
+[B] [PASS] spotify       Search for the album Abbey Road
+             -> {"name": "search", "arguments": {"q": "Abbey Road", "type": ["album"]}}
+[C] [FAIL] homeassistant Turn on the kitchen lights
+             -> {"name": "HassMediaNext", "arguments": {"area": "kitchen"}}
+[C] [FAIL] homeassistant Switch off everything in the bedroom
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [FAIL] homeassistant Dim the living room lights to 30 percent
+             -> {"name": "HassVacuumStart", "arguments": {"area": "living_room", "floor": "30"}}
+[C] [FAIL] homeassistant Make the desk lamp blue
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [FAIL] homeassistant Set the hallway thermostat to 21 degrees
+             -> {"name": "HassMediaUnpause", "arguments": {"floor": "hallway", "area": "hallway", "name": "thermostat"}}
+[C] [FAIL] homeassistant Lock the front door
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [FAIL] homeassistant Open the garage door halfway
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [FAIL] homeassistant Pause the music in the office
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [FAIL] homeassistant Turn the TV volume down to 15
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [PASS] homeassistant Add oat milk to my shopping list
+             -> {"name": "HassListAddItem", "arguments": {"item": "oat milk", "name": "shopping list"}}
+[C] [FAIL] homeassistant Start vacuuming the kitchen
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [FAIL] homeassistant Set the bedroom fan to 40 percent
+             -> {"name": "HassVacuumStart", "arguments": {"floor": "bedroom", "area": "bedroom", "name": "fan"}}
+[C] [PASS] homeassistant Is the garage door open right now?
+             -> {"name": "GetLiveContext", "arguments": {}}
+[C] [PASS] weather       What's the weather like in Amherst right now?
+             -> {"name": "get_current_weather", "arguments": {"location": "Amherst"}}
+[C] [PASS] weather       How hot is it in Boston in Fahrenheit?
+             -> {"name": "get_current_weather", "arguments": {"location": "Boston", "temperature_unit": "fahrenheit"}}
+[C] [FAIL] weather       Will it rain in Northampton this week?
+             -> {"name": "get_hourly_forecast", "arguments": {"location": "Northampton"}}
+[C] [PASS] weather       Give me the 3-day forecast for New York
+             -> {"name": "get_daily_forecast", "arguments": {"location": "New York", "forecast_days": 3}}
+[C] [FAIL] weather       What will the weather be in Amherst over the next 6 hours?
+             -> {"name": "get_current_weather", "arguments": {"location": "Amherst"}}
+[C] [PASS] weather       Is the air quality bad in Springfield today?
+             -> {"name": "get_air_quality", "arguments": {"location": "Springfield"}}
+[C] [tool] weather       What's the 10-day forecast for Seattle in Celsius?
+             -> {"name": "get_daily_forecast", "arguments": {"location": "Seattle"}}
+[C] [PASS] weather       Is it windy in Worcester at the moment?
+             -> {"name": "get_current_weather", "arguments": {"location": "Worcester"}}
+[C] [FAIL] gcalendar     Add Team standup to my calendar on December 14 from 9 to 9:30 am
+             -> {"name": "update_event", "arguments": {"start": "2026-12-14T09:00:00", "event_id": "team_standup", "end": "2026-12-14T09:30:00", "location": "Team standup", "calendar_id": "calendar_1"}}
+[C] [FAIL] gcalendar     What's on my calendar on December 15?
+             -> {"name": "list_calendars", "arguments": {}}
+[C] [FAIL] gcalendar     Schedule lunch with Priya at Antonio's on December 16 from 12 to 1 pm
+             -> null
+[C] [FAIL] gcalendar     Invite alex@umass.edu to a project review on December 17 from 2 to 3 pm
+             -> {"name": "update_event", "arguments": {"start": "2026-12-17T14:00:00", "end": "2026-12-17T14:00:00", "location": "UMass University", "event_id": "project_review_2026-12-17_17_00_00", "calendar_id": "project_review_2026-12-17_17_00_00"}}
+[C] [FAIL] gcalendar     Am I free on December 18 between 10 am and noon?
+             -> {"name": "delete_event", "arguments": {"calendar_id": "calendar_2026", "event_id": "del_2026_18_10"}}
+[C] [FAIL] gcalendar     Find my meetings about the budget
+             -> {"name": "list_calendars", "arguments": {}}
+[C] [FAIL] gcalendar     Add dinner with mom next Friday at 7pm
+             -> {"name": "update_event", "arguments": {"start": "2026-05-05T19:00:00", "end": "2026-05-05T19:00:00", "event_id": "dinner_with_mom_next_week", "location": "Mom's kitchen", "calendar_id": "dinner_with_mom_next_week"}}
+[C] [PASS] gcalendar     Show me all my calendars
+             -> {"name": "list_calendars", "arguments": {}}
+[C] [FAIL] gcalendar     Put Dentist on my calendar for December 21 at 3 pm for an hour, at Amherst Dental
+             -> {"name": "update_event", "arguments": {"start": "2026-12-21T15:00:00", "end": "2026-12-21T15:00:00", "location": "Amherst Dental", "event_id": "Dentist_2026-12-21_15:00:00", "calendar_id": "calendar_2026-12-21"}}
+[C] [tool] gcalendar     List my next 5 events after December 20
+             -> {"name": "list_events", "arguments": {"calendar_id": "2026-12-20"}}
+[C] [FAIL] todoist       Remind me to call the landlord tomorrow
+             -> {"name": "reopen_task", "arguments": {"task_id": "landlord"}}
+[C] [FAIL] todoist       Add 'submit 690D report' due December 15 with urgent priority
+             -> {"name": "reopen_task", "arguments": {"task_id": "690D"}}
+[C] [FAIL] todoist       What's on my to-do list for today?
+             -> {"name": "update_task", "arguments": {"task_id": "todo_list"}}
+[C] [FAIL] todoist       Show me tasks labeled errands
+             -> {"name": "reopen_task", "arguments": {"task_id": "errand"}}
+[C] [PASS] todoist       Create a new project called Thesis
+             -> {"name": "create_project", "arguments": {"name": "Thesis"}}
+[C] [FAIL] todoist       Make a project named Groceries in green and mark it as a favorite
+             -> {"name": "close_task", "arguments": {"task_id": "grocery"}}
+[C] [PASS] todoist       Add buy oat milk to my to-do list with the label shopping
+             -> {"name": "create_task", "arguments": {"priority": 2, "labels": ["shopping"], "content": "buy oat milk"}}
+[C] [FAIL] todoist       Which projects do I have?
+             -> {"name": "reopen_task", "arguments": {"task_id": "todoist_123"}}
+[C] [tool] todoist       Add pay rent every month on the 1st
+             -> {"name": "create_task", "arguments": {"due_date": "2026-01-01", "priority": 1, "due_string": "pay rent", "project_id": "task_12345", "labels": ["monthly"], "content": "plan every month"}}
+[C] [FAIL] todoist       List my overdue tasks
+             -> {"name": "reopen_task", "arguments": {"task_id": "todo_123"}}
+[C] [PASS] spotify       Pause the music
+             -> {"name": "pause_playback", "arguments": {}}
+[C] [PASS] spotify       Skip this song
+             -> {"name": "skip_to_next", "arguments": {}}
+[C] [FAIL] spotify       Go back to the previous track
+             -> {"name": "set_playback_volume", "arguments": {"volume_percent": 50, "device_id": "123456789"}}
+[C] [PASS] spotify       Turn the volume up to 70
+             -> {"name": "set_playback_volume", "arguments": {"volume_percent": 70}}
+[C] [FAIL] spotify       Shuffle my music
+             -> {"name": "set_playback_volume", "arguments": {"volume_percent": 50}}
+[C] [FAIL] spotify       Put this song on repeat
+             -> {"name": "set_playback_volume", "arguments": {"volume_percent": 50, "device_id": "spotify_123456"}}
+[C] [FAIL] spotify       Turn off repeat
+             -> {"name": "pause_playback", "arguments": {"device_id": "spotify_123456"}}
+[C] [FAIL] spotify       What song is playing right now?
+             -> {"name": "set_playback_volume", "arguments": {"volume_percent": 50}}
+[C] [tool] spotify       Find songs by Taylor Swift
+             -> {"name": "search", "arguments": {"limit": 10, "type": ["artist"], "q": "Taylor Swift"}}
+[C] [tool] spotify       Search for the album Abbey Road
+             -> {"name": "search", "arguments": {"limit": 10, "type": ["album", "artist"], "q": "Abbey Road"}}
+
+{
+ "B": {
+  "all": {
+   "n": 51,
+   "tool": 41,
+   "pass": 28,
+   "lenient": 29,
+   "prompt_tokens_avg": 42,
+   "wall_ms_avg": 765
+  },
+  "gcalendar": {
+   "n": 10,
+   "tool": 6,
+   "pass": 3,
+   "lenient": 3,
+   "prompt_tokens_avg": 46,
+   "wall_ms_avg": 1494
+  },
+  "homeassistant": {
+   "n": 13,
+   "tool": 10,
+   "pass": 5,
+   "lenient": 5,
+   "prompt_tokens_avg": 44,
+   "wall_ms_avg": 702
+  },
+  "spotify": {
+   "n": 10,
+   "tool": 9,
+   "pass": 8,
+   "lenient": 8,
+   "prompt_tokens_avg": 36,
+   "wall_ms_avg": 496
+  },
+  "todoist": {
+   "n": 10,
+   "tool": 9,
+   "pass": 5,
+   "lenient": 6,
+   "prompt_tokens_avg": 43,
+   "wall_ms_avg": 602
+  },
+  "weather": {
+   "n": 8,
+   "tool": 7,
+   "pass": 7,
+   "lenient": 7,
+   "prompt_tokens_avg": 37,
+   "wall_ms_avg": 497
+  }
+ },
+ "C": {
+  "all": {
+   "n": 51,
+   "tool": 18,
+   "pass": 13,
+   "lenient": 13,
+   "prompt_tokens_avg": 24,
+   "wall_ms_avg": 792
+  },
+  "gcalendar": {
+   "n": 10,
+   "tool": 2,
+   "pass": 1,
+   "lenient": 1,
+   "prompt_tokens_avg": 29,
+   "wall_ms_avg": 1467
+  },
+  "homeassistant": {
+   "n": 13,
+   "tool": 2,
+   "pass": 2,
+   "lenient": 2,
+   "prompt_tokens_avg": 20,
+   "wall_ms_avg": 692
+  },
+  "spotify": {
+   "n": 10,
+   "tool": 5,
+   "pass": 3,
+   "lenient": 3,
+   "prompt_tokens_avg": 19,
+   "wall_ms_avg": 579
+  },
+  "todoist": {
+   "n": 10,
+   "tool": 3,
+   "pass": 2,
+   "lenient": 2,
+   "prompt_tokens_avg": 24,
+   "wall_ms_avg": 675
+  },
+  "weather": {
+   "n": 8,
+   "tool": 6,
+   "pass": 5,
+   "lenient": 5,
+   "prompt_tokens_avg": 26,
+   "wall_ms_avg": 524
+  }
+ }
+}
+wrote D:\UMASS-3rd sem\690D-OnDevice\project-trail2-claude\results_edge\phase0_E6p.json

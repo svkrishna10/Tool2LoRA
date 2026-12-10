@@ -60,7 +60,7 @@ JOBS: dict[str, list[list[str]]] = {
                    ["t2l.evaluate", "--table"]],
 }
 
-# ---------------------------------------------------------------- mode-C experiments (ROADMAP.md)
+# ---------------------------------------------------------------- mode-C experiments (docs/ROADMAP.md)
 # Each experiment = (optional) training run + mode-C evaluation on val_320 and test_800, each with and
 # without grammar-constrained decoding. Results: /vol/results/<exp>_C_{val,test}[_g].json (+ .preds.jsonl).
 SELECT = ["--val_subset", "val_320", "--eval_n", "320", "--select_modes", "C"]
@@ -162,6 +162,45 @@ JOBS["exp_smoke"] = [  # 10 steps of the most complex config + tiny grammar eval
 ]
 
 
+# Natural phrasing (paraphrase_app.py writes /vol/para): retrain on templated + natural requests, and score
+# every system on the natural test set. Names: <system>_<mode>_nat[_g] for test_800_nat.
+NAT_TEST = "para/test_800_nat.jsonl"
+
+
+def _evn(mode, name, run=None, grammar=False):
+    return _ev(mode, name, run, grammar)[:2] + [NAT_TEST] + _ev(mode, name, run, grammar)[3:]
+
+
+JOBS["nat_eval_old"] = [["t2l.evaluate", "--subset", NAT_TEST, "--lexical", "--name", "lexical_nat"]] + [
+    _evn("C", "E6_C_nat", "runs/E6", g) for g in (False, True)] + [
+    _evn("C", "generic_C_nat", "runs/generic_BC", True), _evn("B", "E6_B_nat", "runs/E6", True),
+    _evn("B", "E0_B_nat", "runs/hyper_BC", True), _evn("A", "sftA_A_nat", "runs/sft_A", True),
+    _evn("A", "zeroshot_A_nat", None, True), _evn("B", "zeroshot_B_nat", None, True)]
+PARA = ["--train_extra", "para/train_nat.jsonl", "--val_subset", "para/val_mix.jsonl", "--eval_n", "640",
+        "--select_modes", "C"]
+
+
+def _para_job(name, train_args, generic=False):
+    run = f"runs/{name}"
+    modes = ("B", "C") if not generic else ("B", "C")
+    return [["t2l.train", "--out", run, "--steps", "2000"] + train_args + PARA] + [
+        f(m, f"{name}_{m}" + suffix, run, g) for m in modes for f, suffix in ((_ev, ""), (_evn, "_nat"))
+        for g in ((False, True) if m == "C" else (True,))]
+
+
+JOBS["E6p"] = _para_job("E6p", PHASE2_BASE + E6_ARGS)
+JOBS["E6p_s1"] = _para_job("E6p_s1", PHASE2_BASE + E6_ARGS + ["--seed", "1"])
+JOBS["E6p_s2"] = _para_job("E6p_s2", PHASE2_BASE + E6_ARGS + ["--seed", "2"])
+JOBS["generic_p"] = _para_job("generic_p", ["--modes", "B,C", "--generic"], generic=True)
+JOBS["generic_p_eval"] = JOBS["generic_p"][1:]  # generic_p was preempted after its training had finished
+JOBS["nat_smoke"] = [  # 10 steps with paraphrase data + tiny natural eval (needs the paraphrase smoke files)
+    ["t2l.train", "--out", "runs/nat_smoke", "--steps", "10", "--log_every", "5", "--eval_every", "10",
+     "--train_extra", "para/train_nat_smoke.jsonl", "--val_subset", "para/val_mix_smoke.jsonl", "--eval_n", "16",
+     "--select_modes", "C"] + E6_ARGS,
+    ["t2l.evaluate", "--subset", "para/test_800_nat_smoke.jsonl", "--limit", "16", "--mode", "C", "--run",
+     "runs/nat_smoke", "--name", "nat_smoke_C_g", "--grammar"]]
+
+
 @app.function(gpu=GPU, volumes={"/vol": vol}, timeout=TIMEOUT_S)
 def run_commands(commands: list[list[str]], label: str) -> list[int]:
     import os
@@ -169,7 +208,7 @@ def run_commands(commands: list[list[str]], label: str) -> list[int]:
     import threading
 
     os.chdir("/root/proj")
-    for d in ("runs", "results", "adapters", "hf_cache"):
+    for d in ("runs", "results", "adapters", "hf_cache", "para"):
         os.makedirs(f"/vol/{d}", exist_ok=True)
         if d != "hf_cache" and not os.path.exists(d):
             os.symlink(f"/vol/{d}", d)
@@ -189,8 +228,16 @@ def run_commands(commands: list[list[str]], label: str) -> list[int]:
     codes = []
     try:
         for cmd in commands:
+            # a preempted job is restarted with the same commands: never retrain over a finished run
+            done = f"{cmd[cmd.index('--out') + 1]}/.done" if cmd[0] == "t2l.train" else None
+            if done and os.path.exists(done):
+                print(f"[modal:{label}] skip (already trained): {' '.join(cmd)}", flush=True)
+                codes.append(0)
+                continue
             print(f"\n[modal:{label}] $ python -m {' '.join(cmd)}", flush=True)
             codes.append(subprocess.run(["python", "-u", "-m", *cmd]).returncode)
+            if done and codes[-1] == 0:
+                open(done, "w").close()
             print(f"[modal:{label}] exit code {codes[-1]}", flush=True)
             vol.commit()
     finally:

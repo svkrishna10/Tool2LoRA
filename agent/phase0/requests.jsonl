@@ -1,0 +1,51 @@
+{"app_id": "homeassistant", "request": "Turn on the kitchen lights", "expected": {"name": "HassTurnOn", "arguments": {"area": "kitchen", "domain": ["light"]}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Switch off everything in the bedroom", "expected": {"name": "HassTurnOff", "arguments": {"area": "bedroom"}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Dim the living room lights to 30 percent", "expected": {"name": "HassLightSet", "arguments": {"area": "living room", "brightness": 30}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Make the desk lamp blue", "expected": {"name": "HassLightSet", "arguments": {"name": "desk lamp", "color": "blue"}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Set the hallway thermostat to 21 degrees", "expected": {"name": "HassClimateSetTemperature", "arguments": {"area": "hallway", "temperature": 21}}, "also_ok": [{"name": "HassClimateSetTemperature", "arguments": {"name": "hallway thermostat", "temperature": 21}}]}
+{"app_id": "homeassistant", "request": "Lock the front door", "expected": {"name": "HassTurnOn", "arguments": {"name": "front door"}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Open the garage door halfway", "expected": {"name": "HassSetPosition", "arguments": {"name": "garage door", "position": 50}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Pause the music in the office", "expected": {"name": "HassMediaPause", "arguments": {"area": "office"}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Turn the TV volume down to 15", "expected": {"name": "HassSetVolume", "arguments": {"name": "TV", "volume_level": 15}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Add oat milk to my shopping list", "expected": {"name": "HassListAddItem", "arguments": {"item": "oat milk", "name": "shopping list"}}, "also_ok": [{"name": "HassListAddItem", "arguments": {"item": "oat milk", "name": "shopping"}}]}
+{"app_id": "homeassistant", "request": "Start vacuuming the kitchen", "expected": {"name": "HassVacuumStart", "arguments": {"area": "kitchen"}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Set the bedroom fan to 40 percent", "expected": {"name": "HassFanSetSpeed", "arguments": {"area": "bedroom", "percentage": 40}}, "also_ok": []}
+{"app_id": "homeassistant", "request": "Is the garage door open right now?", "expected": {"name": "GetLiveContext", "arguments": {}}, "also_ok": []}
+{"app_id": "weather", "request": "What's the weather like in Amherst right now?", "expected": {"name": "get_current_weather", "arguments": {"location": "Amherst"}}, "also_ok": []}
+{"app_id": "weather", "request": "How hot is it in Boston in Fahrenheit?", "expected": {"name": "get_current_weather", "arguments": {"location": "Boston", "temperature_unit": "fahrenheit"}}, "also_ok": []}
+{"app_id": "weather", "request": "Will it rain in Northampton this week?", "expected": {"name": "get_daily_forecast", "arguments": {"location": "Northampton", "forecast_days": 7}}, "also_ok": []}
+{"app_id": "weather", "request": "Give me the 3-day forecast for New York", "expected": {"name": "get_daily_forecast", "arguments": {"location": "New York", "forecast_days": 3}}, "also_ok": []}
+{"app_id": "weather", "request": "What will the weather be in Amherst over the next 6 hours?", "expected": {"name": "get_hourly_forecast", "arguments": {"location": "Amherst", "forecast_hours": 6}}, "also_ok": []}
+{"app_id": "weather", "request": "Is the air quality bad in Springfield today?", "expected": {"name": "get_air_quality", "arguments": {"location": "Springfield"}}, "also_ok": []}
+{"app_id": "weather", "request": "What's the 10-day forecast for Seattle in Celsius?", "expected": {"name": "get_daily_forecast", "arguments": {"location": "Seattle", "forecast_days": 10, "temperature_unit": "celsius"}}, "also_ok": []}
+{"app_id": "weather", "request": "Is it windy in Worcester at the moment?", "expected": {"name": "get_current_weather", "arguments": {"location": "Worcester"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Add Team standup to my calendar on December 14 from 9 to 9:30 am", "expected": {"name": "create_event", "arguments": {"summary": "Team standup", "start": "2026-12-14T09:00:00", "end": "2026-12-14T09:30:00"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "What's on my calendar on December 15?", "expected": {"name": "list_events", "arguments": {"time_min": "2026-12-15T00:00:00"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Schedule lunch with Priya at Antonio's on December 16 from 12 to 1 pm", "expected": {"name": "create_event", "arguments": {"summary": "Lunch with Priya", "start": "2026-12-16T12:00:00", "end": "2026-12-16T13:00:00", "location": "Antonio's"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Invite alex@umass.edu to a project review on December 17 from 2 to 3 pm", "expected": {"name": "create_event", "arguments": {"summary": "Project review", "start": "2026-12-17T14:00:00", "end": "2026-12-17T15:00:00", "attendees": [{"email": "alex@umass.edu"}]}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Am I free on December 18 between 10 am and noon?", "expected": {"name": "query_freebusy", "arguments": {"time_min": "2026-12-18T10:00:00", "time_max": "2026-12-18T12:00:00"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Find my meetings about the budget", "expected": {"name": "list_events", "arguments": {"q": "budget"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Add dinner with mom next Friday at 7pm", "expected": {"name": "quick_add", "arguments": {"text": "dinner with mom next Friday at 7pm"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Show me all my calendars", "expected": {"name": "list_calendars", "arguments": {}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "Put Dentist on my calendar for December 21 at 3 pm for an hour, at Amherst Dental", "expected": {"name": "create_event", "arguments": {"summary": "Dentist", "start": "2026-12-21T15:00:00", "end": "2026-12-21T16:00:00", "location": "Amherst Dental"}}, "also_ok": []}
+{"app_id": "gcalendar", "request": "List my next 5 events after December 20", "expected": {"name": "list_events", "arguments": {"time_min": "2026-12-20T00:00:00", "max_results": 5}}, "also_ok": []}
+{"app_id": "todoist", "request": "Remind me to call the landlord tomorrow", "expected": {"name": "create_task", "arguments": {"content": "Call the landlord", "due_string": "tomorrow"}}, "also_ok": []}
+{"app_id": "todoist", "request": "Add 'submit 690D report' due December 15 with urgent priority", "expected": {"name": "create_task", "arguments": {"content": "submit 690D report", "due_date": "2026-12-15", "priority": 4}}, "also_ok": [{"name": "create_task", "arguments": {"content": "submit 690D report", "due_string": "December 15", "priority": 4}}]}
+{"app_id": "todoist", "request": "What's on my to-do list for today?", "expected": {"name": "get_active_tasks", "arguments": {"filter": "today"}}, "also_ok": []}
+{"app_id": "todoist", "request": "Show me tasks labeled errands", "expected": {"name": "get_active_tasks", "arguments": {"label": "errands"}}, "also_ok": []}
+{"app_id": "todoist", "request": "Create a new project called Thesis", "expected": {"name": "create_project", "arguments": {"name": "Thesis"}}, "also_ok": []}
+{"app_id": "todoist", "request": "Make a project named Groceries in green and mark it as a favorite", "expected": {"name": "create_project", "arguments": {"name": "Groceries", "color": "green", "is_favorite": true}}, "also_ok": []}
+{"app_id": "todoist", "request": "Add buy oat milk to my to-do list with the label shopping", "expected": {"name": "create_task", "arguments": {"content": "buy oat milk", "labels": ["shopping"]}}, "also_ok": []}
+{"app_id": "todoist", "request": "Which projects do I have?", "expected": {"name": "get_projects", "arguments": {}}, "also_ok": []}
+{"app_id": "todoist", "request": "Add pay rent every month on the 1st", "expected": {"name": "create_task", "arguments": {"content": "pay rent", "due_string": "every month on the 1st"}}, "also_ok": []}
+{"app_id": "todoist", "request": "List my overdue tasks", "expected": {"name": "get_active_tasks", "arguments": {"filter": "overdue"}}, "also_ok": []}
+{"app_id": "spotify", "request": "Pause the music", "expected": {"name": "pause_playback", "arguments": {}}, "also_ok": []}
+{"app_id": "spotify", "request": "Skip this song", "expected": {"name": "skip_to_next", "arguments": {}}, "also_ok": []}
+{"app_id": "spotify", "request": "Go back to the previous track", "expected": {"name": "skip_to_previous", "arguments": {}}, "also_ok": []}
+{"app_id": "spotify", "request": "Turn the volume up to 70", "expected": {"name": "set_playback_volume", "arguments": {"volume_percent": 70}}, "also_ok": []}
+{"app_id": "spotify", "request": "Shuffle my music", "expected": {"name": "toggle_playback_shuffle", "arguments": {"state": true}}, "also_ok": []}
+{"app_id": "spotify", "request": "Put this song on repeat", "expected": {"name": "set_repeat_mode", "arguments": {"state": "track"}}, "also_ok": []}
+{"app_id": "spotify", "request": "Turn off repeat", "expected": {"name": "set_repeat_mode", "arguments": {"state": "off"}}, "also_ok": []}
+{"app_id": "spotify", "request": "What song is playing right now?", "expected": {"name": "get_currently_playing_track", "arguments": {}}, "also_ok": []}
+{"app_id": "spotify", "request": "Find songs by Taylor Swift", "expected": {"name": "search", "arguments": {"q": "Taylor Swift", "type": ["track"]}}, "also_ok": [{"name": "search", "arguments": {"q": "artist:Taylor Swift", "type": ["track"]}}]}
+{"app_id": "spotify", "request": "Search for the album Abbey Road", "expected": {"name": "search", "arguments": {"q": "Abbey Road", "type": ["album"]}}, "also_ok": []}
